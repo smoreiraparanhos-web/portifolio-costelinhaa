@@ -156,6 +156,14 @@
   document.addEventListener('visibilitychange', agendar);
   addEventListener('resize', medir);
 
+  /* escolha de ramo (js/ramos.js): mostra o exemplo e para a passagem automática */
+  document.addEventListener('ramo:escolhido', function (e) {
+    var i = cartoes.findIndex(function (c) { return c.dataset.projeto === e.detail; });
+    if (i < 0) return;
+    if (!parado) pausar.click();
+    irPara(i);
+  });
+
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (e) { naTela = e[e.length - 1].isIntersecting; desenhar(); agendar(); }, { threshold: .25 }).observe(trilho);
   } else { naTela = true; }

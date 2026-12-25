@@ -15,6 +15,6 @@ window.PORTFOLIO = {
     email: 'smoreiraparanhos@gmail.com',
     github: 'smoreiraparanhos-web',
     // Texto que já vem escrito quando a pessoa abre o WhatsApp pelo botão.
-    mensagem: 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.'
+    mensagem: 'Olá, Samuel! Quero uma ideia de site para o meu negócio.'
   }
 };

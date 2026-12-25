@@ -77,6 +77,13 @@
   function el(tag, cls, texto) { var e = document.createElement(tag); if (cls) e.className = cls; if (texto) e.textContent = texto; return e; }
   function novaAba(a) { a.target = '_blank'; a.rel = 'noopener'; a.appendChild(el('span', 'sr', ' (abre em nova aba)')); }
 
+  /* botões de convite: data-wpp guarda a mensagem; vazio usa a de js/dados.js.
+     Sem JavaScript ou sem número, o link leva à seção de contato. */
+  if (numero) $$('[data-wpp]').forEach(function (a) {
+    a.href = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(a.dataset.wpp || msg);
+    novaAba(a);
+  });
+
   var canais = $('#canais');
   function canal(icone, texto, href, externo) {
     var li = el('li');
