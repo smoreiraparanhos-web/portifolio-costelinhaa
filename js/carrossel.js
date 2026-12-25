@@ -3,7 +3,7 @@
 // distância até ela no círculo e o CSS transforma essa distância em profundidade:
 //   --x posição, --giro giro, --z profundidade, --luz brilho da tela
 //   --tx e --vis texto, que anda mais rápido que a tela (paralaxe)
-// O fundo é a própria tela do projeto, borrada. Sem este arquivo, a lista rola normalmente.
+// O fundo é a própria imagem do projeto, borrada. Sem este arquivo, a lista rola normalmente.
 (function () {
   'use strict';
 
@@ -56,15 +56,16 @@
       var d = distancia(i);
       var perto = Math.max(-1, Math.min(1, d)), longe = Math.abs(d);
       var e = c.style;
-      e.setProperty('--x', (d * largura - perto * largura * .1).toFixed(1) + 'px');
-      e.setProperty('--giro', (perto * -42).toFixed(2) + 'deg');
-      e.setProperty('--z', (-Math.min(longe, 2.5) * 130).toFixed(1) + 'px');
-      e.setProperty('--luz', Math.max(.18, 1 - longe * .52).toFixed(3));
+      e.setProperty('--x', (d * largura * 1.17).toFixed(1) + 'px');
+      e.setProperty('--giro', (perto * -34).toFixed(2) + 'deg');
+      e.setProperty('--z', (-Math.min(longe, 2) * 150).toFixed(1) + 'px');
+      e.setProperty('--luz', Math.max(0, 1 - longe * .5).toFixed(3));
       e.setProperty('--desliza', (perto * 9).toFixed(2) + '%');
-      e.setProperty('--tx', (d * largura * .75).toFixed(1) + 'px');
+      e.setProperty('--tx', (d * largura * 1.5).toFixed(1) + 'px');
       e.setProperty('--vis', Math.max(0, 1 - longe * 2.4).toFixed(3));
       e.zIndex = 20 - Math.round(longe * 2);
-      e.visibility = longe > 2.6 ? 'hidden' : '';
+      e.setProperty('--some', Math.max(0, Math.min(1, (1.75 - longe) / .6)).toFixed(3)); // só três à vista
+      e.visibility = longe > 1.75 ? 'hidden' : '';
       fundos[i].style.opacity = Math.max(0, 1 - longe).toFixed(3);
       if (naTela && Math.abs(d) < 4) c.querySelector('img').loading = 'eager'; // pronto antes de entrar
     });

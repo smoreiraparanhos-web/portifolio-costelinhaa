@@ -51,7 +51,7 @@ Depois abra `http://localhost:8000`.
 - **Formulário completo:** `proposta.html`, com link na seção de soluções e na de contato.
 - **Simulador:** cada ramo é um item de `RAMOS`, no `js/simulador.js`. Não coloque preços: a tela é um exemplo.
 - **Três seções de demonstração:** Loja de luz (`#loja`), viagem pelos sites (`#sites`) e botões líquidos (`#botoes`).
-- **Novo projeto na viagem:** além do `<li>`, a pasta em `assets/projetos/` precisa de `vertical.webp` (800x1200, tela de celular) e `fundo.webp` (60x90, a mesma imagem borrada).
+- **Novo projeto na viagem:** além do `<li>`, a pasta em `assets/projetos/` precisa de `cartaz.webp` (800x1200: foto ou arte do projeto, sem texto) e `fundo.webp` (60x90, a mesma imagem borrada).
 - **Botões líquidos:** texto, cor (`--cor`, em hexadecimal) e mensagem ficam no `index.html`. São sempre quatro; para mudar a quantidade, ajuste `N` no shader.
 - **Loja de luz:** o letreiro usa o nome do simulador, e a cor do toldo vem de `TOLDOS`, no `js/cena-loja.js`. Sem WebGL aparece `assets/img/loja-de-luz.webp`.
 - **Conta da rotina:** usa só os números que a pessoa escolhe. Não prometa economia de tempo.
@@ -82,7 +82,7 @@ npx playwright install chromium
 node ferramentas/capturar-telas.mjs
 ```
 
-Para refazer só um projeto: `SO=mailon node ferramentas/capturar-telas.mjs` (`rodrigues`, `mare` ou uma chave da lista `ABERTURAS` do script: `mailon`, `ls`, `colher`, `gas`, `entrenos`, `locomotiva`, `acimar`, `acsa`, `jm`, `luna`, `lume`, `tostado`). Para incluir outro projeto, acrescente-o em `ABERTURAS`. A captura `rodrigues/abertura-computador` vem do site publicado (rodriguesthebarber.com.br), porque o site mudou depois das capturas locais. A viagem pelos sites usa `vertical.webp`, e a seção de soluções usa `abertura-computador.webp`; as demais da Rodrigues e da Maré ficam disponíveis para uso futuro.
+Para refazer só um projeto: `SO=mailon node ferramentas/capturar-telas.mjs` (`rodrigues`, `mare` ou uma chave da lista `ABERTURAS` do script: `mailon`, `ls`, `colher`, `gas`, `entrenos`, `locomotiva`, `acimar`, `acsa`, `jm`, `luna`, `lume`, `tostado`). Para incluir outro projeto, acrescente-o em `ABERTURAS`. A captura `rodrigues/abertura-computador` vem do site publicado (rodriguesthebarber.com.br), porque o site mudou depois das capturas locais. A viagem pelos sites usa `cartaz.webp`, e a seção de soluções usa `abertura-computador.webp`; as demais da Rodrigues e da Maré ficam disponíveis para uso futuro.
 
 A conversão para WebP usa Python com Pillow (`pip install pillow`). Confira as imagens antes de publicar: nenhuma pode mostrar dados de clientes nem o painel interno.
 
