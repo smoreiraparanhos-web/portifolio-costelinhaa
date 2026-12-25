@@ -16,8 +16,8 @@
   var aviso = $('#aviso');
 
   /* ---------- leitura ---------- */
-  var TEXTOS = ['nome', 'negocio', 'ramo', 'cidade', 'endereco', 'referencia', 'extra'];
-  var RADIOS = ['tipo', 'atual'];
+  var TEXTOS = ['nome', 'negocio', 'ramo', 'cidade', 'endereco', 'referencia', 'data', 'extra'];
+  var RADIOS = ['tipo', 'quantidade', 'atual', 'prazo'];
   var LISTAS = ['recursos', 'material', 'estilo'];
 
   function ler() {
@@ -27,6 +27,8 @@
     LISTAS.forEach(function (n) { d[n] = $$('input[name="' + n + '"]:checked', form).map(function (i) { return i.value; }); });
     return d;
   }
+  // A quantidade só interessa quando há itens para cadastrar.
+  function temItens(d) { return d.tipo === 'Catálogo digital' || d.tipo === 'Plataforma sob medida'; }
   function juntar(itens) {
     return itens.length < 2 ? itens.join('') : itens.slice(0, -1).join(', ') + ' e ' + itens[itens.length - 1];
   }
@@ -50,10 +52,13 @@
     }
     p.push(preciso);
 
+    if (temItens(d) && d.quantidade) p.push(['Quantidade de produtos ou serviços: ', v(d.quantidade), '.']);
     if (d.recursos.length) p.push(['O site deve ter: ', v(juntar(d.recursos)), '.']);
     if (d.material.length) p.push(['Já tenho: ', v(juntar(d.material)), '.']);
     if (d.estilo.length) p.push(['Estilo: ', v(juntar(d.estilo)), '.']);
     if (d.referencia) p.push(['Um site que eu gosto: ', v(d.referencia)]);
+    if (d.prazo === 'data') p.push(['Prazo: ', v(d.data || 'tenho uma data certa')]);
+    else if (d.prazo) p.push(['Prazo: ', v(d.prazo), '.']);
     if (d.extra) p.push(['Mais detalhes: ', v(d.extra)]);
     return p;
   }
@@ -133,6 +138,8 @@
   function atualizar() {
     var d = ler();
     $('#campo-endereco').hidden = d.atual !== 'sim';
+    $('#grupo-quantidade').hidden = !temItens(d);
+    $('#campo-data').hidden = d.prazo !== 'data';
     desenhar(montar(d));
     var lista = pendentes(d);
     mostrarFalta(lista);
