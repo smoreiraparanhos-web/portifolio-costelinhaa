@@ -40,14 +40,9 @@
     progresso();
   }
 
-  /* ---------- entrada suave e terminal ---------- */
+  /* ---------- entrada suave ---------- */
   var revelar = $$('[data-revela]');
-  function mostrar(el) {
-    el.classList.add('visto');
-    if (el.classList.contains('terminal') && !calmo) {
-      $$('li', el).forEach(function (li, i) { li.style.transitionDelay = (i * 280) + 'ms'; });
-    }
-  }
+  function mostrar(el) { el.classList.add('visto'); }
   if (temObservador) {
     var obs = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (e) { if (e.isIntersecting) { mostrar(e.target); obs.unobserve(e.target); } });
@@ -183,7 +178,7 @@
 
   var duvida = $('#botao-duvida');
   if (duvida && linkWpp) {
-    var b = el('a', 'botao botao--contorno botao--pequeno', 'Perguntar pelo WhatsApp');
+    var b = el('a', 'botao botao--contorno botao--pequeno', 'Falar pelo WhatsApp');
     b.href = linkWpp;
     novaAba(b);
     duvida.appendChild(b);
@@ -194,7 +189,7 @@
     var aviso = $('#formulario-aviso');
     if (!numero && email) {
       $('button[type="submit"]', formulario).textContent = 'Continuar no e-mail';
-      $('#formulario-nota').textContent = 'Nada é enviado por aqui: o formulário abre o seu e-mail com a mensagem pronta para você conferir e enviar.';
+      $('#formulario-nota').textContent = 'O envio é concluído no seu e-mail.';
     }
     if (!numero && !email) formulario.hidden = true;
     formulario.addEventListener('submit', function (e) {
@@ -206,14 +201,14 @@
       formulario.nome.setAttribute('aria-invalid', String(!nome));
       formulario.mensagem.setAttribute('aria-invalid', String(!texto));
       if (!nome || !texto) {
-        aviso.textContent = !nome && !texto ? 'Preencha seu nome e conte um pouco sobre o projeto.'
-          : !nome ? 'Preencha seu nome.' : 'Conte um pouco sobre o projeto.';
+        aviso.textContent = !nome && !texto ? 'Preencha o nome e a mensagem.'
+          : !nome ? 'Preencha o nome.' : 'Preencha a mensagem.';
         (!nome ? formulario.nome : formulario.mensagem).focus();
         return;
       }
       aviso.textContent = '';
       var corpo = 'Olá, Samuel! Sou ' + nome + (negocio ? ' (' + negocio + ')' : '') + '.\n' +
-        (tipo ? 'Procuro: ' + tipo + '.\n' : '') + '\n' + texto;
+        (tipo ? 'Solução: ' + tipo + '.\n' : '') + '\n' + texto;
       var destino = numero ? 'https://wa.me/' + numero + '?text=' + encodeURIComponent(corpo)
         : 'mailto:' + email + '?subject=' + encodeURIComponent('Projeto para ' + (negocio || nome)) + '&body=' + encodeURIComponent(corpo);
       window.open(destino, '_blank', 'noopener');

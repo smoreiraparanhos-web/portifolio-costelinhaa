@@ -323,27 +323,13 @@ h3 { font-size: 1.1875rem; font-weight: 750; line-height: 1.25; letter-spacing: 
 @media (max-width: 40em) { .carrossel__pontos { display: none; } .carrossel__contador { display: block; } }
 @media (prefers-reduced-motion: reduce) { .projeto { transform: none; transition: none; } .carrossel__trilho { scroll-behavior: auto; } }
 
-/* ---------- terminal do processo ---------- */
-.terminal { max-width: 48rem; margin-inline: auto; border-radius: var(--raio); overflow: hidden; background: #15121f; color: #ddd7ee; box-shadow: 0 2.5rem 4rem -2.5rem rgb(40 25 110 / .7); font: 400 .9375rem/1.75 var(--mono); }
-.terminal__topo { display: flex; align-items: center; gap: .45rem; padding: .8rem 1.1rem; border-bottom: 1px solid rgb(255 255 255 / .08); color: #a59fbd; font-size: .8125rem; }
-.terminal__topo i { width: .65rem; height: .65rem; border-radius: 50%; background: #3a3450; }
-.terminal__topo span { margin-left: .6rem; }
-.terminal__linhas { display: grid; gap: .15rem; padding: 1.25rem 1.25rem 1.5rem; }
-.terminal__linhas li { display: flex; flex-wrap: wrap; gap: 0 .65rem; }
-.terminal__linhas b { color: var(--roxo-claro); font-weight: 400; }
-.terminal__linhas em { font-style: normal; color: #8f88a8; }
-.terminal__linhas em::before { content: "— "; }
-.terminal__pedido { color: #fff; margin-bottom: .35rem; }
-.terminal__pedido span { color: #ff8fa0; }
-.terminal__fim { color: #a59fbd; margin-top: .35rem; }
-.cursor { display: inline-block; width: .55rem; height: 1.05rem; margin-left: .2rem; vertical-align: -.15rem; background: #ddd7ee; }
-@media (prefers-reduced-motion: no-preference) {
-  .cursor { animation: piscar 1s steps(1) infinite; }
-  .js .terminal__linhas li { opacity: 0; transition: opacity 260ms; }
-  .js .terminal.visto .terminal__linhas li { opacity: 1; }
-}
-@keyframes piscar { 50% { opacity: 0; } }
-@media (max-width: 34em) { .terminal { font-size: .8125rem; } .terminal__linhas em { flex-basis: 100%; padding-left: 1.3rem; } .terminal__linhas em::before { content: ""; } }
+/* ---------- etapas do processo ---------- */
+.etapas { display: grid; gap: 0 clamp(1.5rem, 3vw, 2.5rem); border-top: 1px solid var(--borda-forte); }
+.etapas li { display: grid; gap: .45rem; align-content: start; padding: 1.5rem 0; border-bottom: 1px solid var(--borda); }
+.etapas span { font-size: .9375rem; font-weight: 700; color: var(--roxo); font-variant-numeric: tabular-nums; }
+.etapas p { color: var(--tinta-2); font-size: .9688rem; }
+@media (min-width: 40em) { .etapas { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 60em) { .etapas { grid-template-columns: repeat(3, 1fr); } .etapas li { padding-block: 1.9rem; } }
 .nota-escopo { max-width: 40rem; margin: 1.75rem auto 0; text-align: center; font-size: .9375rem; color: var(--tinta-2); }
 
 /* ---------- contato ---------- */

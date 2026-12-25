@@ -6,12 +6,12 @@ Site estático em HTML, CSS e JavaScript, sem dependências, pronto para o GitHu
 
 ```
 index.html                      conteúdo: início, soluções, trajetória, projetos (carrossel), processo, contato e perguntas
-proposta.html                   página "Monte a proposta": cinco blocos que viram um pedido no WhatsApp
+proposta.html                   página "Solicitar proposta": cinco blocos que viram uma solicitação no WhatsApp
 css/estilo.css                  apresentação (cores, fonte e medidas no topo, em :root)
 css/proposta.css                só o que é da página da proposta (cores e botões vêm de estilo.css)
 js/dados.js                     ← EDITE AQUI: WhatsApp, e-mail e GitHub
 js/principal.js                 comportamento: menu das telas pequenas, faixa de progresso, entrada das seções, cartão que inclina, carrossel, barra do celular, contato e formulário
-js/proposta.js                  resumo ao vivo, envio, cópia, abas e respostas guardadas no navegador
+js/proposta.js                  resumo, envio, cópia, abas e respostas guardadas no navegador
 assets/projetos/<projeto>/      capturas reais (WebP) geradas pelo script
 assets/img/                     ícone da aba e imagem de compartilhamento
 ferramentas/capturar-telas.mjs  gera as capturas a partir de cópias locais dos projetos
@@ -30,9 +30,9 @@ Depois abra `http://localhost:8000`.
 
 - **Contato:** em `js/dados.js`. O botão do WhatsApp, a lista "Onde me encontrar" e o destino do formulário saem desses dados. Ao trocar, atualize também o `<noscript>` da seção de contato no `index.html`.
 - **Formulário:** não envia nada sozinho. Ele monta a mensagem e abre o WhatsApp para a pessoa conferir e enviar.
-- **Página da proposta:** para incluir uma opção, copie um `<label>` do grupo em `proposta.html` e troque o `value` (é o texto que vai na mensagem). A frase de cada resposta fica em `montar()`, no `js/proposta.js`, usada tanto no resumo quanto no envio.
-- **Projeto:** os cartões ficam no carrossel (`#trilho`), clientes primeiro. Cada `<li class="projeto">` tem a imagem, a condição do projeto (cliente real, proposta apresentada, projeto conceito, negócio fictício, projeto próprio, demonstração), nome, resumo, dois destaques e o link. Descreva a condição real e não inclua resultados que não possam ser comprovados.
-- **Trajetória:** só fatos verificáveis (primeiro e segundo cliente, número de projetos). Revise ao incluir um projeto: a contagem (“quatorze”) aparece na trajetória e no título dos projetos.
+- **Página da proposta:** para incluir uma opção, copie um `<label>` do grupo em `proposta.html` e troque o `value` (é o texto que vai na mensagem). Os rótulos de cada linha ficam em `montar()`, no `js/proposta.js`, usada tanto no resumo quanto no envio.
+- **Projeto:** os cartões ficam no carrossel (`#trilho`), clientes primeiro. Cada `<li class="projeto">` tem a imagem, a condição do projeto (cliente, proposta, conceito, projeto próprio, demonstração), nome, resumo, dois destaques e o link. Descreva a condição real e não inclua resultados que não possam ser comprovados.
+- **Trajetória:** só fatos verificáveis (primeiro e segundo cliente, número de projetos). Revise ao incluir um projeto: a contagem (“quatorze”) aparece na trajetória.
 - **Cores e fonte:** no topo de `css/estilo.css`.
 - **Depois de mudar CSS ou JS:** troque o número `?v=` nos links do `index.html` e do `proposta.html`, para o navegador não usar a versão antiga.
 
@@ -69,8 +69,8 @@ A conversão para WebP usa Python com Pillow (`pip install pillow`). Confira as 
 - **Estilo:** claro e luminoso, com fundo branco, brilho lilás e muito espaço. Inspirado no modelo de página escolhido, com a identidade do Samuel.
 - **Peça central:** um cartão de acesso holográfico com a chave, flutuando sobre um leitor. Continua a ideia das chaves do portfólio antigo; a chave também é o ícone da marca.
 - **Cor:** roxo como cor principal (botões, destaques), vermelho como toque (fim do degradê do título, marca de cliente real) e o furta-cor nas bordas do cartão e do formulário.
-- **Tipografia:** Archivo, grossa e compacta nos títulos; Space Mono no terminal e nas legendas pequenas.
-- **Movimento:** o cartão flutua e inclina com o mouse, o carrossel gira os cartões laterais, o terminal escreve as etapas e as seções entram suavemente. Tudo é desativado com “reduzir movimento”, e a página funciona sem JavaScript.
+- **Tipografia:** Archivo, grossa e compacta nos títulos; Space Mono na legenda do cartão.
+- **Movimento:** o cartão flutua e inclina com o mouse, o carrossel gira os cartões laterais e as seções entram suavemente. Tudo é desativado com “reduzir movimento”, e a página funciona sem JavaScript.
 
 ## Publicar no GitHub Pages
 

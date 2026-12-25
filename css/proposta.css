@@ -1,9 +1,9 @@
 /* =====================================================================
-   Página "Monte a proposta": usa as cores, a fonte e os botões de
-   estilo.css. Faixa escura no topo, blocos numerados e resumo ao vivo.
+   Página "Solicitar proposta": usa as cores, a fonte e os botões de
+   estilo.css. Faixa escura no topo, blocos numerados e resumo em ficha.
    ===================================================================== */
 
-.pagina-proposta { --coluna: 70rem; background: var(--lilas-2); }
+.pagina-proposta { --coluna: 70rem; background: #f7f6fa; }
 
 /* ---------- faixa do topo ---------- */
 .faixa { position: relative; color: #fff; background: radial-gradient(ellipse 60% 120% at 80% 0, #3b2d7a, transparent 70%), var(--painel); padding: 1rem var(--margem) clamp(2rem, 4vw, 3rem); }
@@ -15,8 +15,7 @@
 .faixa :focus-visible { outline-color: #fff; }
 .faixa__texto { margin-top: clamp(1.75rem, 4vw, 2.75rem); display: grid; gap: .6rem; }
 .faixa h1 { font-size: clamp(2rem, 4.4vw, 3rem); }
-.faixa__texto p { font-size: 1.0625rem; color: #e7e1f8; max-width: 40rem; }
-.faixa__texto .faixa__nota { font-size: .9375rem; color: #bdb4da; }
+.faixa__texto p { font-size: 1.0625rem; color: #e7e1f8; max-width: 52rem; }
 
 .abas { grid-column: 2; display: flex; padding: .25rem; border-radius: .85rem; background: rgb(255 255 255 / .12); }
 .abas[hidden] { display: none; }
@@ -37,8 +36,7 @@
 .bloco, .resumo__dentro { background: #fff; border: 1px solid var(--borda); border-radius: var(--raio); padding: clamp(1.15rem, 3vw, 1.6rem); box-shadow: 0 1.2rem 2rem -1.8rem rgb(70 45 170 / .5); }
 .bloco { display: grid; gap: 1.1rem; min-width: 0; }
 .bloco h2, .bloco h3 { display: flex; align-items: center; gap: .7rem; font-size: 1.375rem; line-height: 1.2; letter-spacing: -.02em; }
-.bloco h2 i, .bloco h3 i { flex: none; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--roxo); color: #fff; font: 700 .9375rem/1 var(--fonte); letter-spacing: 0; }
-.bloco__sub { margin-top: -.6rem; color: var(--tinta-2); font-size: .9688rem; }
+.bloco h2 i, .bloco h3 i { flex: none; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--lilas-2); color: var(--roxo); font: 700 .9375rem/1 var(--fonte); letter-spacing: 0; }
 .dupla { display: grid; gap: 1rem; }
 @media (min-width: 34em) { .dupla { grid-template-columns: 1fr 1fr; } }
 
@@ -53,13 +51,18 @@
 .grupo { display: grid; gap: .3rem; min-width: 0; margin: 0; padding: 0; border: 0; }
 .grupo legend { padding: 0; margin-bottom: .55rem; }
 .grupo.erro legend { color: var(--vermelho); }
-.opcao { display: flex; align-items: flex-start; gap: .75rem; padding: .6rem .7rem; margin-inline: -.7rem; border-radius: .7rem; cursor: pointer; transition: background-color 160ms; }
-.opcao:hover { background: var(--lilas); }
-.opcao input { flex: none; width: 1.2rem; height: 1.2rem; margin: .2rem 0 0; accent-color: var(--roxo); cursor: pointer; }
+.opcoes { display: grid; gap: .7rem; }
+@media (min-width: 34em) { .opcoes { grid-template-columns: 1fr 1fr; } }
+.opcao { display: flex; align-items: flex-start; gap: .75rem; padding: .9rem 1rem; border: 1px solid #8f87a8; border-radius: .8rem; cursor: pointer; transition: background-color 160ms, border-color 160ms, box-shadow 160ms; }
+.opcao:hover { border-color: var(--roxo); }
+.opcao:has(input:checked) { border-color: var(--roxo); background: var(--lilas); box-shadow: 0 0 0 1px var(--roxo); }
+.opcao:has(input:focus-visible) { outline: 2px solid var(--roxo); outline-offset: 3px; }
+.opcao input { flex: none; width: 1.15rem; height: 1.15rem; margin: .22rem 0 0; accent-color: var(--roxo); cursor: pointer; outline: none; }
 .opcao span { display: grid; }
 .opcao strong { font-weight: 650; }
 .opcao small { font-size: .9063rem; line-height: 1.45; color: var(--tinta-2); }
 .fichas + .campo--dentro { margin-top: .9rem; }
+.campo--dentro { margin-top: .9rem; }
 .campo--dentro { margin: .3rem 0 0 .55rem; padding-left: 1.3rem; border-left: 2px solid var(--borda-forte); }
 .js .campo--dentro[hidden], .js .grupo[hidden] { display: none; }
 
@@ -73,24 +76,26 @@
 .fichas input:checked + span::before { content: "✓"; color: #fff; font-size: 1em; }
 .fichas input:focus-visible + span { outline: 2px solid var(--roxo); outline-offset: 3px; }
 
-/* ---------- resumo ao vivo ---------- */
+/* ---------- resumo ---------- */
 .resumo { display: grid; gap: .5rem; min-width: 0; }
-@media (min-width: 60em) { .resumo { position: sticky; top: 1.25rem; } .resumo__texto { max-height: calc(100vh - 25rem); min-height: 12rem; overflow-y: auto; } }
-.resumo__dentro { display: grid; gap: .85rem; border: 2px solid transparent; background: linear-gradient(#fff, #fff) padding-box, var(--holo) border-box; }
+@media (min-width: 60em) { .resumo { position: sticky; top: 1.25rem; } .resumo__texto { max-height: calc(100vh - 22rem); overflow-y: auto; } }
+.resumo__dentro { display: grid; gap: .85rem; border-top: 3px solid var(--roxo); }
 .resumo__topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .1rem 1rem; }
 .resumo__topo strong { font-size: 1.375rem; font-weight: 800; letter-spacing: -.02em; }
-.resumo__topo span { font-size: .875rem; color: var(--tinta-3); }
-.resumo__texto { display: grid; align-content: start; gap: .7rem; padding: 1.1rem; border-radius: .8rem; background: var(--lilas); border: 1px solid var(--borda); font-size: .9688rem; line-height: 1.65; overflow-wrap: anywhere; }
-.resumo__texto p { white-space: pre-line; }
-.resumo__texto mark { padding: .05em .3em; border-radius: .3rem; background: #ded5ff; color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.resumo__texto .vazio { padding: .05em .3em; border-radius: .3rem; border: 1px dashed #8f87a8; color: var(--tinta-2); }
+.resumo__texto { border-block: 1px solid var(--borda); }
+.resumo dl { margin: 0; }
+.resumo dl div { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: .75rem; padding: .7rem 0; font-size: .9375rem; line-height: 1.5; }
+.resumo dl div + div { border-top: 1px solid var(--borda); }
+.resumo dt { color: var(--tinta-2); }
+.resumo dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; white-space: pre-line; }
+.obrigatorio { font-size: .875rem; color: var(--tinta-2); }
+.obrigatorio b { color: var(--vermelho); }
 .resumo__falta { font-size: .9375rem; }
 .resumo__falta:empty, .resumo__aviso:empty { display: none; }
 .resumo__falta button { padding: .2rem 0; border: 0; background: none; color: var(--roxo); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .resumo__aviso { font-size: .9375rem; font-weight: 600; color: var(--roxo); }
 .resumo__aviso.erro { color: var(--vermelho); }
 .resumo .botao { width: 100%; }
-.resumo__nota { text-align: center; font-size: .8438rem; line-height: 1.5; color: var(--tinta-2); }
 .limpar { justify-self: end; min-height: 2.75rem; padding: 0 .25rem; border: 0; background: none; font-size: .9063rem; color: var(--tinta-2); text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
 .limpar:hover { color: var(--vermelho); }
 
@@ -118,4 +123,3 @@
   .faixa__voltar span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .abas button { padding-inline: .5rem; font-size: .875rem; gap: .4rem; }
 }
-@media (prefers-reduced-motion: no-preference) { .resumo__dentro { animation: girar-holo 9s linear infinite; } }

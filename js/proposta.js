@@ -1,4 +1,4 @@
-// Página "Monte a proposta": lê o formulário, escreve o pedido ao vivo e abre o WhatsApp.
+// Página "Solicitar proposta": lê o formulário, atualiza o resumo e abre o WhatsApp.
 // O resumo na tela e a mensagem enviada saem da mesma função (montar), para nunca divergirem.
 (function () {
   'use strict';
@@ -8,7 +8,8 @@
   var c = (window.PORTFOLIO && window.PORTFOLIO.contato) || {};
   var numero = String(c.whatsapp || '').replace(/\D/g, '');
   var email = String(c.email || '').trim();
-  var CHAVE = 'proposta-samuel-v1';
+  var CHAVE = 'proposta-samuel-v2';
+  try { localStorage.removeItem('proposta-samuel-v1'); } catch (e) { /* respostas do formulário antigo */ }
 
   var form = $('#proposta');
   var resumo = $('#resumo');
@@ -33,60 +34,48 @@
     return itens.length < 2 ? itens.join('') : itens.slice(0, -1).join(', ') + ' e ' + itens[itens.length - 1];
   }
 
-  /* ---------- pedido: parágrafos feitos de texto fixo, valores (v) e lacunas (vazio) ---------- */
-  function v(texto) { return { v: texto }; }
-  function ou(texto, rotulo) { return texto ? v(texto) : { vazio: rotulo }; }
-
+  /* ---------- resumo: linhas de rótulo e valor; as obrigatórias aparecem mesmo vazias ---------- */
   function montar(d) {
-    var p = [['Olá, Samuel! Montei meu pedido pelo seu site.']];
-    var quem = ['Sou ', ou(d.nome, 'seu nome'), ', do negócio ', ou(d.negocio, 'nome do negócio')];
-    if (d.ramo) quem.push(' (', v(d.ramo), ')');
-    if (d.cidade) quem.push(', em ', v(d.cidade));
-    p.push(quem.concat('.'));
-
-    var preciso = ['Preciso de: ', ou(d.tipo, 'o que você precisa'), '.'];
-    if (d.atual === 'nao') preciso.push(' Será o meu ', v('primeiro site'), '.');
-    if (d.atual === 'sim') {
-      preciso.push(' Quero ', v('melhorar o site que já tenho'));
-      if (d.endereco) preciso.push(': ', v(d.endereco)); else preciso.push('.');
-    }
-    p.push(preciso);
-
-    if (temItens(d) && d.quantidade) p.push(['Quantidade de produtos ou serviços: ', v(d.quantidade), '.']);
-    if (d.recursos.length) p.push(['O site deve ter: ', v(juntar(d.recursos)), '.']);
-    if (d.material.length) p.push(['Já tenho: ', v(juntar(d.material)), '.']);
-    if (d.estilo.length) p.push(['Estilo: ', v(juntar(d.estilo)), '.']);
-    if (d.referencia) p.push(['Um site que eu gosto: ', v(d.referencia)]);
-    if (d.prazo === 'data') p.push(['Prazo: ', v(d.data || 'tenho uma data certa')]);
-    else if (d.prazo) p.push(['Prazo: ', v(d.prazo), '.']);
-    if (d.extra) p.push(['Mais detalhes: ', v(d.extra)]);
-    return p;
+    var linhas = [
+      ['Nome', d.nome, true],
+      ['Empresa', d.negocio, true],
+      ['Segmento', d.ramo],
+      ['Cidade', d.cidade],
+      ['Projeto', d.tipo, true],
+      ['Volume', temItens(d) ? d.quantidade : ''],
+      ['Site atual', d.atual === 'sim' ? d.endereco || 'Sim' : d.atual ? 'Não possui' : ''],
+      ['Recursos', d.recursos.join(', ')],
+      ['Materiais', d.material.join(', ')],
+      ['Estilo', d.estilo.join(', ')],
+      ['Referência', d.referencia],
+      ['Prazo', d.prazo === 'data' ? d.data || 'Data específica' : d.prazo],
+      ['Informações', d.extra]
+    ];
+    return linhas.filter(function (l) { return l[1] || l[2]; });
   }
-  function emTexto(paragrafos) {
-    return paragrafos.map(function (p) {
-      return p.map(function (x) { return typeof x === 'string' ? x : x.v || '[' + x.vazio + ']'; }).join('');
-    }).join('\n\n');
+  function emTexto(linhas) {
+    return 'Olá, Samuel! Gostaria de solicitar uma proposta.\n\n' +
+      linhas.map(function (l) { return '*' + l[0] + ':* ' + l[1]; }).join('\n');
   }
-  function desenhar(paragrafos) {
+  function desenhar(linhas) {
     resumo.textContent = '';
-    paragrafos.forEach(function (p) {
-      var el = document.createElement('p');
-      p.forEach(function (x) {
-        if (typeof x === 'string') { el.appendChild(document.createTextNode(x)); return; }
-        var m = document.createElement(x.v ? 'mark' : 'span');
-        if (!x.v) m.className = 'vazio';
-        m.textContent = x.v || x.vazio;
-        el.appendChild(m);
-      });
-      resumo.appendChild(el);
+    linhas.forEach(function (l) {
+      var par = document.createElement('div');
+      var dt = document.createElement('dt');
+      var dd = document.createElement('dd');
+      dt.textContent = l[0];
+      dd.textContent = l[1] || '—';
+      par.appendChild(dt);
+      par.appendChild(dd);
+      resumo.appendChild(par);
     });
   }
 
   /* ---------- o que ainda falta ---------- */
   var OBRIGATORIOS = [
-    { campo: 'nome', rotulo: 'seu nome' },
-    { campo: 'negocio', rotulo: 'nome do negócio' },
-    { campo: 'tipo', rotulo: 'o que você precisa' }
+    { campo: 'nome', rotulo: 'nome' },
+    { campo: 'negocio', rotulo: 'empresa' },
+    { campo: 'tipo', rotulo: 'tipo de projeto' }
   ];
   function pendentes(d) { return OBRIGATORIOS.filter(function (o) { return !d[o.campo]; }); }
   function irPara(campo) {
@@ -97,7 +86,7 @@
   function mostrarFalta(lista) {
     falta.textContent = '';
     if (!lista.length) return;
-    falta.appendChild(document.createTextNode('Falta preencher: '));
+    falta.appendChild(document.createTextNode('Pendente: '));
     lista.forEach(function (o, i) {
       if (i) falta.appendChild(document.createTextNode(i === lista.length - 1 ? ' e ' : ', '));
       var b = document.createElement('button');
@@ -155,7 +144,7 @@
     tentou = true;
     marcarErros(lista);
     if (!lista.length) return d;
-    avisar('Falta preencher: ' + juntar(lista.map(function (o) { return o.rotulo; })) + '.', true);
+    avisar('Preencha os campos obrigatórios: ' + juntar(lista.map(function (o) { return o.rotulo; })) + '.', true);
     irPara(lista[0].campo);
     return null;
   }
@@ -168,8 +157,7 @@
   /* ---------- enviar, copiar e limpar ---------- */
   if (!numero) {
     $('#enviar').textContent = 'Enviar por e-mail';
-    $('#nota').textContent = 'O seu e-mail abre com a mensagem pronta para você conferir e enviar.';
-    if (!email) $('#enviar').hidden = $('#nota').hidden = true;
+    if (!email) $('#enviar').hidden = true;
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -179,7 +167,7 @@
     var corpo = encodeURIComponent(emTexto(montar(d)));
     window.open(numero ? 'https://wa.me/' + numero + '?text=' + corpo
       : 'mailto:' + email + '?subject=' + encodeURIComponent('Proposta para ' + d.negocio) + '&body=' + corpo, '_blank', 'noopener');
-    avisar(numero ? 'Confira a mensagem no WhatsApp e toque em enviar.' : 'Confira a mensagem no seu e-mail e envie.');
+    avisar(numero ? 'Conclua o envio no WhatsApp.' : 'Conclua o envio no e-mail.');
   });
 
   $('#copiar').addEventListener('click', function () {
@@ -187,20 +175,20 @@
     if (!d) return;
     var falhou = function () {
       getSelection().selectAllChildren(resumo);
-      avisar('Não consegui copiar sozinho. O texto está selecionado: copie com o botão direito ou Ctrl+C.', true);
+      avisar('Cópia automática indisponível. O resumo foi selecionado para cópia manual.', true);
     };
     if (!navigator.clipboard) { falhou(); return; }
-    navigator.clipboard.writeText(emTexto(montar(d))).then(function () { avisar('Pedido copiado.'); }, falhou);
+    navigator.clipboard.writeText(emTexto(montar(d))).then(function () { avisar('Resumo copiado.'); }, falhou);
   });
 
   $('#limpar').addEventListener('click', function () {
-    if (!confirm('Apagar todas as respostas desta página?')) return;
+    if (!confirm('Limpar todos os campos do formulário?')) return;
     form.reset();
     try { localStorage.removeItem(CHAVE); } catch (e) { /* nada guardado */ }
     tentou = false;
     marcarErros([]);
     atualizar();
-    avisar('Respostas apagadas.');
+    avisar('Formulário limpo.');
   });
 
   /* ---------- abas ---------- */
