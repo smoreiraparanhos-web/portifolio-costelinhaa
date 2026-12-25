@@ -5,7 +5,7 @@ Site estático em HTML, CSS e JavaScript, sem dependências, pronto para o GitHu
 ## Estrutura
 
 ```
-index.html                      conteúdo: início, soluções, trajetória, projetos (carrossel), processo, contato e perguntas
+index.html                      conteúdo: início, exemplos por ramo (carrossel), clientes, valor, como funciona, contato e perguntas
 proposta.html                   página "Solicitar proposta": cinco blocos que viram uma solicitação no WhatsApp
 css/estilo.css                  apresentação (cores, fonte e medidas no topo, em :root)
 css/proposta.css                só o que é da página da proposta (cores e botões vêm de estilo.css)
@@ -13,6 +13,7 @@ js/dados.js                     ← EDITE AQUI: WhatsApp, e-mail e GitHub
 js/principal.js                 comportamento: menu das telas pequenas, faixa de progresso, entrada das seções, barra do celular, contato e formulário
 js/cartao.js                    cartão 3D da abertura: agarrar, girar, virar e voltar com inércia
 js/carrossel.js                 projetos em ciclo contínuo: passagem automática, arraste, setas e pontos
+js/ramos.js                     escolha de ramo: mostra um ramo por vez e leva o carrossel ao exemplo
 js/proposta.js                  resumo, envio, cópia, abas e respostas guardadas no navegador
 assets/projetos/<projeto>/      capturas reais (WebP) geradas pelo script
 assets/img/                     ícone da aba e imagem de compartilhamento
@@ -34,7 +35,10 @@ Depois abra `http://localhost:8000`.
 - **Formulário:** não envia nada sozinho. Ele monta a mensagem e abre o WhatsApp para a pessoa conferir e enviar.
 - **Página da proposta:** para incluir uma opção, copie um `<label>` do grupo em `proposta.html` e troque o `value` (é o texto que vai na mensagem). Os rótulos de cada linha ficam em `montar()`, no `js/proposta.js`, usada tanto no resumo quanto no envio.
 - **Projeto:** os cartões ficam no carrossel (`#trilho`), clientes primeiro. Cada `<li class="projeto">` tem a imagem, a condição do projeto (cliente, proposta, conceito, projeto próprio, demonstração), nome, resumo, dois destaques e o link. Descreva a condição real e não inclua resultados que não possam ser comprovados.
-- **Trajetória:** só fatos verificáveis (primeiro e segundo cliente, número de projetos). Revise ao incluir um projeto: a contagem (“treze”) aparece na trajetória.
+- **Ramos:** cada `<li>` de `#ramos` tem o ramo, a frase, o exemplo e a mensagem do WhatsApp (`data-wpp`). `data-projeto` liga o ramo ao cartão do carrossel com o mesmo nome.
+- **Convites:** todo link com `data-wpp` abre o WhatsApp. Vazio, usa a mensagem de `js/dados.js`.
+- **Quem entra na vitrine:** clientes reais e demonstrações. Site feito para oferecer a uma loja fica fora daqui até a loja virar cliente. As capturas da Locomotiva, JM Açaí, Acimar e LS Stores continuam em `assets/projetos/`.
+- **Valor:** o preço inicial aparece na abertura, na seção Valor, nas perguntas, na barra do celular e na descrição da página. Mude em todos.
 - **Código no verso do cartão:** é um QR que leva a `proposta.html`. Se o endereço do site mudar, gere outro (`pip install segno`) e troque o `<path>`.
 - **Cores e fonte:** no topo de `css/estilo.css`.
 - **Depois de mudar CSS ou JS:** troque o número `?v=` nos links do `index.html` e do `proposta.html`, para o navegador não usar a versão antiga.

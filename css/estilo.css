@@ -248,6 +248,7 @@ h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); font-weight: 800; line-height: 1.0
   .inicio .acoes { flex-wrap: nowrap; }
   .inicio .acoes .botao { padding-inline: 1rem; font-size: .9375rem; }
 }
+@media (max-width: 24em) { .inicio .acoes { flex-wrap: wrap; } .inicio .acoes .botao { width: 100%; padding-inline: 1rem; } .inicio__texto { min-width: 0; } .ramos .botao { max-width: 100%; white-space: normal; text-align: center; } }
 @media (max-width: 21.5em) { .inicio .acoes .botao::after { display: none; } }
 
 /* ============================ SEÇÕES ============================ */
@@ -284,6 +285,7 @@ h3 { font-size: 1.1875rem; font-weight: 750; line-height: 1.25; letter-spacing: 
 .cartao:hover .cartao__tela svg { transform: scale(1.08); }
 .cartao h3, .cartao > p { padding-inline: .3rem; }
 .cartao > p { font-size: .9688rem; color: var(--tinta-2); }
+.cartao > .cartao__valor { font-size: 1.0625rem; font-weight: 750; color: var(--roxo); }
 
 .chamada { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .75rem 1.25rem; margin-top: clamp(2rem, 4vw, 3rem); }
 .chamada p { font-size: .9375rem; color: var(--tinta-2); }
@@ -297,11 +299,26 @@ h3 { font-size: 1.1875rem; font-weight: 750; line-height: 1.25; letter-spacing: 
 .linha__ponto--cheio { border: 0; background: linear-gradient(135deg, var(--roxo), var(--roxo-2)); box-shadow: 0 0 0 6px rgb(124 92 255 / .16), 0 .8rem 1.6rem -.8rem rgb(91 63 224 / .8); }
 .linha__ponto--cheio svg { stroke: #fff; }
 .linha h3 { font-size: 1.5rem; }
+.linha .ver { justify-self: center; }
 .linha p { max-width: 17rem; color: var(--tinta-2); font-size: .9688rem; }
 @media (min-width: 48em) {
   .linha { grid-template-columns: repeat(3, 1fr); }
   .linha::before { content: ""; position: absolute; top: 1.7rem; left: 16.66%; right: 16.66%; height: 1px; background: linear-gradient(90deg, var(--borda-forte), var(--roxo-2)); }
 }
+
+/* ---------- escolha de ramo ---------- */
+.ramos { width: min(100% - 2 * var(--margem), var(--largura)); margin-inline: auto; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.ramos li { display: grid; gap: .5rem; align-content: start; justify-items: start; }
+.ramos li[hidden] { display: none; }
+.ramos p { color: var(--tinta-2); }
+.ramos .ramos__exemplo { font-size: .9375rem; color: var(--tinta-3); }
+.ramos .botao { margin-top: .5rem; }
+.ramos--um { grid-template-columns: minmax(0, 38rem); justify-content: center; margin-bottom: 1rem; }
+.ramos--um li { justify-items: center; text-align: center; min-height: 13rem; }
+.ramos__botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; width: min(100% - 2 * var(--margem), 50rem); margin: 0 auto 2rem; }
+.ramos__botoes button { min-height: 2.75rem; padding: .3rem 1.05rem; border: 1px solid var(--borda-forte); border-radius: 999px; background: #fff; font-size: .9688rem; font-weight: 650; cursor: pointer; }
+.ramos__botoes button:hover { border-color: var(--roxo); color: var(--roxo); }
+.ramos__botoes button[aria-pressed="true"] { border-color: var(--roxo); background: var(--roxo); color: #fff; }
 
 /* ---------- carrossel de projetos ---------- */
 .carrossel { position: relative; }
@@ -334,6 +351,7 @@ h3 { font-size: 1.1875rem; font-weight: 750; line-height: 1.25; letter-spacing: 
 .projeto > p { font-size: .9375rem; color: var(--tinta-2); }
 .ver { display: inline-flex; align-items: center; gap: .35rem; justify-self: start; min-height: 2.75rem; font-weight: 700; color: var(--roxo); text-decoration: none; }
 .ver::after { content: "↗"; transition: transform 200ms var(--curva); }
+.ver--seguir::after { content: "→"; }
 .ver:hover::after { transform: translate(.15rem, -.15rem); }
 .carrossel__controles { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: -1rem; }
 .botao-seta { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; padding: 0; border-radius: 50%; border: 1px solid var(--borda-forte); background: #fff; cursor: pointer; transition: border-color 200ms, transform 200ms; }
@@ -359,6 +377,7 @@ h3 { font-size: 1.1875rem; font-weight: 750; line-height: 1.25; letter-spacing: 
 .etapas p { color: var(--tinta-2); font-size: .9688rem; }
 @media (min-width: 40em) { .etapas { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 60em) { .etapas { grid-template-columns: repeat(3, 1fr); } .etapas li { padding-block: 1.9rem; } }
+@media (min-width: 60em) { .etapas--quatro { grid-template-columns: repeat(4, 1fr); } }
 .nota-escopo { max-width: 40rem; margin: 1.75rem auto 0; text-align: center; font-size: .9375rem; color: var(--tinta-2); }
 
 /* ---------- contato ---------- */

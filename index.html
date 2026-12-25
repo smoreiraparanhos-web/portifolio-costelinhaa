@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Samuel Paranhos · Sites para negócios</title>
-  <meta name="description" content="Samuel Paranhos, desenvolvedor web em Eldorado do Sul (RS). Crio sites, catálogos digitais e soluções sob medida para pequenos negócios, com escopo e prazo definidos.">
+  <meta name="description" content="Sites para comércios de Eldorado do Sul e região. O cliente vê seus produtos e preços e chama no WhatsApp. A partir de R$ 500, com a ideia da página inicial antes de fechar.">
   <link rel="canonical" href="https://smoreiraparanhos-web.github.io/portifolio-costelinhaa/">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="Samuel Paranhos · Sites para negócios">
-  <meta property="og:description" content="Sites, catálogos digitais e soluções sob medida para pequenos negócios.">
+  <meta property="og:description" content="O cliente vê, escolhe e chama no WhatsApp. Sites para comércios de Eldorado do Sul e região.">
   <meta property="og:url" content="https://smoreiraparanhos-web.github.io/portifolio-costelinhaa/">
   <meta property="og:image" content="https://smoreiraparanhos-web.github.io/portifolio-costelinhaa/assets/img/compartilhar.jpg">
   <meta property="og:image:width" content="1200">
@@ -20,12 +20,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Space+Mono&display=swap">
-  <link rel="stylesheet" href="css/estilo.css?v=20261225-7">
+  <link rel="stylesheet" href="css/estilo.css?v=20261225-8">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="js/dados.js?v=20261225-7" defer></script>
-  <script src="js/principal.js?v=20261225-7" defer></script>
-  <script src="js/cartao.js?v=20261225-7" defer></script>
-  <script src="js/carrossel.js?v=20261225-7" defer></script>
+  <script src="js/dados.js?v=20261225-8" defer></script>
+  <script src="js/principal.js?v=20261225-8" defer></script>
+  <script src="js/cartao.js?v=20261225-8" defer></script>
+  <script src="js/carrossel.js?v=20261225-8" defer></script>
+  <script src="js/ramos.js?v=20261225-8" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,7 +41,7 @@
   </script>
 </head>
 <body>
-  <a class="pular" href="#projetos">Pular para os projetos</a>
+  <a class="pular" href="#projetos">Pular para os exemplos</a>
   <div class="progresso" aria-hidden="true"><span id="progresso"></span></div>
 
   <!-- Símbolo da chave, reaproveitado no topo, no cartão e no rodapé -->
@@ -60,19 +61,19 @@
         <span>Samuel Paranhos</span>
       </a>
       <nav class="topo__nav" id="menu" aria-label="Seções">
-        <a href="#solucoes">Soluções</a>
-        <a href="#projetos">Projetos</a>
-        <a href="#processo">Processo</a>
-        <a href="#perguntas">Perguntas</a>
+        <a href="#projetos">Exemplos</a>
+        <a href="#clientes">Clientes</a>
+        <a href="#valor">Valor</a>
+        <a href="#processo">Como funciona</a>
         <a href="#contato">Contato</a>
-        <a class="topo__so-menu" href="proposta.html">Solicitar proposta</a>
+        <a class="topo__so-menu" data-wpp href="#contato">Quero uma ideia</a>
       </nav>
       <div class="topo__acoes">
         <a class="botao botao--contorno botao--pequeno topo__github" href="https://github.com/smoreiraparanhos-web" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 22v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 3.8 5.4 4.1 5.4 4.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 10.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"/></svg>
           GitHub<span class="sr"> (abre em nova aba)</span>
         </a>
-        <a class="botao botao--roxo botao--pequeno topo__chamada" href="proposta.html">Solicitar proposta</a>
+        <a class="botao botao--roxo botao--pequeno topo__chamada" data-wpp href="#contato">Quero uma ideia</a>
         <button class="topo__menu" id="abrir-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="topo__tracos" aria-hidden="true"></span>Menu</button>
       </div>
     </div>
@@ -118,169 +119,149 @@
 
       <div class="inicio__texto">
         <p class="assinatura"><svg aria-hidden="true"><use href="#chave"/></svg><span><small>Desenvolvedor web</small>Samuel Paranhos</span></p>
-        <h1 id="inicio-titulo">Seu negócio merece uma presença digital <span class="destaque">à altura do que oferece.</span></h1>
-        <p class="inicio__frase">Desenvolvo sites, catálogos e sistemas sob medida para empresas que querem apresentar melhor seus produtos e serviços.</p>
+        <h1 id="inicio-titulo">Seu cliente vê, escolhe <span class="destaque">e chama no WhatsApp.</span></h1>
+        <p class="inicio__frase">Faço sites para comércios de Eldorado do Sul e região. Produtos, preços, horário e endereço ficam em um só link, sem o cliente precisar perguntar tudo.</p>
         <ol class="trilha" aria-label="Etapas do trabalho">
-          <li>Diagnóstico</li><li>Planejamento</li><li>Desenvolvimento</li><li>Publicação</li>
+          <li>Conversa</li><li>Ideia</li><li>Site</li><li>No ar</li>
         </ol>
         <div class="acoes">
-          <a class="botao botao--roxo botao--grande" href="proposta.html">Solicitar proposta</a>
-          <a class="botao botao--contorno botao--grande" href="#projetos">Ver projetos</a>
+          <a class="botao botao--roxo botao--grande" data-wpp href="#contato">Quero uma ideia para o meu negócio</a>
+          <a class="botao botao--contorno botao--grande" href="#projetos">Ver exemplos</a>
         </div>
-        <p class="inicio__nota">Orçamento sem compromisso, com escopo e prazo definidos.</p>
+        <p class="inicio__nota"><b>A partir de R$ 500.</b> Você vê a ideia da página inicial antes de fechar.</p>
       </div>
     </section>
 
-    <!-- ================= SOLUÇÕES ================= -->
-    <section class="secao" id="solucoes" aria-labelledby="solucoes-titulo">
-      <header class="cabeca">
-        <h2 id="solucoes-titulo">Soluções digitais <span>para cada etapa do negócio.</span></h2>
-        <p>Do primeiro site institucional a sistemas adaptados à rotina da empresa.</p>
-      </header>
-      <ul class="cartoes">
-        <li class="cartao" data-revela>
-          <p class="cartao__topo"><span>Presença digital</span><i aria-hidden="true"></i></p>
-          <div class="cartao__tela"><span class="aneis"></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-          <h3>Site institucional</h3>
-          <p>Apresentação da empresa, dos serviços e dos canais de contato em um único endereço.</p>
-        </li>
-        <li class="cartao" data-revela>
-          <p class="cartao__topo"><span>Catálogo digital</span><i aria-hidden="true"></i></p>
-          <div class="cartao__tela"><span class="aneis"></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
-          <h3>Catálogo de produtos</h3>
-          <p>Produtos organizados por categoria, com busca, preços e consulta pelo WhatsApp.</p>
-        </li>
-        <li class="cartao" data-revela>
-          <p class="cartao__topo"><span>Plataforma sob medida</span><i aria-hidden="true"></i></p>
-          <div class="cartao__tela"><span class="aneis"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></div>
-          <h3>Sistemas e painéis</h3>
-          <p>Cadastros, pedidos e agendamentos em um painel administrado pela própria empresa.</p>
-        </li>
-      </ul>
-      <div class="chamada">
-        <a class="botao botao--roxo" href="proposta.html">Solicitar uma proposta</a>
-        <a class="botao botao--contorno" href="#contato">Entrar em contato</a>
-      </div>
-    </section>
-
-    <!-- ================= TRAJETÓRIA ================= -->
-    <section class="secao" id="sobre" aria-labelledby="sobre-titulo">
-      <header class="cabeca">
-        <h2 id="sobre-titulo">Trajetória <span>construída projeto a projeto.</span></h2>
-        <p>Samuel Moreira Paranhos, desenvolvedor web em Eldorado do Sul (RS). Atendimento direto, do planejamento à entrega.</p>
-      </header>
-      <ol class="linha" data-revela>
-        <li>
-          <span class="linha__ponto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/></svg></span>
-          <h3>Primeiro cliente</h3>
-          <p>Rodrigues TheBarber, barbearia. Site aprovado e publicado em domínio próprio.</p>
-        </li>
-        <li>
-          <span class="linha__ponto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg></span>
-          <h3>Segundo cliente</h3>
-          <p>Mailon Brito, construção civil em Guaíba. Site aprovado pelo cliente.</p>
-        </li>
-        <li>
-          <span class="linha__ponto linha__ponto--cheio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7M14 8h6v6"/></svg></span>
-          <h3>Treze projetos</h3>
-          <p>Portfólio com trabalhos para clientes, conceitos e projetos próprios.</p>
-        </li>
-      </ol>
-    </section>
-
-    <!-- ================= PROJETOS ================= -->
+    <!-- ================= EXEMPLOS POR RAMO ================= -->
     <section class="secao secao--larga" id="projetos" aria-labelledby="projetos-titulo">
       <header class="cabeca">
-        <h2 id="projetos-titulo">Projetos <span>para diferentes segmentos.</span></h2>
-        <p>Trabalhos para clientes, conceitos e projetos próprios. Os conceitos são estudos de design e não representam os sites oficiais das marcas.</p>
+        <h2 id="projetos-titulo">Qual é o seu ramo? <span>Veja o que o site faz por ele.</span></h2>
       </header>
+      <ul class="ramos" id="ramos">
+        <li data-projeto="rodrigues">
+          <h3>Barbearia</h3>
+          <p>O cliente vê os cortes e os preços e escolhe o horário.</p>
+          <p class="ramos__exemplo">Veja o exemplo: Rodrigues TheBarber</p>
+          <a class="botao botao--roxo" data-wpp="Olá, Samuel! Quero uma ideia de site para uma barbearia." href="#contato">Quero uma ideia para uma barbearia</a>
+        </li>
+        <li data-projeto="lume">
+          <h3>Bar e bebidas</h3>
+          <p>O cliente vê o que tem hoje, monta a lista e manda o pedido pronto.</p>
+          <p class="ramos__exemplo">Exemplo com recursos parecidos: Lume Pizzaria</p>
+          <a class="botao botao--roxo" data-wpp="Olá, Samuel! Quero uma ideia de site para um bar." href="#contato">Quero uma ideia para um bar</a>
+        </li>
+        <li data-projeto="tostado">
+          <h3>Lanchonete</h3>
+          <p>O cliente escolhe no cardápio com fotos e manda o pedido completo.</p>
+          <p class="ramos__exemplo">Veja o exemplo: Tostado Burger</p>
+          <a class="botao botao--roxo" data-wpp="Olá, Samuel! Quero uma ideia de site para uma lanchonete." href="#contato">Quero uma ideia para uma lanchonete</a>
+        </li>
+        <li data-projeto="lume">
+          <h3>Pizzaria</h3>
+          <p>O cliente escolhe o tamanho e os sabores antes de chamar.</p>
+          <p class="ramos__exemplo">Veja o exemplo: Lume Pizzaria</p>
+          <a class="botao botao--roxo" data-wpp="Olá, Samuel! Quero uma ideia de site para uma pizzaria." href="#contato">Quero uma ideia para uma pizzaria</a>
+        </li>
+        <li data-projeto="tostado">
+          <h3>Confeitaria</h3>
+          <p>O cliente vê os bolos e doces, lê as regras da encomenda e já diz a data.</p>
+          <p class="ramos__exemplo">Exemplo com recursos parecidos: Tostado Burger</p>
+          <a class="botao botao--roxo" data-wpp="Olá, Samuel! Quero uma ideia de site para uma confeitaria." href="#contato">Quero uma ideia para uma confeitaria</a>
+        </li>
+        <li data-projeto="mailon">
+          <h3>Oficina</h3>
+          <p>O cliente vê os serviços e as promoções e pede o orçamento dizendo qual é o carro.</p>
+          <p class="ramos__exemplo">Exemplo com recursos parecidos: Mailon Brito</p>
+          <a class="botao botao--roxo" data-wpp="Olá, Samuel! Quero uma ideia de site para uma oficina." href="#contato">Quero uma ideia para uma oficina</a>
+        </li>
+        <li data-projeto="mare">
+          <h3>Loja</h3>
+          <p>O cliente encontra os produtos por categoria e pergunta por aquele que gostou.</p>
+          <p class="ramos__exemplo">Veja o exemplo: Maré de Essências</p>
+          <a class="botao botao--roxo" data-wpp="Olá, Samuel! Quero uma ideia de site para uma loja." href="#contato">Quero uma ideia para uma loja</a>
+        </li>
+        <li data-projeto="acsa">
+          <h3>Moda</h3>
+          <p>A cliente vê as peças em detalhe e chama pelo modelo que quer.</p>
+          <p class="ramos__exemplo">Veja o exemplo: ACSA</p>
+          <a class="botao botao--roxo" data-wpp="Olá, Samuel! Quero uma ideia de site para uma loja de moda." href="#contato">Quero uma ideia para uma loja de moda</a>
+        </li>
+        <li data-projeto="mailon">
+          <h3>Obras e reparos</h3>
+          <p>O cliente vê os tipos de serviço e envia os dados para o orçamento.</p>
+          <p class="ramos__exemplo">Veja o exemplo: Mailon Brito</p>
+          <a class="botao botao--roxo" data-wpp="Olá, Samuel! Quero uma ideia de site para um serviço de obras." href="#contato">Quero uma ideia para um serviço de obras</a>
+        </li>
+        <li data-projeto="luna">
+          <h3>Consultório</h3>
+          <p>O paciente conhece os tratamentos e o espaço antes de marcar.</p>
+          <p class="ramos__exemplo">Veja o exemplo: Luna</p>
+          <a class="botao botao--roxo" data-wpp="Olá, Samuel! Quero uma ideia de site para um consultório." href="#contato">Quero uma ideia para um consultório</a>
+        </li>
+        <li data-projeto="gas-de-bairro">
+          <h3>Entregas</h3>
+          <p>O cliente repete o pedido sem precisar ligar.</p>
+          <p class="ramos__exemplo">Veja o exemplo: Gás de Bairro</p>
+          <a class="botao botao--roxo" data-wpp="Olá, Samuel! Quero uma ideia de site para um serviço de entregas." href="#contato">Quero uma ideia para um serviço de entregas</a>
+        </li>
+        <li>
+          <h3>Outro ramo</h3>
+          <p>Me conte o que você vende e como o cliente chega até você. A ideia parte daí.</p>
+          <a class="botao botao--roxo" data-wpp="Olá, Samuel! Quero uma ideia de site para o meu negócio. Meu ramo é: " href="#contato">Contar sobre o meu negócio</a>
+        </li>
+      </ul>
       <div class="carrossel" id="carrossel">
-        <ul class="carrossel__trilho" id="trilho" tabindex="0" aria-label="Projetos">
-          <li class="projeto">
+        <ul class="carrossel__trilho" id="trilho" tabindex="0" aria-label="Exemplos de sites">
+          <li class="projeto" data-projeto="rodrigues">
             <p class="projeto__topo"><span class="condicao condicao--real"><i></i>Cliente</span><span>Barbearia</span></p>
             <div class="projeto__tela"><img src="assets/projetos/rodrigues/abertura-computador.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Página inicial do site Rodrigues TheBarber."></div>
             <h3>Rodrigues TheBarber</h3>
             <p>Serviços, preços e agendamento em quatro etapas, com painel de confirmação para o profissional.</p>
             <a class="ver" href="https://rodriguesthebarber.com.br/" target="_blank" rel="noopener">Ver projeto<span class="sr"> Rodrigues TheBarber (abre em nova aba)</span></a>
           </li>
-          <li class="projeto">
+          <li class="projeto" data-projeto="mailon">
             <p class="projeto__topo"><span class="condicao condicao--real"><i></i>Cliente</span><span>Construção</span></p>
             <div class="projeto__tela"><img src="assets/projetos/mailon/abertura-computador.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Página inicial do site de Mailon Brito, pedreiro em Guaíba."></div>
             <h3>Mailon Brito</h3>
             <p>Serviços, tipos de obra e solicitação de orçamento integrada ao WhatsApp.</p>
             <a class="ver" href="https://smoreiraparanhos-web.github.io/apresenta-o-Mailon-Brito2/" target="_blank" rel="noopener">Ver projeto<span class="sr"> Mailon Brito (abre em nova aba)</span></a>
           </li>
-          <li class="projeto">
-            <p class="projeto__topo"><span class="condicao"><i></i>Proposta</span><span>Moda</span></p>
-            <div class="projeto__tela"><img src="assets/projetos/ls-stores/abertura-computador.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Página inicial da proposta de site para a LS Stores."></div>
-            <h3>LS Stores</h3>
-            <p>Proposta de catálogo de moda com busca e sacola de consulta.</p>
-            <a class="ver" href="https://smoreiraparanhos-web.github.io/LS-Store/" target="_blank" rel="noopener">Ver projeto<span class="sr"> LS Stores (abre em nova aba)</span></a>
-          </li>
-          <li class="projeto">
-            <p class="projeto__topo"><span class="condicao"><i></i>Conceito</span><span>Serviços</span></p>
-            <div class="projeto__tela"><img src="assets/projetos/acimar/abertura-computador.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Página inicial do projeto conceito para Acimar Marins, com desenho técnico em linhas."></div>
-            <h3>Acimar Marins</h3>
-            <p>Site institucional de refrigeração, elétrica, hidráulica e obras, com desenho técnico em 3D.</p>
-            <a class="ver" href="https://smoreiraparanhos-web.github.io/Acimar/" target="_blank" rel="noopener">Ver projeto<span class="sr"> Acimar Marins (abre em nova aba)</span></a>
-          </li>
-          <li class="projeto">
+          <li class="projeto" data-projeto="acsa">
             <p class="projeto__topo"><span class="condicao"><i></i>Conceito</span><span>Moda</span></p>
             <div class="projeto__tela"><img src="assets/projetos/acsa/abertura-computador.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Página inicial do projeto conceito para o ateliê de vestidos ACSA."></div>
             <h3>ACSA</h3>
             <p>Vitrine e lookbook interativo para ateliê de vestidos. Peças e fotos ilustrativas.</p>
             <a class="ver" href="https://smoreiraparanhos-web.github.io/Acsa/" target="_blank" rel="noopener">Ver projeto<span class="sr"> ACSA (abre em nova aba)</span></a>
           </li>
-          <li class="projeto">
-            <p class="projeto__topo"><span class="condicao"><i></i>Conceito</span><span>Açaí</span></p>
-            <div class="projeto__tela"><img src="assets/projetos/jm-acai/abertura-computador.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Página inicial do projeto conceito para a JM Açaí."></div>
-            <h3>JM Açaí</h3>
-            <p>Site e loja com cardápio, personalização de pedidos e sacola.</p>
-            <a class="ver" href="https://smoreiraparanhos-web.github.io/jmacai/" target="_blank" rel="noopener">Ver projeto<span class="sr"> JM Açaí (abre em nova aba)</span></a>
-          </li>
-          <li class="projeto">
+          <li class="projeto" data-projeto="luna">
             <p class="projeto__topo"><span class="condicao"><i></i>Conceito</span><span>Odontologia</span></p>
             <div class="projeto__tela"><img src="assets/projetos/luna/abertura-computador.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Página inicial do projeto conceito para uma clínica odontológica, Luna."></div>
             <h3>Luna</h3>
             <p>Site institucional para clínica odontológica. Imagens ilustrativas.</p>
             <a class="ver" href="https://smoreiraparanhos-web.github.io/Luna/" target="_blank" rel="noopener">Ver projeto<span class="sr"> Luna (abre em nova aba)</span></a>
           </li>
-          <li class="projeto">
+          <li class="projeto" data-projeto="lume">
             <p class="projeto__topo"><span class="condicao"><i></i>Demonstração</span><span>Pizzaria</span></p>
             <div class="projeto__tela"><img src="assets/projetos/lume/abertura-computador.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Página inicial da Lume Pizzaria, negócio fictício, com uma pizza ilustrada."></div>
             <h3>Lume Pizzaria</h3>
             <p>Seleção visual de sabores e tamanhos, com sacola de pedidos. Marca fictícia.</p>
             <a class="ver" href="https://smoreiraparanhos-web.github.io/Pizzaria/" target="_blank" rel="noopener">Ver projeto<span class="sr"> Lume Pizzaria (abre em nova aba)</span></a>
           </li>
-          <li class="projeto">
+          <li class="projeto" data-projeto="tostado">
             <p class="projeto__topo"><span class="condicao"><i></i>Demonstração</span><span>Lanches</span></p>
             <div class="projeto__tela"><img src="assets/projetos/tostado/abertura-computador.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Página inicial da Tostado Burger, negócio fictício, com um hambúrguer ilustrado."></div>
             <h3>Tostado Burger</h3>
             <p>Cardápio ilustrado e animado, com sacola de pedidos. Marca fictícia.</p>
             <a class="ver" href="https://smoreiraparanhos-web.github.io/Tostado-Burger/" target="_blank" rel="noopener">Ver projeto<span class="sr"> Tostado Burger (abre em nova aba)</span></a>
           </li>
-          <li class="projeto">
-            <p class="projeto__topo"><span class="condicao"><i></i>Projeto próprio</span><span>Receitas</span></p>
-            <div class="projeto__tela"><img src="assets/projetos/colher-de-prosa/abertura-computador.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Página inicial do portal de receitas Colher de Prosa."></div>
-            <h3>Colher de Prosa</h3>
-            <p>Portal com 90 receitas brasileiras, ajuste de porções e busca por ingredientes.</p>
-            <a class="ver" href="https://smoreiraparanhos-web.github.io/Colher-de-prosa/" target="_blank" rel="noopener">Ver projeto<span class="sr"> Colher de Prosa (abre em nova aba)</span></a>
-          </li>
-          <li class="projeto">
+          <li class="projeto" data-projeto="gas-de-bairro">
             <p class="projeto__topo"><span class="condicao"><i></i>Demonstração</span><span>Entregas</span></p>
             <div class="projeto__tela"><img src="assets/projetos/gas-de-bairro/abertura-computador.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Tela do app Gás de Bairro em modo demonstração."></div>
             <h3>Gás de Bairro</h3>
             <p>Aplicativo para pedidos de gás de cozinha, em versão demonstrativa.</p>
             <a class="ver" href="https://smoreiraparanhos-web.github.io/gas-de-bairro/" target="_blank" rel="noopener">Ver projeto<span class="sr"> Gás de Bairro (abre em nova aba)</span></a>
           </li>
-          <li class="projeto">
-            <p class="projeto__topo"><span class="condicao"><i></i>Projeto próprio</span><span>Bem-estar</span></p>
-            <div class="projeto__tela"><img src="assets/projetos/entre-nos/abertura-computador.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Página inicial da plataforma Entre Nós."></div>
-            <h3>Entre Nós</h3>
-            <p>Plataforma de saúde emocional com leituras e pausas guiadas, sem cadastro nem rastreamento.</p>
-            <a class="ver" href="https://smoreiraparanhos-web.github.io/entre-nos/" target="_blank" rel="noopener">Ver projeto<span class="sr"> Entre Nós (abre em nova aba)</span></a>
-          </li>
-          <li class="projeto">
+          <li class="projeto" data-projeto="mare">
             <p class="projeto__topo"><span class="condicao"><i></i>Demonstração</span><span>Perfumaria</span></p>
             <div class="projeto__tela"><img src="assets/projetos/mare/abertura-computador.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Página inicial da vitrine Maré de Essências."></div>
             <h3>Maré de Essências</h3>
@@ -296,37 +277,97 @@
           <button class="botao-seta" type="button" id="pausar" aria-label="Pausar a passagem automática" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="icone-pausa" d="M9 6v12M15 6v12"/><path class="icone-play" d="M9 6l9 6-9 6z"/></svg></button>
         </div>
       </div>
+      <p class="nota-escopo">Só os projetos marcados como Cliente são de negócios atendidos. Os demais são demonstrações.</p>
+    </section>
+
+    <!-- ================= CLIENTES ================= -->
+    <section class="secao" id="clientes" aria-labelledby="clientes-titulo">
+      <header class="cabeca">
+        <h2 id="clientes-titulo">Quem já tem o seu <span>e onde você entra.</span></h2>
+        <p>Sou Samuel Paranhos, de Eldorado do Sul. Você fala direto comigo, da primeira conversa ao site no ar.</p>
+      </header>
+      <ol class="linha" data-revela>
+        <li>
+          <span class="linha__ponto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/></svg></span>
+          <h3>Rodrigues TheBarber</h3>
+          <p>Barbearia em Eldorado do Sul. Serviços, preços e horário em um endereço próprio.</p>
+          <a class="ver" href="https://rodriguesthebarber.com.br/" target="_blank" rel="noopener">Abrir o site<span class="sr"> Rodrigues TheBarber (abre em nova aba)</span></a>
+        </li>
+        <li>
+          <span class="linha__ponto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg></span>
+          <h3>Mailon Brito</h3>
+          <p>Construção civil em Guaíba. Os tipos de obra e o pedido de orçamento em uma página.</p>
+          <a class="ver" href="https://smoreiraparanhos-web.github.io/apresenta-o-Mailon-Brito2/" target="_blank" rel="noopener">Abrir o site<span class="sr"> Mailon Brito (abre em nova aba)</span></a>
+        </li>
+        <li>
+          <span class="linha__ponto linha__ponto--cheio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7M14 8h6v6"/></svg></span>
+          <h3>O próximo pode ser o seu</h3>
+          <p>Começa com uma conversa e uma ideia da página inicial, sem compromisso.</p>
+          <a class="ver ver--seguir" data-wpp href="#contato">Quero uma ideia</a>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ================= VALOR ================= -->
+    <section class="secao" id="valor" aria-labelledby="valor-titulo">
+      <header class="cabeca">
+        <h2 id="valor-titulo">Comece com uma página. <span>Cresça quando precisar.</span></h2>
+        <p>O valor é fechado por escrito antes de começar: 30% de entrada no Pix e o restante na entrega.</p>
+      </header>
+      <ul class="cartoes">
+        <li class="cartao" data-revela>
+          <p class="cartao__topo"><span>Presença digital</span><i aria-hidden="true"></i></p>
+          <div class="cartao__tela"><span class="aneis"></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h3>Site de uma página</h3>
+          <p class="cartao__valor">A partir de R$ 500</p>
+          <p>Até seis partes, como serviços, fotos e mapa, com botão do WhatsApp e duas rodadas de ajustes. No ar em até 7 dias depois que você envia textos e fotos.</p>
+        </li>
+        <li class="cartao" data-revela>
+          <p class="cartao__topo"><span>Catálogo digital</span><i aria-hidden="true"></i></p>
+          <div class="cartao__tela"><span class="aneis"></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          <h3>Catálogo com lista de pedido</h3>
+          <p class="cartao__valor">Valor na proposta</p>
+          <p>O cliente busca, vê o preço, monta a lista e envia tudo em uma mensagem.</p>
+        </li>
+        <li class="cartao" data-revela>
+          <p class="cartao__topo"><span>Plataforma sob medida</span><i aria-hidden="true"></i></p>
+          <div class="cartao__tela"><span class="aneis"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></div>
+          <h3>Agendamento e painel</h3>
+          <p class="cartao__valor">Valor na proposta</p>
+          <p>Horários, pedidos e cadastros em um painel que você mesmo administra.</p>
+        </li>
+      </ul>
+      <div class="chamada">
+        <a class="botao botao--roxo" data-wpp href="#contato">Quero uma ideia para o meu negócio</a>
+        <a class="botao botao--contorno" href="proposta.html">Já sei o que preciso</a>
+      </div>
     </section>
 
     <!-- ================= PROCESSO ================= -->
     <section class="secao" id="processo" aria-labelledby="processo-titulo">
       <header class="cabeca">
-        <h2 id="processo-titulo">Processo de trabalho <span>do diagnóstico à publicação.</span></h2>
-        <p>Seis etapas, com escopo, prazo e condições definidos desde o início.</p>
+        <h2 id="processo-titulo">Como funciona, <span>sem surpresa no caminho.</span></h2>
       </header>
-      <ol class="etapas" data-revela>
-        <li><span aria-hidden="true">01</span><h3>Diagnóstico</h3><p>Levantamento dos objetivos, do público e das necessidades da empresa.</p></li>
-        <li><span aria-hidden="true">02</span><h3>Planejamento</h3><p>Definição das entregas, do prazo e das condições.</p></li>
-        <li><span aria-hidden="true">03</span><h3>Direção visual</h3><p>Aparência e estrutura do site, submetidas à aprovação do cliente.</p></li>
-        <li><span aria-hidden="true">04</span><h3>Desenvolvimento</h3><p>Programação das páginas e dos recursos, a partir da versão para celular.</p></li>
-        <li><span aria-hidden="true">05</span><h3>Testes</h3><p>Validação em celular, tablet e computador.</p></li>
-        <li><span aria-hidden="true">06</span><h3>Publicação</h3><p>Site no ar e orientações de uso.</p></li>
+      <ol class="etapas etapas--quatro" data-revela>
+        <li><span aria-hidden="true">01</span><h3>Você me conta</h3><p>O que vende, para quem e o que o cliente mais pergunta.</p></li>
+        <li><span aria-hidden="true">02</span><h3>Eu mostro a ideia</h3><p>A página inicial com a cara do seu negócio. Se não gostar, não paga nada.</p></li>
+        <li><span aria-hidden="true">03</span><h3>A gente fecha</h3><p>O que entra, o valor e o prazo por escrito, com 30% de entrada.</p></li>
+        <li><span aria-hidden="true">04</span><h3>Seu site no ar</h3><p>Testado no celular e no computador. O restante é pago na entrega.</p></li>
       </ol>
-      <p class="nota-escopo">Manutenção, suporte, hospedagem e atualização de conteúdo após a entrega são contratados à parte.</p>
+      <p class="nota-escopo">Domínio, hospedagem e manutenção depois da entrega são combinados à parte.</p>
     </section>
 
     <!-- ================= CONTATO ================= -->
     <section class="secao" id="contato" aria-labelledby="contato-titulo">
       <div class="oferta">
         <div class="oferta__texto">
-          <h2 id="contato-titulo">Fale sobre o seu projeto</h2>
+          <h2 id="contato-titulo">Conte sobre o seu negócio</h2>
           <ul class="vantagens">
-            <li><strong>Atendimento direto</strong><span>contato com o desenvolvedor em todas as etapas</span></li>
-            <li><strong>Escopo definido</strong><span>entregas, prazo e condições acordados previamente</span></li>
-            <li><strong>Design responsivo</strong><span>celular, tablet e computador</span></li>
-            <li><strong>Entrega orientada</strong><span>publicação do site e orientações de uso</span></li>
+            <li><strong>Sem compromisso</strong><span>você vê a ideia antes de decidir</span></li>
+            <li><strong>Tudo por escrito</strong><span>o que entra, o valor e o prazo</span></li>
+            <li><strong>Perto de você</strong><span>atendimento em Eldorado do Sul e região</span></li>
           </ul>
-          <a class="convite" href="proposta.html"><svg aria-hidden="true"><use href="#chave"/></svg><span><strong>Solicitar proposta</strong>Informe as necessidades do projeto em um formulário completo</span></a>
+          <a class="convite" href="proposta.html"><svg aria-hidden="true"><use href="#chave"/></svg><span><strong>Já sabe o que precisa?</strong>Preencha o formulário completo e receba a proposta</span></a>
           <ul class="canais" id="canais"></ul>
           <noscript><p>WhatsApp <a href="https://wa.me/5551996263127">(51) 99626-3127</a> · <a href="mailto:smoreiraparanhos@gmail.com">smoreiraparanhos@gmail.com</a></p></noscript>
         </div>
@@ -360,12 +401,16 @@
       <h2 id="perguntas-titulo">Perguntas frequentes</h2>
       <div class="perguntas__lista">
         <details>
+          <summary>Já tenho Instagram. Para que um site?</summary>
+          <p>No Instagram, preços e informações se perdem entre publicações e destaques. No site, tudo fica no mesmo lugar, e o link continua na sua bio.</p>
+        </details>
+        <details>
           <summary>Quanto custa um site?</summary>
-          <p>O investimento varia conforme a solução: site institucional, catálogo ou sistema. O valor é apresentado na proposta, com escopo e prazo, e o orçamento é sem compromisso.</p>
+          <p>O site de uma página começa em R$ 500. Catálogo e agendamento têm valor próprio, informado na proposta. São 30% de entrada no Pix e o restante na entrega.</p>
         </details>
         <details>
           <summary>Qual é o prazo de entrega?</summary>
-          <p>O prazo é definido no planejamento, de acordo com o tamanho do projeto e o envio de textos e fotos, e registrado por escrito antes do início.</p>
+          <p>O site de uma página fica pronto em até 7 dias depois que você envia textos e fotos. Nos outros projetos, o prazo vai por escrito na proposta.</p>
         </details>
         <details>
           <summary>O site funciona em celulares?</summary>
@@ -381,7 +426,7 @@
         </details>
         <details>
           <summary>É possível solicitar alterações após a entrega?</summary>
-          <p>Os ajustes previstos no escopo estão incluídos. Alterações posteriores, como novas páginas ou troca de conteúdo, são orçadas à parte.</p>
+          <p>Duas rodadas de ajustes estão incluídas antes da entrega. Mudanças posteriores, como páginas novas ou troca de conteúdo, são orçadas à parte.</p>
         </details>
         <p class="perguntas__mais">Outras dúvidas podem ser enviadas pelo WhatsApp.</p>
         <div id="botao-duvida"></div>
@@ -397,8 +442,8 @@
 
   <!-- Barra fixa no celular -->
   <div class="barra-celular" id="barra-celular">
-    <p><b>Orçamento sem compromisso</b><span>Escopo e prazo definidos</span></p>
-    <a class="botao botao--roxo botao--pequeno" href="proposta.html">Solicitar proposta</a>
+    <p><b>A partir de R$ 500</b><span>Primeiro, a ideia</span></p>
+    <a class="botao botao--roxo botao--pequeno" data-wpp href="#contato">Quero uma ideia</a>
   </div>
 </body>
 </html>
