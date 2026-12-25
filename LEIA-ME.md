@@ -9,6 +9,8 @@ index.html                      conteúdo: início, exemplos por ramo (carrossel
 proposta.html                   página "Solicitar proposta": cinco blocos que viram uma solicitação no WhatsApp
 css/estilo.css                  apresentação (cores, fonte e medidas no topo, em :root)
 css/proposta.css                só o que é da página da proposta (cores e botões vêm de estilo.css)
+para/<loja>/                    proposta particular de uma loja (fora do Google, sem link no site)
+para/para.css                   só o que é das propostas
 js/dados.js                     ← EDITE AQUI: WhatsApp, e-mail e GitHub
 js/principal.js                 comportamento: menu das telas pequenas, faixa de progresso, entrada das seções, barra do celular, contato e formulário
 js/cartao.js                    cartão 3D da abertura: agarrar, girar, virar e voltar com inércia
@@ -38,6 +40,7 @@ Depois abra `http://localhost:8000`.
 - **Ramos:** cada `<li>` de `#ramos` tem o ramo, a frase, o exemplo e a mensagem do WhatsApp (`data-wpp`). `data-projeto` liga o ramo ao cartão do carrossel com o mesmo nome.
 - **Convites:** todo link com `data-wpp` abre o WhatsApp. Vazio, usa a mensagem de `js/dados.js`.
 - **Quem entra na vitrine:** clientes reais e demonstrações. Site feito para oferecer a uma loja fica fora daqui até a loja virar cliente. As capturas da Locomotiva, JM Açaí, Acimar e LS Stores continuam em `assets/projetos/`.
+- **Nova proposta:** copie `para/locomotiva/` para `para/<loja>/`, troque textos, telas e valor, e mande o link só para o dono. A página não aparece no Google, mas quem tiver o link consegue abrir, e o repositório é público: não coloque nada sigiloso.
 - **Valor:** o preço inicial aparece na abertura, na seção Valor, nas perguntas, na barra do celular e na descrição da página. Mude em todos.
 - **Código no verso do cartão:** é um QR que leva a `proposta.html`. Se o endereço do site mudar, gere outro (`pip install segno`) e troque o `<path>`.
 - **Cores e fonte:** no topo de `css/estilo.css`.
