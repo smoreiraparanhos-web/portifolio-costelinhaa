@@ -4,7 +4,6 @@
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var temObservador = 'IntersectionObserver' in window;
   var c = (window.PORTFOLIO && window.PORTFOLIO.contato) || {};
 
@@ -40,14 +39,9 @@
     progresso();
   }
 
-  /* ---------- entrada suave e terminal ---------- */
+  /* ---------- entrada suave ---------- */
   var revelar = $$('[data-revela]');
-  function mostrar(el) {
-    el.classList.add('visto');
-    if (el.classList.contains('terminal') && !calmo) {
-      $$('li', el).forEach(function (li, i) { li.style.transitionDelay = (i * 280) + 'ms'; });
-    }
-  }
+  function mostrar(el) { el.classList.add('visto'); }
   if (temObservador) {
     var obs = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (e) { if (e.isIntersecting) { mostrar(e.target); obs.unobserve(e.target); } });
@@ -55,87 +49,6 @@
     revelar.forEach(function (el) { obs.observe(el); });
   } else {
     revelar.forEach(mostrar);
-  }
-
-  /* ---------- cartão de acesso: inclina com o mouse ---------- */
-  var cartao = $('#cartao-acesso');
-  if (cartao && !calmo && matchMedia('(hover: hover)').matches) {
-    var palco = cartao.parentNode;
-    palco.addEventListener('pointermove', function (e) {
-      var r = palco.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - .5;
-      var y = (e.clientY - r.top) / r.height - .5;
-      cartao.style.setProperty('--ry', (x * 16).toFixed(2) + 'deg');
-      cartao.style.setProperty('--rx', (y * -12).toFixed(2) + 'deg');
-    });
-    palco.addEventListener('pointerleave', function () {
-      cartao.style.setProperty('--ry', '0deg');
-      cartao.style.setProperty('--rx', '0deg');
-    });
-  }
-
-  /* ---------- carrossel de projetos ---------- */
-  var trilho = $('#trilho');
-  var controles = $('#controles');
-  if (trilho && controles) {
-    var cartoes = $$('.projeto', trilho);
-    var pontos = $('#pontos');
-    var contador = $('#contador');
-    var ant = $('[data-dir="-1"]', controles);
-    var prox = $('[data-dir="1"]', controles);
-    var atual = 0;
-    cartoes.forEach(function (p, i) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('aria-label', 'Projeto ' + (i + 1) + ': ' + $('h3', p).textContent);
-      b.addEventListener('click', function () { irPara(i); });
-      pontos.appendChild(b);
-    });
-    var botoes = $$('button', pontos);
-    controles.hidden = false;
-
-    function irPara(i) {
-      i = Math.max(0, Math.min(cartoes.length - 1, i));
-      var p = cartoes[i];
-      trilho.scrollTo({ left: p.offsetLeft - (trilho.clientWidth - p.offsetWidth) / 2, behavior: calmo ? 'auto' : 'smooth' });
-    }
-    function atualizar() {
-      var meio = trilho.scrollLeft + trilho.clientWidth / 2;
-      var melhor = 0, menor = Infinity;
-      cartoes.forEach(function (p, i) {
-        var centro = p.offsetLeft + p.offsetWidth / 2;
-        var d = (centro - meio) / (p.offsetWidth + 24);
-        if (Math.abs(d) < menor) { menor = Math.abs(d); melhor = i; }
-        if (!calmo) {
-          var lim = Math.max(-1.6, Math.min(1.6, d));
-          p.style.setProperty('--giro', (lim * -14).toFixed(2) + 'deg');
-          p.style.setProperty('--escala', (1 - Math.min(Math.abs(lim), 1.2) * .07).toFixed(3));
-        }
-      });
-      atual = melhor;
-      cartoes.forEach(function (p, i) { p.classList.toggle('atual', i === atual); });
-      botoes.forEach(function (b, i) { if (i === atual) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-      contador.textContent = (atual + 1) + ' de ' + cartoes.length;
-      ant.disabled = atual === 0;
-      prox.disabled = atual === cartoes.length - 1;
-    }
-    var pedido = false;
-    trilho.addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(function () { pedido = false; atualizar(); }); } }, { passive: true });
-    addEventListener('resize', atualizar);
-    ant.addEventListener('click', function () { irPara(atual - 1); });
-    prox.addEventListener('click', function () { irPara(atual + 1); });
-    trilho.addEventListener('keydown', function (e) {
-      if (e.target !== trilho) return;
-      if (e.key === 'ArrowRight') { e.preventDefault(); irPara(atual + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); irPara(atual - 1); }
-    });
-    atualizar();
-    // No computador, começa com um cartão de cada lado do primeiro destaque
-    if (trilho.clientWidth >= 900) {
-      var p1 = cartoes[1];
-      trilho.scrollLeft = p1.offsetLeft - (trilho.clientWidth - p1.offsetWidth) / 2;
-      atualizar();
-    }
   }
 
   /* ---------- barra fixa do celular: aparece depois da apresentação ---------- */
@@ -183,7 +96,7 @@
 
   var duvida = $('#botao-duvida');
   if (duvida && linkWpp) {
-    var b = el('a', 'botao botao--contorno botao--pequeno', 'Perguntar pelo WhatsApp');
+    var b = el('a', 'botao botao--contorno botao--pequeno', 'Falar pelo WhatsApp');
     b.href = linkWpp;
     novaAba(b);
     duvida.appendChild(b);
@@ -194,7 +107,7 @@
     var aviso = $('#formulario-aviso');
     if (!numero && email) {
       $('button[type="submit"]', formulario).textContent = 'Continuar no e-mail';
-      $('#formulario-nota').textContent = 'Nada é enviado por aqui: o formulário abre o seu e-mail com a mensagem pronta para você conferir e enviar.';
+      $('#formulario-nota').textContent = 'O envio é concluído no seu e-mail.';
     }
     if (!numero && !email) formulario.hidden = true;
     formulario.addEventListener('submit', function (e) {
@@ -206,14 +119,14 @@
       formulario.nome.setAttribute('aria-invalid', String(!nome));
       formulario.mensagem.setAttribute('aria-invalid', String(!texto));
       if (!nome || !texto) {
-        aviso.textContent = !nome && !texto ? 'Preencha seu nome e conte um pouco sobre o projeto.'
-          : !nome ? 'Preencha seu nome.' : 'Conte um pouco sobre o projeto.';
+        aviso.textContent = !nome && !texto ? 'Preencha o nome e a mensagem.'
+          : !nome ? 'Preencha o nome.' : 'Preencha a mensagem.';
         (!nome ? formulario.nome : formulario.mensagem).focus();
         return;
       }
       aviso.textContent = '';
       var corpo = 'Olá, Samuel! Sou ' + nome + (negocio ? ' (' + negocio + ')' : '') + '.\n' +
-        (tipo ? 'Procuro: ' + tipo + '.\n' : '') + '\n' + texto;
+        (tipo ? 'Solução: ' + tipo + '.\n' : '') + '\n' + texto;
       var destino = numero ? 'https://wa.me/' + numero + '?text=' + encodeURIComponent(corpo)
         : 'mailto:' + email + '?subject=' + encodeURIComponent('Projeto para ' + (negocio || nome)) + '&body=' + encodeURIComponent(corpo);
       window.open(destino, '_blank', 'noopener');
