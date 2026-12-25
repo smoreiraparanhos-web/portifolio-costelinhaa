@@ -20,15 +20,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&display=swap">
-  <link rel="stylesheet" href="css/estilo.css?v=20261225-14">
+  <link rel="stylesheet" href="css/estilo.css?v=20261225-15">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="js/dados.js?v=20261225-14" defer></script>
-  <script src="js/principal.js?v=20261225-14" defer></script>
-  <script src="js/simulador.js?v=20261225-14" defer></script>
-  <script src="js/aparelho.js?v=20261225-14" defer></script>
-  <script src="js/conta.js?v=20261225-14" defer></script>
-  <script src="js/carrossel.js?v=20261225-14" defer></script>
-  <script src="js/ramos.js?v=20261225-14" defer></script>
+  <script src="js/dados.js?v=20261225-15" defer></script>
+  <script src="js/principal.js?v=20261225-15" defer></script>
+  <script src="js/simulador.js?v=20261225-15" defer></script>
+  <script src="js/aparelho.js?v=20261225-15" defer></script>
+  <script src="js/loja.js?v=20261225-15" defer></script>
+  <script src="js/conta.js?v=20261225-15" defer></script>
+  <script src="js/carrossel.js?v=20261225-15" defer></script>
+  <script src="js/ramos.js?v=20261225-15" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -119,6 +120,18 @@
         </div>
         <div class="leitor" aria-hidden="true"><span class="leitor__marcas"></span><span class="leitor__luz"></span></div>
         <p class="palco__dica">Toque nas opções da tela e envie o pedido. Arraste para girar.</p>
+      </div>
+    </section>
+
+    <!-- ================= LOJA DE LUZ ================= -->
+    <section class="loja" id="loja" aria-labelledby="loja-titulo">
+      <div class="loja__palco">
+        <canvas aria-hidden="true"></canvas>
+        <h2 id="loja-titulo"><span>Seu cliente procura.</span> <span>Acha a sua loja.</span> <span>E o pedido chega.</span></h2>
+        <div class="loja__acao">
+          <button class="botao botao--claro" id="loja-pedido" type="button" hidden>Enviar um pedido</button>
+          <p id="loja-recebidos" role="status"></p>
+        </div>
       </div>
     </section>
 

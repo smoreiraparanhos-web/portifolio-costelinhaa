@@ -1,6 +1,6 @@
 # Portfólio — Samuel Paranhos
 
-Site estático em HTML, CSS e JavaScript, sem dependências, pronto para o GitHub Pages.
+Site estático em HTML, CSS e JavaScript; só a loja de luz usa uma biblioteca (Three.js, já incluída), pronto para o GitHub Pages.
 
 ## Estrutura
 
@@ -15,6 +15,9 @@ js/dados.js                     ← EDITE AQUI: WhatsApp, e-mail e GitHub
 js/principal.js                 comportamento: menu das telas pequenas, faixa de progresso, entrada das seções, barra do celular, contato e formulário
 js/simulador.js                 nome + ramo montam a tela do celular; a escolha vira a mensagem que o dono receberia
 js/aparelho.js                  celular 3D da abertura: agarrar, girar, virar e voltar com inércia
+js/loja.js                      liga a rolagem à loja de luz e só baixa a cena quando ela se aproxima
+js/cena-loja.js                 cena 3D da loja: fios, pétalas, vitrine e letreiro (WebGL com shaders próprios)
+js/vendor/three-0.170.min.js    Three.js 0.170 reduzido ao que a cena usa
 js/conta.js                     conta do tempo gasto com perguntas repetidas
 js/carrossel.js                 projetos em ciclo contínuo: passagem automática, arraste, setas e pontos
 js/ramos.js                     escolha de ramo: mostra um ramo por vez e leva o carrossel ao exemplo
@@ -46,6 +49,7 @@ Depois abra `http://localhost:8000`.
 - **Assuntos da conversa:** preço, pagamento, prazo, ajustes, domínio e hospedagem ficam fora da vitrine e das propostas. São tratados com o comerciante, por escrito, antes de fechar.
 - **Formulário completo:** `proposta.html`, com link na seção de soluções e na de contato.
 - **Simulador:** cada ramo é um item de `RAMOS`, no `js/simulador.js`. Não coloque preços: a tela é um exemplo.
+- **Loja de luz:** o letreiro usa o nome do simulador, e a cor do toldo vem de `TOLDOS`, no `js/cena-loja.js`. Sem WebGL aparece `assets/img/loja-de-luz.webp`.
 - **Conta da rotina:** usa só os números que a pessoa escolhe. Não prometa economia de tempo.
 - **Cores e fonte:** no topo de `css/estilo.css`.
 - **Depois de mudar CSS ou JS:** troque o número `?v=` nos links do `index.html` e do `proposta.html`, para o navegador não usar a versão antiga.

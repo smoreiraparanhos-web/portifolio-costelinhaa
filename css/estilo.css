@@ -241,6 +241,28 @@ h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); font-weight: 800; line-height: 1.0
 @media (max-width: 24em) { .inicio h1 { font-size: 1.85rem; } .ramos .botao { max-width: 100%; white-space: normal; text-align: center; } }
 @media (max-width: 21.5em) { .inicio .acoes .botao::after { display: none; } }
 
+/* ============================ LOJA DE LUZ ============================
+   Faixa escura: o palco fica preso na tela enquanto a rolagem constrói a loja.
+   A cena está em js/cena-loja.js; a imagem de fundo aparece até ela carregar. */
+.loja { position: relative; height: 260svh; background: #0b0914; color: #fff; }
+.loja__palco { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #0b0914 url("../assets/img/loja-de-luz.webp") center / cover no-repeat; }
+.loja canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 900ms; touch-action: pan-y; cursor: pointer; }
+.loja.viva canvas { opacity: 1; }
+.loja.viva .loja__palco { background-image: none; }
+.loja h2 { position: absolute; z-index: 1; top: max(5.75rem, 11svh); left: 0; right: 0; padding-inline: var(--margem); text-align: center; pointer-events: none; font-size: clamp(1.85rem, 3vw, 2.6rem); text-wrap: balance; }
+.js .loja.viva h2 span { opacity: .3; transition: opacity 500ms; }
+.js .loja.viva h2 span.acesa { opacity: 1; }
+.loja__acao { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(1.5rem, 5svh, 3rem); display: grid; justify-items: center; gap: .5rem; pointer-events: none; }
+.loja__acao .botao { pointer-events: auto; }
+.loja__acao p { min-height: 1.6em; font-size: .9375rem; color: #d9d2f2; }
+.botao--claro { background: #fff; color: var(--tinta); }
+.botao--claro[hidden] { display: none; }
+.botao--claro:hover { transform: translateY(-2px); }
+.loja :focus-visible { outline-color: #fff; }
+@media (max-width: 47.99em) { .loja h2 { top: 5.75rem; } .loja h2 span { display: block; } .js .loja__acao { bottom: calc(5.75rem + env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion: reduce) { .loja { height: 100svh; } .loja canvas, .loja h2 span { transition: none !important; } }
+html:not(.js) .loja { height: 100svh; }
+
 /* ============================ SEÇÕES ============================ */
 .secao { width: min(100% - 2 * var(--margem), var(--largura)); margin-inline: auto; padding-block: var(--respiro); }
 .secao--larga { width: 100%; }
