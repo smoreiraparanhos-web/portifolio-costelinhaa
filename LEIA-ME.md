@@ -42,7 +42,7 @@ Depois abra `http://localhost:8000`.
 - **Quem entra na vitrine:** clientes reais e demonstrações. Site feito para oferecer a uma loja fica fora daqui até a loja virar cliente. As capturas da Locomotiva, JM Açaí, Acimar e LS Stores continuam em `assets/projetos/`.
 - **Nova proposta:** copie `para/locomotiva/` para `para/<loja>/`, troque textos e telas, e mande o link só para o dono. A página não aparece no Google, mas quem tiver o link consegue abrir, e o repositório é público: não coloque nada sigiloso.
 - **Assuntos da conversa:** preço, pagamento, prazo, ajustes, domínio e hospedagem ficam fora da vitrine e das propostas. São tratados com o comerciante, por escrito, antes de fechar.
-- **Formulário completo:** `proposta.html` continua no ar, mas a vitrine não leva mais a ele. Mande o link só a quem já quer fechar.
+- **Formulário completo:** `proposta.html`, com link na seção de soluções e na de contato.
 - **Código no verso do cartão:** é um QR que leva a `proposta.html`. Se o endereço do site mudar, gere outro (`pip install segno`) e troque o `<path>`.
 - **Cores e fonte:** no topo de `css/estilo.css`.
 - **Depois de mudar CSS ou JS:** troque o número `?v=` nos links do `index.html` e do `proposta.html`, para o navegador não usar a versão antiga.
