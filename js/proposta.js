@@ -54,7 +54,7 @@
     return linhas.filter(function (l) { return l[1] || l[2]; });
   }
   function emTexto(linhas) {
-    return 'Olá, Samuel! Gostaria de solicitar uma proposta.\n\n' +
+    return 'Olá, Samuel! Preenchi o formulário do seu site.\n\n' +
       linhas.map(function (l) { return '*' + l[0] + ':* ' + l[1]; }).join('\n');
   }
   function desenhar(linhas) {
