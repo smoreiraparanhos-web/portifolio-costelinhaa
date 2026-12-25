@@ -3,7 +3,7 @@
 // Os projetos são servidos a partir de cópias locais, em "localhost".
 // Assim a Rodrigues TheBarber usa a própria agenda simulada (js/agenda-simulada.js)
 // e nenhum pedido de teste chega ao painel da barbearia. O navegador também
-// bloqueia qualquer endereço externo, exceto as fontes do Google.
+// bloqueia qualquer endereço externo, exceto as fontes do Google e as fotos do Unsplash (Luna).
 //
 // Como usar:
 //   1. Clone os projetos ao lado desta pasta (ou informe os caminhos):
@@ -37,13 +37,21 @@ const pastaMare = path.resolve(process.argv[3] || path.join(raiz, '../mare-de-es
 const so = (process.env.SO || '').split(',').filter(Boolean);
 const quer = (nome) => !so.length || so.includes(nome);
 // Projetos dos quais o portfólio usa só a tela de abertura no computador.
-// chave: [pasta do repositório ao lado desta, pasta de destino em assets/projetos]
+// chave: [pasta do repositório ao lado desta, pasta de destino em assets/projetos, botão a clicar antes da foto (opcional)]
+// A Acimar é feita em Astro: rode `npm ci && npm run build` nela antes, porque a captura usa a pasta dist.
 const ABERTURAS = {
   mailon: ['apresenta-o-Mailon-Brito2', 'mailon'],
   ls: ['LS-Store', 'ls-stores'],
   colher: ['Colher-de-prosa', 'colher-de-prosa'],
   gas: ['gas-de-bairro', 'gas-de-bairro'],
   entrenos: ['entre-nos', 'entre-nos'],
+  locomotiva: ['Locomotiva-bebidas', 'locomotiva', 'Sim, tenho'], // confirmação de idade
+  acimar: ['Acimar/dist', 'acimar'],
+  acsa: ['Acsa', 'acsa'],
+  jm: ['jmacai', 'jm-acai'],
+  luna: ['Luna', 'luna'],
+  lume: ['Pizzaria', 'lume'],
+  tostado: ['Tostado-Burger', 'tostado'],
 };
 const pastas = { rodrigues: pastaRodrigues, mare: pastaMare };
 for (const [chave, [repo]] of Object.entries(ABERTURAS)) pastas[chave] = path.resolve(raiz, '..', repo);
@@ -98,7 +106,7 @@ async function abrir(url, formato) {
   const ctx = await navegador.newContext({ ...formato, reducedMotion: 'reduce', locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' });
   await ctx.route('**/*', (r) => {
     const u = r.request().url();
-    if (u.startsWith('http://localhost:') || u.startsWith('https://fonts.googleapis.com') || u.startsWith('https://fonts.gstatic.com')) r.continue();
+    if (u.startsWith('http://localhost:') || u.startsWith('https://fonts.googleapis.com') || u.startsWith('https://fonts.gstatic.com') || u.startsWith('https://images.unsplash.com')) r.continue();
     else r.abort();
   });
   const pagina = await ctx.newPage();
@@ -110,6 +118,8 @@ async function abrir(url, formato) {
     scrollTo(0, 0);
   });
   await pagina.waitForTimeout(700);
+  // foto externa que não carregou não deixa o texto alternativo solto na captura
+  await pagina.evaluate(() => document.querySelectorAll('img').forEach((i) => { if (i.complete && !i.naturalWidth) i.style.visibility = 'hidden'; }));
   return { ctx, pagina };
 }
 
@@ -231,9 +241,10 @@ if (quer('mare')) {
 }
 
 /* ---------------- Demais projetos: só a abertura no computador ---------------- */
-for (const [chave, [, destino]] of Object.entries(ABERTURAS)) {
+for (const [chave, [, destino, botao]] of Object.entries(ABERTURAS)) {
   if (!quer(chave)) continue;
   const { ctx, pagina } = await abrir(enderecos[chave], DESKTOP);
+  if (botao) await pagina.getByRole('button', { name: botao }).click();
   await tela(pagina, `${destino}/abertura-computador`, { largura: 1920 });
   await ctx.close();
 }
@@ -253,6 +264,8 @@ for png, destino, largura in json.loads(sys.argv[1]):
     if im.width > largura:
         im = im.resize((largura, round(im.height * largura / im.width)), Image.LANCZOS)
     im.save(destino + '.webp', 'WEBP', quality=80, method=6)
+    if os.path.getsize(destino + '.webp') > 220000:  # texturas granuladas pesam muito
+        im.save(destino + '.webp', 'WEBP', quality=45, method=6)
     print(os.path.relpath(destino + '.webp'), im.width, 'x', im.height)
 `;
 try {
