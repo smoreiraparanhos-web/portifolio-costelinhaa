@@ -5,7 +5,7 @@ Site estático em HTML, CSS e JavaScript, sem dependências, pronto para o GitHu
 ## Estrutura
 
 ```
-index.html                      conteúdo: início, exemplos por ramo (carrossel), clientes, soluções, como funciona, contato e perguntas
+index.html                      conteúdo: início com simulador, exemplos por ramo (carrossel), clientes, rotina, soluções, como funciona, contato e perguntas
 proposta.html                   página "Solicitar proposta": cinco blocos que viram uma solicitação no WhatsApp
 css/estilo.css                  apresentação (cores, fonte e medidas no topo, em :root)
 css/proposta.css                só o que é da página da proposta (cores e botões vêm de estilo.css)
@@ -13,7 +13,9 @@ para/<loja>/                    proposta particular de uma loja (fora do Google,
 para/para.css                   só o que é das propostas
 js/dados.js                     ← EDITE AQUI: WhatsApp, e-mail e GitHub
 js/principal.js                 comportamento: menu das telas pequenas, faixa de progresso, entrada das seções, barra do celular, contato e formulário
-js/cartao.js                    cartão 3D da abertura: agarrar, girar, virar e voltar com inércia
+js/simulador.js                 nome + ramo montam a tela do celular; a escolha vira a mensagem que o dono receberia
+js/aparelho.js                  celular 3D da abertura: agarrar, girar, virar e voltar com inércia
+js/conta.js                     conta do tempo gasto com perguntas repetidas
 js/carrossel.js                 projetos em ciclo contínuo: passagem automática, arraste, setas e pontos
 js/ramos.js                     escolha de ramo: mostra um ramo por vez e leva o carrossel ao exemplo
 js/proposta.js                  resumo, envio, cópia, abas e respostas guardadas no navegador
@@ -43,7 +45,8 @@ Depois abra `http://localhost:8000`.
 - **Nova proposta:** copie `para/locomotiva/` para `para/<loja>/`, troque textos e telas, e mande o link só para o dono. A página não aparece no Google, mas quem tiver o link consegue abrir, e o repositório é público: não coloque nada sigiloso.
 - **Assuntos da conversa:** preço, pagamento, prazo, ajustes, domínio e hospedagem ficam fora da vitrine e das propostas. São tratados com o comerciante, por escrito, antes de fechar.
 - **Formulário completo:** `proposta.html`, com link na seção de soluções e na de contato.
-- **Código no verso do cartão:** é um QR que leva a `proposta.html`. Se o endereço do site mudar, gere outro (`pip install segno`) e troque o `<path>`.
+- **Simulador:** cada ramo é um item de `RAMOS`, no `js/simulador.js`. Não coloque preços: a tela é um exemplo.
+- **Conta da rotina:** usa só os números que a pessoa escolhe. Não prometa economia de tempo.
 - **Cores e fonte:** no topo de `css/estilo.css`.
 - **Depois de mudar CSS ou JS:** troque o número `?v=` nos links do `index.html` e do `proposta.html`, para o navegador não usar a versão antiga.
 
@@ -78,10 +81,10 @@ A conversão para WebP usa Python com Pillow (`pip install pillow`). Confira as 
 ## Sistema visual (resumo)
 
 - **Estilo:** claro e luminoso, com fundo branco, brilho lilás e muito espaço. Inspirado no modelo de página escolhido, com a identidade do Samuel.
-- **Peça central:** um cartão de acesso holográfico com a chave, flutuando sobre um leitor. Continua a ideia das chaves do portfólio antigo; a chave também é o ícone da marca.
-- **Cor:** roxo como cor principal (botões, destaques), vermelho como toque (fim do degradê do título, marca de cliente real) e o furta-cor nas bordas do cartão e do formulário.
-- **Tipografia:** Archivo, grossa e compacta nos títulos; Space Mono na legenda do cartão.
-- **Movimento:** o cartão flutua e pode ser agarrado e virado, o carrossel passa um projeto por vez em ciclo e as seções entram suavemente. Tudo é desativado com “reduzir movimento”, e a página funciona sem JavaScript.
+- **Peça central:** um celular 3D que mostra o site com o nome do negócio do visitante. A chave, ícone da marca, fica no verso.
+- **Cor:** roxo como cor principal (botões, destaques), vermelho como toque (fim do degradê do título, marca de cliente real) e o furta-cor na borda do formulário e no leitor.
+- **Tipografia:** Archivo, grossa e compacta nos títulos.
+- **Movimento:** o celular flutua e pode ser agarrado e virado, o carrossel passa um projeto por vez em ciclo e as seções entram suavemente. Tudo é desativado com “reduzir movimento”, e a página funciona sem JavaScript.
 
 ## Publicar no GitHub Pages
 
