@@ -311,6 +311,12 @@ h3 { font-size: 1.1875rem; font-weight: 750; line-height: 1.25; letter-spacing: 
 .vantagens li::before { content: ""; position: absolute; left: 0; top: 1.15rem; width: .85rem; height: 1.05rem; border-radius: .2rem; background: linear-gradient(160deg, #ffe39a, #b69cff, #8fdcff); }
 .vantagens strong { font-weight: 750; }
 .vantagens span { font-size: .9375rem; color: var(--tinta-2); }
+.convite { display: flex; align-items: center; gap: .9rem; padding: .9rem 1.1rem; border-radius: 1rem; border: 2px solid transparent; background: linear-gradient(#fff, #fff) padding-box, var(--holo) border-box; text-decoration: none; transition: transform 220ms var(--curva); }
+.convite::after { content: "→"; margin-left: auto; font-size: 1.25rem; color: var(--roxo); }
+.convite svg { flex: none; width: 1.8rem; height: 1.8rem; color: var(--roxo); }
+.convite span { display: grid; font-size: .9375rem; line-height: 1.4; color: var(--tinta-2); }
+.convite strong { font-size: 1.0625rem; font-weight: 750; color: var(--tinta); }
+@media (prefers-reduced-motion: no-preference) { .convite:hover { transform: translateY(-2px); } }
 .canais { display: flex; flex-wrap: wrap; gap: .6rem; }
 .canais a { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; padding: .3rem 1rem; border-radius: 999px; background: #fff; border: 1px solid var(--borda-forte); text-decoration: none; font-size: .9375rem; font-weight: 600; overflow-wrap: anywhere; transition: border-color 200ms, color 200ms; }
 .canais a:hover { border-color: var(--roxo); color: var(--roxo); }

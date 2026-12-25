@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Monte a proposta do seu site · Samuel Paranhos</title>
+  <meta name="description" content="Conte o que o seu negócio precisa em cinco blocos rápidos. O pedido se escreve sozinho e segue pelo WhatsApp para Samuel Paranhos, que responde com valor e prazo.">
+  <link rel="canonical" href="https://smoreiraparanhos-web.github.io/portifolio-costelinhaa/proposta.html">
+  <meta name="theme-color" content="#16122a">
+  <meta property="og:title" content="Monte a proposta do seu site">
+  <meta property="og:description" content="Cinco blocos rápidos e o pedido segue pronto pelo WhatsApp.">
+  <meta property="og:url" content="https://smoreiraparanhos-web.github.io/portifolio-costelinhaa/proposta.html">
+  <meta property="og:image" content="https://smoreiraparanhos-web.github.io/portifolio-costelinhaa/assets/img/compartilhar.jpg">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Space+Mono&display=swap">
+  <link rel="stylesheet" href="css/estilo.css?v=20261225-3">
+  <link rel="stylesheet" href="css/proposta.css?v=20261225-3">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/dados.js?v=20261225-3" defer></script>
+  <script src="js/proposta.js?v=20261225-3" defer></script>
+</head>
+<body class="pagina-proposta">
+  <a class="pular" href="#conteudo">Pular para o formulário</a>
+  <svg class="oculto" aria-hidden="true" focusable="false">
+    <symbol id="chave" viewBox="0 0 48 48">
+      <circle cx="17" cy="17" r="10.5" fill="none" stroke="currentColor" stroke-width="3.4"/>
+      <circle cx="17" cy="17" r="3.4" fill="currentColor"/>
+      <path d="M24.5 24.5 41 41M33 33l4.5-4.5M37.5 37.5l3.5-3.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <header class="faixa">
+    <div class="faixa__topo">
+      <a class="marca" href="index.html" aria-label="Samuel Paranhos, voltar ao portfólio">
+        <span class="marca__selo"><svg aria-hidden="true"><use href="#chave"/></svg></span>
+        <span>Samuel Paranhos</span>
+      </a>
+      <div class="abas" id="abas" role="tablist" aria-label="Etapas" hidden>
+        <button type="button" role="tab" id="aba-pedido" aria-controls="painel-pedido" aria-selected="true"><i aria-hidden="true">1</i>Seu pedido</button>
+        <button type="button" role="tab" id="aba-depois" aria-controls="painel-depois" aria-selected="false" tabindex="-1"><i aria-hidden="true">2</i>Depois do envio</button>
+      </div>
+      <a class="faixa__voltar" href="index.html">Voltar<span>&nbsp;ao portfólio</span></a>
+    </div>
+    <div class="faixa__texto">
+      <h1>Monte a proposta do seu site</h1>
+      <p>Responda de cima para baixo. O pedido se escreve sozinho, e eu respondo com valor e prazo.</p>
+      <p class="faixa__nota">O que você escreve fica só neste navegador até você enviar.</p>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <noscript><p class="sem-js">Esta página precisa de JavaScript para montar o pedido. Se preferir, fale direto pelo WhatsApp: <a href="https://wa.me/5551996263127">(51) 99626-3127</a>.</p></noscript>
+
+    <div id="painel-pedido" class="painel-pedido">
+      <form class="blocos" id="proposta" novalidate>
+        <section class="bloco" data-bloco="1" aria-labelledby="b1">
+          <h2 id="b1"><i aria-hidden="true">1</i>Seu negócio</h2>
+          <p class="bloco__sub">Comece pelo básico: quem é você e o que o negócio faz.</p>
+          <div class="dupla">
+            <label class="campo" for="nome"><span>Seu nome <b aria-hidden="true">*</b></span><input id="nome" name="nome" autocomplete="name" maxlength="80" required></label>
+            <label class="campo" for="negocio"><span>Nome do negócio <b aria-hidden="true">*</b></span><input id="negocio" name="negocio" autocomplete="organization" maxlength="80" required></label>
+            <label class="campo" for="ramo"><span>O que ele faz</span><input id="ramo" name="ramo" maxlength="100" placeholder="Ex.: confeitaria sob encomenda"></label>
+            <label class="campo" for="cidade"><span>Cidade</span><input id="cidade" name="cidade" autocomplete="address-level2" maxlength="60" placeholder="Ex.: Guaíba"></label>
+          </div>
+        </section>
+
+        <section class="bloco" data-bloco="2" aria-labelledby="b2">
+          <h2 id="b2"><i aria-hidden="true">2</i>O que você precisa</h2>
+          <fieldset class="grupo" id="tipo">
+            <legend>Escolha o mais próximo da sua ideia <b aria-hidden="true">*</b></legend>
+            <label class="opcao"><input type="radio" name="tipo" value="Presença digital" required><span><strong>Presença digital</strong><small>Um site que apresenta o negócio e leva até o contato</small></span></label>
+            <label class="opcao"><input type="radio" name="tipo" value="Catálogo digital"><span><strong>Catálogo digital</strong><small>Produtos com categorias, busca e consulta pelo WhatsApp</small></span></label>
+            <label class="opcao"><input type="radio" name="tipo" value="Plataforma sob medida"><span><strong>Plataforma sob medida</strong><small>Painéis, cadastros e pedidos para a rotina da empresa</small></span></label>
+            <label class="opcao"><input type="radio" name="tipo" value="Ainda não sei"><span><strong>Ainda não sei</strong><small>Eu ajudo você a escolher</small></span></label>
+          </fieldset>
+          <fieldset class="grupo">
+            <legend>Você já tem um site?</legend>
+            <label class="opcao"><input type="radio" name="atual" value="nao"><span>Não, é o primeiro</span></label>
+            <label class="opcao"><input type="radio" name="atual" value="sim"><span>Sim, quero melhorar</span></label>
+            <label class="campo campo--dentro" for="endereco" id="campo-endereco"><span>Endereço do site atual</span><input id="endereco" name="endereco" inputmode="url" autocomplete="url" maxlength="200" placeholder="Ex.: www.seunegocio.com.br"></label>
+          </fieldset>
+        </section>
+
+        <section class="bloco" data-bloco="3" aria-labelledby="b3">
+          <h2 id="b3"><i aria-hidden="true">3</i>O que o site deve ter</h2>
+          <fieldset class="grupo">
+            <legend>Marque tudo o que fizer sentido</legend>
+            <div class="fichas">
+              <label><input type="checkbox" name="recursos" value="lista de serviços"><span>Serviços</span></label>
+              <label><input type="checkbox" name="recursos" value="cardápio"><span>Cardápio</span></label>
+              <label><input type="checkbox" name="recursos" value="produtos com preço"><span>Produtos e preços</span></label>
+              <label><input type="checkbox" name="recursos" value="pedido pelo WhatsApp"><span>Pedido pelo WhatsApp</span></label>
+              <label><input type="checkbox" name="recursos" value="agendamento"><span>Agendamento</span></label>
+              <label><input type="checkbox" name="recursos" value="galeria de fotos"><span>Galeria de fotos</span></label>
+              <label><input type="checkbox" name="recursos" value="mapa e horário"><span>Mapa e horário</span></label>
+              <label><input type="checkbox" name="recursos" value="perguntas frequentes"><span>Perguntas frequentes</span></label>
+              <label><input type="checkbox" name="recursos" value="painel para eu atualizar"><span>Painel para atualizar</span></label>
+            </div>
+          </fieldset>
+        </section>
+
+        <section class="bloco" data-bloco="4" aria-labelledby="b4">
+          <h2 id="b4"><i aria-hidden="true">4</i>O que você já tem</h2>
+          <fieldset class="grupo">
+            <legend>Marque o que já está pronto. Se faltar algo, sem problema.</legend>
+            <label class="opcao"><input type="checkbox" name="material" value="logotipo"><span><strong>Logotipo</strong></span></label>
+            <label class="opcao"><input type="checkbox" name="material" value="fotos"><span><strong>Fotos próprias</strong><small>Do lugar, dos produtos ou dos trabalhos</small></span></label>
+            <label class="opcao"><input type="checkbox" name="material" value="textos"><span><strong>Textos</strong><small>Sobre o negócio, serviços ou lista de preços</small></span></label>
+            <label class="opcao"><input type="checkbox" name="material" value="domínio"><span><strong>Domínio</strong><small>O endereço, como seunegocio.com.br</small></span></label>
+          </fieldset>
+        </section>
+
+        <section class="bloco" data-bloco="5" aria-labelledby="b5">
+          <h2 id="b5"><i aria-hidden="true">5</i>O estilo</h2>
+          <fieldset class="grupo">
+            <legend>Que sensação o site deve passar?</legend>
+            <div class="fichas">
+              <label><input type="checkbox" name="estilo" value="moderno"><span>Moderno</span></label>
+              <label><input type="checkbox" name="estilo" value="minimalista"><span>Minimalista</span></label>
+              <label><input type="checkbox" name="estilo" value="elegante"><span>Elegante</span></label>
+              <label><input type="checkbox" name="estilo" value="acolhedor"><span>Acolhedor</span></label>
+              <label><input type="checkbox" name="estilo" value="divertido"><span>Divertido</span></label>
+              <label><input type="checkbox" name="estilo" value="ousado"><span>Ousado</span></label>
+              <label><input type="checkbox" name="estilo" value="natural"><span>Natural</span></label>
+              <label><input type="checkbox" name="estilo" value="clássico"><span>Clássico</span></label>
+              <label><input type="checkbox" name="estilo" value="sofisticado"><span>Sofisticado</span></label>
+            </div>
+          </fieldset>
+          <label class="campo" for="referencia"><span>Um site que você gosta (opcional)</span><input id="referencia" name="referencia" maxlength="200" placeholder="Cole o endereço ou escreva o nome"></label>
+          <label class="campo" for="extra"><span>Quer contar mais alguma coisa? (opcional)</span><textarea id="extra" name="extra" rows="3" maxlength="600" placeholder="Ex.: preciso para a inauguração, em março"></textarea></label>
+        </section>
+      </form>
+
+      <aside class="resumo" aria-labelledby="resumo-titulo">
+        <div class="resumo__dentro">
+          <p class="resumo__topo"><strong id="resumo-titulo">Seu pedido</strong><span>Muda enquanto você responde</span></p>
+          <div class="resumo__texto" id="resumo" tabindex="0" role="region" aria-labelledby="resumo-titulo"></div>
+          <p class="resumo__falta" id="falta"></p>
+          <p class="resumo__aviso" id="aviso" role="status"></p>
+          <button class="botao botao--roxo botao--grande" type="submit" form="proposta" id="enviar">Enviar pelo WhatsApp</button>
+          <button class="botao botao--contorno" type="button" id="copiar">Copiar o pedido</button>
+          <p class="resumo__nota" id="nota">O WhatsApp abre com a mensagem pronta para você conferir e enviar.</p>
+        </div>
+        <button class="limpar" type="button" id="limpar">Limpar minhas respostas</button>
+      </aside>
+    </div>
+
+    <section id="painel-depois" class="painel-depois" aria-labelledby="depois-titulo">
+      <h2 id="depois-titulo">O que acontece depois do envio</h2>
+      <ol>
+        <li class="bloco"><h3><i aria-hidden="true">1</i>Eu leio e tiro dúvidas</h3><p>A conversa segue no WhatsApp, direto comigo. Quem responde é quem desenvolve.</p></li>
+        <li class="bloco"><h3><i aria-hidden="true">2</i>Você recebe a proposta</h3><p>O que será entregue, o valor, o prazo e as condições, por escrito. O orçamento é sem compromisso.</p></li>
+        <li class="bloco"><h3><i aria-hidden="true">3</i>Você aprova o visual</h3><p>Antes de desenvolver, mostro a aparência e a organização do site para sua aprovação.</p></li>
+        <li class="bloco"><h3><i aria-hidden="true">4</i>O site vai ao ar</h3><p>Depois dos testes no celular, no tablet e no computador, com orientações de uso.</p></li>
+      </ol>
+      <p class="painel-depois__nota">Domínio, hospedagem e manutenção têm custos próprios e são combinados à parte.</p>
+      <button class="botao botao--roxo" type="button" id="voltar-pedido">Voltar ao meu pedido</button>
+    </section>
+  </main>
+
+  <footer class="rodape rodape--proposta">
+    <p>Samuel Paranhos · Desenvolvedor web · Eldorado do Sul, RS</p>
+    <a href="index.html">Voltar ao portfólio</a>
+  </footer>
+</body>
+</html>

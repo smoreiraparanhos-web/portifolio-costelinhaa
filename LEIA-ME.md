@@ -6,9 +6,12 @@ Site estático em HTML, CSS e JavaScript, sem dependências, pronto para o GitHu
 
 ```
 index.html                      conteúdo: início, soluções, trajetória, projetos (carrossel), processo, contato e perguntas
+proposta.html                   página "Monte a proposta": cinco blocos que viram um pedido no WhatsApp
 css/estilo.css                  apresentação (cores, fonte e medidas no topo, em :root)
+css/proposta.css                só o que é da página da proposta (cores e botões vêm de estilo.css)
 js/dados.js                     ← EDITE AQUI: WhatsApp, e-mail e GitHub
 js/principal.js                 comportamento: faixa de progresso, entrada das seções, cartão que inclina, carrossel, barra do celular, contato e formulário
+js/proposta.js                  resumo ao vivo, envio, cópia, abas e respostas guardadas no navegador
 assets/projetos/<projeto>/      capturas reais (WebP) geradas pelo script
 assets/img/                     ícone da aba e imagem de compartilhamento
 ferramentas/capturar-telas.mjs  gera as capturas a partir de cópias locais dos projetos
@@ -27,10 +30,11 @@ Depois abra `http://localhost:8000`.
 
 - **Contato:** em `js/dados.js`. O botão do WhatsApp, a lista "Onde me encontrar" e o destino do formulário saem desses dados. Ao trocar, atualize também o `<noscript>` da seção de contato no `index.html`.
 - **Formulário:** não envia nada sozinho. Ele monta a mensagem e abre o WhatsApp para a pessoa conferir e enviar.
+- **Página da proposta:** para incluir uma opção, copie um `<label>` do grupo em `proposta.html` e troque o `value` (é o texto que vai na mensagem). A frase de cada resposta fica em `montar()`, no `js/proposta.js`, usada tanto no resumo quanto no envio.
 - **Projeto:** os cartões ficam no carrossel (`#trilho`), clientes primeiro. Cada `<li class="projeto">` tem a imagem, a condição do projeto (cliente real, proposta apresentada, projeto conceito, negócio fictício, projeto próprio, demonstração), nome, resumo, dois destaques e o link. Descreva a condição real e não inclua resultados que não possam ser comprovados.
 - **Trajetória:** só fatos verificáveis (primeiro e segundo cliente, número de projetos). Revise ao incluir um projeto: a contagem (“quatorze”) aparece na trajetória e no título dos projetos.
 - **Cores e fonte:** no topo de `css/estilo.css`.
-- **Depois de mudar CSS ou JS:** troque o número `?v=` nos três links do `index.html`, para o navegador não usar a versão antiga.
+- **Depois de mudar CSS ou JS:** troque o número `?v=` nos links do `index.html` e do `proposta.html`, para o navegador não usar a versão antiga.
 
 ## Capturas
 
