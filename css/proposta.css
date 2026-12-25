@@ -59,8 +59,9 @@
 .opcao span { display: grid; }
 .opcao strong { font-weight: 650; }
 .opcao small { font-size: .9063rem; line-height: 1.45; color: var(--tinta-2); }
+.fichas + .campo--dentro { margin-top: .9rem; }
 .campo--dentro { margin: .3rem 0 0 .55rem; padding-left: 1.3rem; border-left: 2px solid var(--borda-forte); }
-.js .campo--dentro[hidden] { display: none; }
+.js .campo--dentro[hidden], .js .grupo[hidden] { display: none; }
 
 .fichas { display: flex; flex-wrap: wrap; gap: .55rem; }
 .fichas label { position: relative; cursor: pointer; }

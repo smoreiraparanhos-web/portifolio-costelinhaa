@@ -18,11 +18,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Space+Mono&display=swap">
-  <link rel="stylesheet" href="css/estilo.css?v=20261225-4">
-  <link rel="stylesheet" href="css/proposta.css?v=20261225-4">
+  <link rel="stylesheet" href="css/estilo.css?v=20261225-5">
+  <link rel="stylesheet" href="css/proposta.css?v=20261225-5">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="js/dados.js?v=20261225-4" defer></script>
-  <script src="js/proposta.js?v=20261225-4" defer></script>
+  <script src="js/dados.js?v=20261225-5" defer></script>
+  <script src="js/proposta.js?v=20261225-5" defer></script>
 </head>
 <body class="pagina-proposta">
   <a class="pular" href="#conteudo">Pular para o formulário</a>
@@ -78,6 +78,15 @@
             <label class="opcao"><input type="radio" name="tipo" value="Plataforma sob medida"><span><strong>Plataforma sob medida</strong><small>Painéis, cadastros e pedidos para a rotina da empresa</small></span></label>
             <label class="opcao"><input type="radio" name="tipo" value="Ainda não sei"><span><strong>Ainda não sei</strong><small>Eu ajudo você a escolher</small></span></label>
           </fieldset>
+          <fieldset class="grupo" id="grupo-quantidade">
+            <legend>Quantos produtos ou serviços, mais ou menos?</legend>
+            <div class="fichas">
+              <label><input type="radio" name="quantidade" value="até 20"><span>Até 20</span></label>
+              <label><input type="radio" name="quantidade" value="de 21 a 100"><span>De 21 a 100</span></label>
+              <label><input type="radio" name="quantidade" value="mais de 100"><span>Mais de 100</span></label>
+              <label><input type="radio" name="quantidade" value="ainda não sei"><span>Ainda não sei</span></label>
+            </div>
+          </fieldset>
           <fieldset class="grupo">
             <legend>Você já tem um site?</legend>
             <label class="opcao"><input type="radio" name="atual" value="nao"><span>Não, é o primeiro</span></label>
@@ -116,7 +125,7 @@
         </section>
 
         <section class="bloco" data-bloco="5" aria-labelledby="b5">
-          <h2 id="b5"><i aria-hidden="true">5</i>O estilo</h2>
+          <h2 id="b5"><i aria-hidden="true">5</i>O estilo e o prazo</h2>
           <fieldset class="grupo">
             <legend>Que sensação o site deve passar?</legend>
             <div class="fichas">
@@ -132,7 +141,16 @@
             </div>
           </fieldset>
           <label class="campo" for="referencia"><span>Um site que você gosta (opcional)</span><input id="referencia" name="referencia" maxlength="200" placeholder="Cole o endereço ou escreva o nome"></label>
-          <label class="campo" for="extra"><span>Quer contar mais alguma coisa? (opcional)</span><textarea id="extra" name="extra" rows="3" maxlength="600" placeholder="Ex.: preciso para a inauguração, em março"></textarea></label>
+          <fieldset class="grupo">
+            <legend>Para quando você precisa?</legend>
+            <div class="fichas">
+              <label><input type="radio" name="prazo" value="sem pressa"><span>Sem pressa</span></label>
+              <label><input type="radio" name="prazo" value="nos próximos meses"><span>Nos próximos meses</span></label>
+              <label><input type="radio" name="prazo" value="data"><span>Tenho uma data</span></label>
+            </div>
+            <label class="campo campo--dentro" for="data" id="campo-data"><span>Qual data?</span><input id="data" name="data" maxlength="80" placeholder="Ex.: inauguração em 15 de março"></label>
+          </fieldset>
+          <label class="campo" for="extra"><span>Quer contar mais alguma coisa? (opcional)</span><textarea id="extra" name="extra" rows="3" maxlength="600" placeholder="Ex.: quero receber pedidos também à noite"></textarea></label>
         </section>
       </form>
 
