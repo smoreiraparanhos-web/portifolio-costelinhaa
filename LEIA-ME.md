@@ -27,14 +27,14 @@ Depois abra `http://localhost:8000`.
 
 - **Contato:** em `js/dados.js`. O botão do WhatsApp, a lista "Onde me encontrar" e o destino do formulário saem desses dados. Ao trocar, atualize também o `<noscript>` da seção de contato no `index.html`.
 - **Formulário:** não envia nada sozinho. Ele monta a mensagem e abre o WhatsApp para a pessoa conferir e enviar.
-- **Projeto:** os cartões ficam no carrossel (`#trilho`), clientes primeiro. Cada `<li class="projeto">` tem a imagem, a condição do projeto (cliente real, proposta apresentada, projeto próprio, demonstração), nome, resumo, dois destaques e o link. Descreva a condição real e não inclua resultados que não possam ser comprovados.
-- **Trajetória:** só fatos verificáveis (primeiro e segundo cliente, número de projetos). Revise ao incluir um projeto.
+- **Projeto:** os cartões ficam no carrossel (`#trilho`), clientes primeiro. Cada `<li class="projeto">` tem a imagem, a condição do projeto (cliente real, proposta apresentada, projeto conceito, negócio fictício, projeto próprio, demonstração), nome, resumo, dois destaques e o link. Descreva a condição real e não inclua resultados que não possam ser comprovados.
+- **Trajetória:** só fatos verificáveis (primeiro e segundo cliente, número de projetos). Revise ao incluir um projeto: a contagem (“quatorze”) aparece na trajetória e no título dos projetos.
 - **Cores e fonte:** no topo de `css/estilo.css`.
 - **Depois de mudar CSS ou JS:** troque o número `?v=` nos três links do `index.html`, para o navegador não usar a versão antiga.
 
 ## Capturas
 
-As capturas mostram as interfaces reais. O script serve os projetos em `localhost`: a Rodrigues TheBarber usa a própria agenda simulada e nenhum pedido de teste chega à barbearia. Endereços externos ficam bloqueados (exceto as fontes do Google). 
+As capturas mostram as interfaces reais. O script serve os projetos em `localhost`: a Rodrigues TheBarber usa a própria agenda simulada e nenhum pedido de teste chega à barbearia. Endereços externos ficam bloqueados (exceto as fontes do Google e as fotos do Unsplash). 
 ```
 git clone https://github.com/smoreiraparanhos-web/rodriguesthebarber ../rodriguesthebarber
 git clone https://github.com/smoreiraparanhos-web/mare-de-essencias ../mare-de-essencias
@@ -43,12 +43,20 @@ git clone https://github.com/smoreiraparanhos-web/LS-Store ../LS-Store
 git clone https://github.com/smoreiraparanhos-web/Colher-de-prosa ../Colher-de-prosa
 git clone https://github.com/smoreiraparanhos-web/gas-de-bairro ../gas-de-bairro
 git clone https://github.com/smoreiraparanhos-web/entre-nos ../entre-nos
+git clone https://github.com/smoreiraparanhos-web/Locomotiva-bebidas ../Locomotiva-bebidas
+git clone https://github.com/smoreiraparanhos-web/Acimar ../Acimar
+git clone https://github.com/smoreiraparanhos-web/Acsa ../Acsa
+git clone https://github.com/smoreiraparanhos-web/jmacai ../jmacai
+git clone https://github.com/smoreiraparanhos-web/Luna ../Luna
+git clone https://github.com/smoreiraparanhos-web/Pizzaria ../Pizzaria
+git clone https://github.com/smoreiraparanhos-web/Tostado-Burger ../Tostado-Burger
+(cd ../Acimar && npm ci && npm run build)
 npm install --no-save playwright
 npx playwright install chromium
 node ferramentas/capturar-telas.mjs
 ```
 
-Para refazer só um projeto: `SO=mailon node ferramentas/capturar-telas.mjs` (`rodrigues`, `mare` ou uma chave da lista `ABERTURAS` do script: `mailon`, `ls`, `colher`, `gas`, `entrenos`). Para incluir outro projeto, acrescente-o em `ABERTURAS`. A captura `rodrigues/abertura-computador` vem do site publicado (rodriguesthebarber.com.br), porque o site mudou depois das capturas locais. A página usa só a captura `abertura-computador` de cada projeto; as demais da Rodrigues e da Maré ficam disponíveis para uso futuro.
+Para refazer só um projeto: `SO=mailon node ferramentas/capturar-telas.mjs` (`rodrigues`, `mare` ou uma chave da lista `ABERTURAS` do script: `mailon`, `ls`, `colher`, `gas`, `entrenos`, `locomotiva`, `acimar`, `acsa`, `jm`, `luna`, `lume`, `tostado`). Para incluir outro projeto, acrescente-o em `ABERTURAS`. A captura `rodrigues/abertura-computador` vem do site publicado (rodriguesthebarber.com.br), porque o site mudou depois das capturas locais. A página usa só a captura `abertura-computador` de cada projeto; as demais da Rodrigues e da Maré ficam disponíveis para uso futuro.
 
 A conversão para WebP usa Python com Pillow (`pip install pillow`). Confira as imagens antes de publicar: nenhuma pode mostrar dados de clientes nem o painel interno.
 

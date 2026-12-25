@@ -64,6 +64,7 @@
   if (trilho && controles) {
     var cartoes = $$('.projeto', trilho);
     var pontos = $('#pontos');
+    var contador = $('#contador');
     var ant = $('[data-dir="-1"]', controles);
     var prox = $('[data-dir="1"]', controles);
     var atual = 0;
@@ -98,6 +99,7 @@
       atual = melhor;
       cartoes.forEach(function (p, i) { p.classList.toggle('atual', i === atual); });
       botoes.forEach(function (b, i) { if (i === atual) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      contador.textContent = (atual + 1) + ' de ' + cartoes.length;
       ant.disabled = atual === 0;
       prox.disabled = atual === cartoes.length - 1;
     }
