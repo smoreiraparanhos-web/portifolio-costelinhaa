@@ -1,6 +1,9 @@
 // Projetos em ciclo contínuo: depois do último vem o primeiro, sem espaço vazio.
 // `pos` é a posição (com fração) do projeto no centro; cada cartão calcula a menor
-// distância até ela no círculo. Sem este arquivo, a lista rola normalmente.
+// distância até ela no círculo e o CSS transforma essa distância em profundidade:
+//   --x posição, --giro giro, --z profundidade, --luz brilho da tela
+//   --tx e --vis texto, que anda mais rápido que a tela (paralaxe)
+// O fundo é a própria imagem do projeto, borrada. Sem este arquivo, a lista rola normalmente.
 (function () {
   'use strict';
 
@@ -14,7 +17,32 @@
   var pausar = document.getElementById('pausar');
   var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var total = cartoes.length;
-  var ESPERA = 3200, DURACAO = 950;
+  var ESPERA = 4200, DURACAO = 950;
+
+  // título em letras, para entrarem uma a uma; o leitor de tela recebe o nome inteiro
+  cartoes.forEach(function (c) {
+    var h = c.querySelector('h3'), nome = h.textContent;
+    h.setAttribute('aria-label', nome);
+    h.textContent = '';
+    nome.split(' ').forEach(function (palavra, p, todas) {
+      var bloco = document.createElement('span');
+      bloco.setAttribute('aria-hidden', 'true');
+      Array.from(palavra).forEach(function (letra) {
+        var i = document.createElement('i');
+        i.textContent = letra;
+        i.style.setProperty('--n', h.querySelectorAll('i').length + bloco.children.length);
+        bloco.appendChild(i);
+      });
+      h.appendChild(bloco);
+      if (p < todas.length - 1) h.appendChild(document.createTextNode(' '));
+    });
+  });
+  var fundos = cartoes.map(function (c) {
+    var f = document.createElement('i');
+    f.style.backgroundImage = 'url("assets/projetos/' + c.dataset.projeto + '/fundo.webp")';
+    document.getElementById('fundos').appendChild(f);
+    return f;
+  });
 
   var pos = 0, atual = -1, largura = 1;
   var quadro = 0, relogio = 0;
@@ -26,10 +54,19 @@
   function desenhar() {
     cartoes.forEach(function (c, i) {
       var d = distancia(i);
-      var lim = Math.max(-1.6, Math.min(1.6, d));
-      c.style.setProperty('--x', (d * largura).toFixed(2) + 'px');
-      c.style.setProperty('--giro', (lim * -14).toFixed(2) + 'deg');
-      c.style.setProperty('--escala', (1 - Math.min(Math.abs(lim), 1.2) * .07).toFixed(3));
+      var perto = Math.max(-1, Math.min(1, d)), longe = Math.abs(d);
+      var e = c.style;
+      e.setProperty('--x', (d * largura * 1.17).toFixed(1) + 'px');
+      e.setProperty('--giro', (perto * -34).toFixed(2) + 'deg');
+      e.setProperty('--z', (-Math.min(longe, 2) * 150).toFixed(1) + 'px');
+      e.setProperty('--luz', Math.max(0, 1 - longe * .5).toFixed(3));
+      e.setProperty('--desliza', (perto * 9).toFixed(2) + '%');
+      e.setProperty('--tx', (d * largura * 1.5).toFixed(1) + 'px');
+      e.setProperty('--vis', Math.max(0, 1 - longe * 2.4).toFixed(3));
+      e.zIndex = 20 - Math.round(longe * 2);
+      e.setProperty('--some', Math.max(0, Math.min(1, (1.75 - longe) / .6)).toFixed(3)); // só três à vista
+      e.visibility = longe > 1.75 ? 'hidden' : '';
+      fundos[i].style.opacity = Math.max(0, 1 - longe).toFixed(3);
       if (naTela && Math.abs(d) < 4) c.querySelector('img').loading = 'eager'; // pronto antes de entrar
     });
     var novo = circular(Math.round(pos));
@@ -40,7 +77,7 @@
     contador.textContent = (atual + 1) + ' de ' + total;
   }
   function medir() {
-    largura = cartoes[0].offsetWidth + (parseFloat(getComputedStyle(trilho).columnGap) || 20);
+    largura = cartoes[0].offsetWidth;
     desenhar();
   }
 
@@ -124,6 +161,21 @@
   addEventListener('pointercancel', soltar);
   trilho.addEventListener('click', function (e) { if (arrastou) { e.preventDefault(); arrastou = false; } }, true);
   trilho.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* a tela da frente inclina na direção do mouse */
+  trilho.addEventListener('pointermove', function (e) {
+    if (calmo || e.pointerType !== 'mouse') return;
+    var r = trilho.getBoundingClientRect();
+    trilho.style.setProperty('--my', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+    trilho.style.setProperty('--mx', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+  });
+  trilho.addEventListener('pointerleave', function () { trilho.style.setProperty('--my', 0); trilho.style.setProperty('--mx', 0); });
+
+  /* tocar em uma tela do lado traz ela para o centro */
+  trilho.addEventListener('click', function (e) {
+    var c = e.target.closest('.projeto');
+    if (c && !arrastou && !e.target.closest('a')) irPara(cartoes.indexOf(c));
+  });
 
   /* rolagem lateral do touchpad */
   var fimRoda = 0;

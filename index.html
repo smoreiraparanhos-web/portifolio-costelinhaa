@@ -20,15 +20,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&display=swap">
-  <link rel="stylesheet" href="css/estilo.css?v=20261225-14">
+  <link rel="stylesheet" href="css/estilo.css?v=20261225-17">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="js/dados.js?v=20261225-14" defer></script>
-  <script src="js/principal.js?v=20261225-14" defer></script>
-  <script src="js/simulador.js?v=20261225-14" defer></script>
-  <script src="js/aparelho.js?v=20261225-14" defer></script>
-  <script src="js/conta.js?v=20261225-14" defer></script>
-  <script src="js/carrossel.js?v=20261225-14" defer></script>
-  <script src="js/ramos.js?v=20261225-14" defer></script>
+  <script src="js/dados.js?v=20261225-17" defer></script>
+  <script src="js/principal.js?v=20261225-17" defer></script>
+  <script src="js/simulador.js?v=20261225-17" defer></script>
+  <script src="js/aparelho.js?v=20261225-17" defer></script>
+  <script src="js/loja.js?v=20261225-17" defer></script>
+  <script src="js/liquidos.js?v=20261225-17" defer></script>
+  <script src="js/conta.js?v=20261225-17" defer></script>
+  <script src="js/carrossel.js?v=20261225-17" defer></script>
+  <script src="js/ramos.js?v=20261225-17" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -93,7 +95,7 @@
         </form>
         <div class="acoes">
           <a class="botao botao--roxo botao--grande" id="sim-pedir" data-wpp href="#contato"><span id="sim-pedir-texto">Quero uma ideia para o meu negócio</span></a>
-          <a class="botao botao--contorno botao--grande" href="#projetos">Ver sites prontos</a>
+          <a class="botao botao--contorno botao--grande" href="#sites">Ver sites prontos</a>
         </div>
         <p class="inicio__nota"><b>Sem compromisso.</b> Você vê a ideia da página inicial antes de fechar.</p>
       </div>
@@ -119,6 +121,18 @@
         </div>
         <div class="leitor" aria-hidden="true"><span class="leitor__marcas"></span><span class="leitor__luz"></span></div>
         <p class="palco__dica">Toque nas opções da tela e envie o pedido. Arraste para girar.</p>
+      </div>
+    </section>
+
+    <!-- ================= LOJA DE LUZ ================= -->
+    <section class="loja" id="loja" aria-labelledby="loja-titulo">
+      <div class="loja__palco">
+        <canvas aria-hidden="true"></canvas>
+        <h2 id="loja-titulo"><span>Seu cliente procura.</span> <span>Acha a sua loja.</span> <span>E o pedido chega.</span></h2>
+        <div class="loja__acao">
+          <button class="botao botao--claro" id="loja-pedido" type="button" hidden>Enviar um pedido</button>
+          <p id="loja-recebidos" role="status"></p>
+        </div>
       </div>
     </section>
 
@@ -200,63 +214,77 @@
           <a class="botao botao--roxo" data-wpp="Olá, Samuel! Quero uma ideia de site para o meu negócio. Meu ramo é: " href="#contato">Contar sobre o meu negócio</a>
         </li>
       </ul>
+    </section>
+
+    <!-- ================= VIAGEM PELOS SITES ================= -->
+    <section class="viagem" id="sites" aria-labelledby="sites-titulo">
+      <div class="viagem__fundos" id="fundos" aria-hidden="true"></div>
+      <h2 id="sites-titulo">Entre nos sites que eu fiz.</h2>
       <div class="carrossel" id="carrossel">
         <ul class="carrossel__trilho" id="trilho" tabindex="0" aria-label="Exemplos de sites">
           <li class="projeto" data-projeto="rodrigues">
-            <p class="projeto__topo"><span class="condicao condicao--real"><i></i>Cliente</span><span>Barbearia</span></p>
-            <div class="projeto__tela"><img src="assets/projetos/rodrigues/abertura-computador.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Página inicial do site Rodrigues TheBarber."></div>
-            <h3>Rodrigues TheBarber</h3>
-            <p>Serviços, preços e agendamento em quatro etapas, com painel de confirmação para o profissional.</p>
-            <a class="ver" href="https://rodriguesthebarber.com.br/" target="_blank" rel="noopener">Ver projeto<span class="sr"> Rodrigues TheBarber (abre em nova aba)</span></a>
+            <div class="projeto__tela"><img src="assets/projetos/rodrigues/cartaz.webp" width="800" height="1200" loading="lazy" decoding="async" alt="Cadeira de barbeiro sob luz quente."></div>
+            <div class="projeto__texto">
+              <p class="projeto__topo"><span class="condicao condicao--real"><i></i>Cliente</span><span>Barbearia</span></p>
+              <h3>Rodrigues TheBarber</h3>
+              <a class="ver" href="https://rodriguesthebarber.com.br/" target="_blank" rel="noopener">Abrir o site<span class="sr"> Rodrigues TheBarber (abre em nova aba)</span></a>
+            </div>
           </li>
           <li class="projeto" data-projeto="mailon">
-            <p class="projeto__topo"><span class="condicao condicao--real"><i></i>Cliente</span><span>Construção</span></p>
-            <div class="projeto__tela"><img src="assets/projetos/mailon/abertura-computador.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Página inicial do site de Mailon Brito, pedreiro em Guaíba."></div>
-            <h3>Mailon Brito</h3>
-            <p>Serviços, tipos de obra e solicitação de orçamento integrada ao WhatsApp.</p>
-            <a class="ver" href="https://smoreiraparanhos-web.github.io/apresenta-o-Mailon-Brito2/" target="_blank" rel="noopener">Ver projeto<span class="sr"> Mailon Brito (abre em nova aba)</span></a>
+            <div class="projeto__tela"><img src="assets/projetos/mailon/cartaz.webp" width="800" height="1200" loading="lazy" decoding="async" alt="Desenho técnico de uma casa."></div>
+            <div class="projeto__texto">
+              <p class="projeto__topo"><span class="condicao condicao--real"><i></i>Cliente</span><span>Construção</span></p>
+              <h3>Mailon Brito</h3>
+              <a class="ver" href="https://smoreiraparanhos-web.github.io/apresenta-o-Mailon-Brito2/" target="_blank" rel="noopener">Abrir o site<span class="sr"> Mailon Brito (abre em nova aba)</span></a>
+            </div>
           </li>
           <li class="projeto" data-projeto="acsa">
-            <p class="projeto__topo"><span class="condicao"><i></i>Conceito</span><span>Moda</span></p>
-            <div class="projeto__tela"><img src="assets/projetos/acsa/abertura-computador.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Página inicial do projeto conceito para o ateliê de vestidos ACSA."></div>
-            <h3>ACSA</h3>
-            <p>Vitrine e lookbook interativo para ateliê de vestidos. Peças e fotos ilustrativas.</p>
-            <a class="ver" href="https://smoreiraparanhos-web.github.io/Acsa/" target="_blank" rel="noopener">Ver projeto<span class="sr"> ACSA (abre em nova aba)</span></a>
+            <div class="projeto__tela"><img src="assets/projetos/acsa/cartaz.webp" width="800" height="1200" loading="lazy" decoding="async" alt="Mulher com vestido pêssego longo."></div>
+            <div class="projeto__texto">
+              <p class="projeto__topo"><span class="condicao"><i></i>Conceito</span><span>Moda</span></p>
+              <h3>ACSA</h3>
+              <a class="ver" href="https://smoreiraparanhos-web.github.io/Acsa/" target="_blank" rel="noopener">Abrir o site<span class="sr"> ACSA (abre em nova aba)</span></a>
+            </div>
           </li>
           <li class="projeto" data-projeto="luna">
-            <p class="projeto__topo"><span class="condicao"><i></i>Conceito</span><span>Odontologia</span></p>
-            <div class="projeto__tela"><img src="assets/projetos/luna/abertura-computador.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Página inicial do projeto conceito para uma clínica odontológica, Luna."></div>
-            <h3>Luna</h3>
-            <p>Site institucional para clínica odontológica. Imagens ilustrativas.</p>
-            <a class="ver" href="https://smoreiraparanhos-web.github.io/Luna/" target="_blank" rel="noopener">Ver projeto<span class="sr"> Luna (abre em nova aba)</span></a>
+            <div class="projeto__tela"><img src="assets/projetos/luna/cartaz.webp" width="800" height="1200" loading="lazy" decoding="async" alt="Sala de espera com parede de madeira."></div>
+            <div class="projeto__texto">
+              <p class="projeto__topo"><span class="condicao"><i></i>Conceito</span><span>Odontologia</span></p>
+              <h3>Luna</h3>
+              <a class="ver" href="https://smoreiraparanhos-web.github.io/Luna/" target="_blank" rel="noopener">Abrir o site<span class="sr"> Luna (abre em nova aba)</span></a>
+            </div>
           </li>
           <li class="projeto" data-projeto="lume">
-            <p class="projeto__topo"><span class="condicao"><i></i>Demonstração</span><span>Pizzaria</span></p>
-            <div class="projeto__tela"><img src="assets/projetos/lume/abertura-computador.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Página inicial da Lume Pizzaria, negócio fictício, com uma pizza ilustrada."></div>
-            <h3>Lume Pizzaria</h3>
-            <p>Seleção visual de sabores e tamanhos, com sacola de pedidos. Marca fictícia.</p>
-            <a class="ver" href="https://smoreiraparanhos-web.github.io/Pizzaria/" target="_blank" rel="noopener">Ver projeto<span class="sr"> Lume Pizzaria (abre em nova aba)</span></a>
+            <div class="projeto__tela"><img src="assets/projetos/lume/cartaz.webp" width="800" height="1200" loading="lazy" decoding="async" alt="Pizza com queijo, tomate e manjericão."></div>
+            <div class="projeto__texto">
+              <p class="projeto__topo"><span class="condicao"><i></i>Demonstração</span><span>Pizzaria</span></p>
+              <h3>Lume Pizzaria</h3>
+              <a class="ver" href="https://smoreiraparanhos-web.github.io/Pizzaria/" target="_blank" rel="noopener">Abrir o site<span class="sr"> Lume Pizzaria (abre em nova aba)</span></a>
+            </div>
           </li>
           <li class="projeto" data-projeto="tostado">
-            <p class="projeto__topo"><span class="condicao"><i></i>Demonstração</span><span>Lanches</span></p>
-            <div class="projeto__tela"><img src="assets/projetos/tostado/abertura-computador.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Página inicial da Tostado Burger, negócio fictício, com um hambúrguer ilustrado."></div>
-            <h3>Tostado Burger</h3>
-            <p>Cardápio ilustrado e animado, com sacola de pedidos. Marca fictícia.</p>
-            <a class="ver" href="https://smoreiraparanhos-web.github.io/Tostado-Burger/" target="_blank" rel="noopener">Ver projeto<span class="sr"> Tostado Burger (abre em nova aba)</span></a>
+            <div class="projeto__tela"><img src="assets/projetos/tostado/cartaz.webp" width="800" height="1200" loading="lazy" decoding="async" alt="Hambúrguer duplo com fritas e refrigerante."></div>
+            <div class="projeto__texto">
+              <p class="projeto__topo"><span class="condicao"><i></i>Demonstração</span><span>Lanches</span></p>
+              <h3>Tostado Burger</h3>
+              <a class="ver" href="https://smoreiraparanhos-web.github.io/Tostado-Burger/" target="_blank" rel="noopener">Abrir o site<span class="sr"> Tostado Burger (abre em nova aba)</span></a>
+            </div>
           </li>
           <li class="projeto" data-projeto="gas-de-bairro">
-            <p class="projeto__topo"><span class="condicao"><i></i>Demonstração</span><span>Entregas</span></p>
-            <div class="projeto__tela"><img src="assets/projetos/gas-de-bairro/abertura-computador.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Tela do app Gás de Bairro em modo demonstração."></div>
-            <h3>Gás de Bairro</h3>
-            <p>Aplicativo para pedidos de gás de cozinha, em versão demonstrativa.</p>
-            <a class="ver" href="https://smoreiraparanhos-web.github.io/gas-de-bairro/" target="_blank" rel="noopener">Ver projeto<span class="sr"> Gás de Bairro (abre em nova aba)</span></a>
+            <div class="projeto__tela"><img src="assets/projetos/gas-de-bairro/cartaz.webp" width="800" height="1200" loading="lazy" decoding="async" alt="Botijão de gás."></div>
+            <div class="projeto__texto">
+              <p class="projeto__topo"><span class="condicao"><i></i>Demonstração</span><span>Entregas</span></p>
+              <h3>Gás de Bairro</h3>
+              <a class="ver" href="https://smoreiraparanhos-web.github.io/gas-de-bairro/" target="_blank" rel="noopener">Abrir o site<span class="sr"> Gás de Bairro (abre em nova aba)</span></a>
+            </div>
           </li>
           <li class="projeto" data-projeto="mare">
-            <p class="projeto__topo"><span class="condicao"><i></i>Demonstração</span><span>Perfumaria</span></p>
-            <div class="projeto__tela"><img src="assets/projetos/mare/abertura-computador.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Página inicial da vitrine Maré de Essências."></div>
-            <h3>Maré de Essências</h3>
-            <p>Vitrine demonstrativa de perfumaria, com guia para a escolha de fragrâncias.</p>
-            <a class="ver" href="https://smoreiraparanhos-web.github.io/mare-de-essencias/" target="_blank" rel="noopener">Ver projeto<span class="sr"> Maré de Essências (abre em nova aba)</span></a>
+            <div class="projeto__tela"><img src="assets/projetos/mare/cartaz.webp" width="800" height="1200" loading="lazy" decoding="async" alt="Frasco de perfume sobre pedras à noite."></div>
+            <div class="projeto__texto">
+              <p class="projeto__topo"><span class="condicao"><i></i>Demonstração</span><span>Perfumaria</span></p>
+              <h3>Maré de Essências</h3>
+              <a class="ver" href="https://smoreiraparanhos-web.github.io/mare-de-essencias/" target="_blank" rel="noopener">Abrir o site<span class="sr"> Maré de Essências (abre em nova aba)</span></a>
+            </div>
           </li>
         </ul>
         <div class="carrossel__controles" id="controles" hidden>
@@ -296,6 +324,35 @@
           <a class="ver ver--seguir" data-wpp href="#contato">Quero uma ideia</a>
         </li>
       </ol>
+    </section>
+
+    <!-- ================= BOTÕES LÍQUIDOS ================= -->
+    <section class="secao" id="botoes" aria-labelledby="botoes-titulo">
+      <header class="cabeca">
+        <h2 id="botoes-titulo">Botões que dão vontade <span>de tocar.</span></h2>
+        <p>Cada um leva a uma mensagem pronta. Toque e veja o que chega para você.</p>
+      </header>
+      <div class="toque" id="toque">
+        <div class="toque__botoes" id="liquidos" role="group" aria-labelledby="botoes-titulo">
+          <button class="liquido" type="button" aria-pressed="false" style="--cor: #c4321e" data-mensagem="Olá! Já vi o cardápio e quero fazer um pedido.">
+            <span class="liquido__rotulo">Ver o cardápio</span><span class="liquido__rotulo liquido__rotulo--cheio" aria-hidden="true">Ver o cardápio</span>
+          </button>
+          <button class="liquido" type="button" aria-pressed="false" style="--cor: #5b3fe0" data-mensagem="Olá! Quero marcar um horário para sábado de manhã.">
+            <span class="liquido__rotulo">Marcar horário</span><span class="liquido__rotulo liquido__rotulo--cheio" aria-hidden="true">Marcar horário</span>
+          </button>
+          <button class="liquido" type="button" aria-pressed="false" style="--cor: #0b756f" data-mensagem="Olá! Quero um orçamento. Já separei as fotos do serviço.">
+            <span class="liquido__rotulo">Pedir orçamento</span><span class="liquido__rotulo liquido__rotulo--cheio" aria-hidden="true">Pedir orçamento</span>
+          </button>
+          <button class="liquido" type="button" aria-pressed="false" style="--cor: #b0266e" data-mensagem="Olá! Vi o endereço no site. Estou indo aí.">
+            <span class="liquido__rotulo">Ver como chegar</span><span class="liquido__rotulo liquido__rotulo--cheio" aria-hidden="true">Ver como chegar</span>
+          </button>
+        </div>
+        <div class="toque__chegada">
+          <h3>Chegou no seu WhatsApp</h3>
+          <p class="toque__mensagem" id="toque-mensagem" aria-live="polite">Olá! Já vi o cardápio e quero fazer um pedido.</p>
+          <a class="botao botao--roxo" data-wpp="Olá, Samuel! Quero um site com botões assim para o meu negócio." href="#contato">Quero botões assim</a>
+        </div>
+      </div>
     </section>
 
     <!-- ================= ROTINA ================= -->
