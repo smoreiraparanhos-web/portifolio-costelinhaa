@@ -34,7 +34,7 @@ Depois abra `http://localhost:8000`.
 - **Formulário:** não envia nada sozinho. Ele monta a mensagem e abre o WhatsApp para a pessoa conferir e enviar.
 - **Página da proposta:** para incluir uma opção, copie um `<label>` do grupo em `proposta.html` e troque o `value` (é o texto que vai na mensagem). Os rótulos de cada linha ficam em `montar()`, no `js/proposta.js`, usada tanto no resumo quanto no envio.
 - **Projeto:** os cartões ficam no carrossel (`#trilho`), clientes primeiro. Cada `<li class="projeto">` tem a imagem, a condição do projeto (cliente, proposta, conceito, projeto próprio, demonstração), nome, resumo, dois destaques e o link. Descreva a condição real e não inclua resultados que não possam ser comprovados.
-- **Trajetória:** só fatos verificáveis (primeiro e segundo cliente, número de projetos). Revise ao incluir um projeto: a contagem (“quatorze”) aparece na trajetória.
+- **Trajetória:** só fatos verificáveis (primeiro e segundo cliente, número de projetos). Revise ao incluir um projeto: a contagem (“treze”) aparece na trajetória.
 - **Código no verso do cartão:** é um QR que leva a `proposta.html`. Se o endereço do site mudar, gere outro (`pip install segno`) e troque o `<path>`.
 - **Cores e fonte:** no topo de `css/estilo.css`.
 - **Depois de mudar CSS ou JS:** troque o número `?v=` nos links do `index.html` e do `proposta.html`, para o navegador não usar a versão antiga.
