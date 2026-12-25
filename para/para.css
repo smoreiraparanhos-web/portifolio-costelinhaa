@@ -20,7 +20,6 @@
 .muda__depois li { color: var(--tinta); border-color: var(--borda-forte); }
 @media (min-width: 48em) { .muda { grid-template-columns: 1fr 1fr; } }
 
-.oferta__nota { font-size: .9375rem; color: var(--tinta-2); }
 .fechar { display: grid; gap: .9rem; justify-items: center; text-align: center; padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: 1.4rem; background: #fff; box-shadow: 0 0 0 1px var(--borda-forte), 0 1.6rem 2.6rem -1.8rem rgb(70 45 170 / .5); }
 .fechar h3 { font-size: 1.75rem; }
 .fechar .ver { justify-self: center; }
