@@ -33,7 +33,7 @@
   function passo(agora) {
     var dt = Math.min(.032, (agora - antes) / 1000 || .016);
     antes = agora;
-    var alvoX = inclX, alvoY = face + (face % 360 ? 0 : REPOUSO) * (arraste || usando ? 0 : 1) + inclY;
+    var alvoX = inclX, alvoY = face + (face % 360 ? 0 : REPOUSO) * (usando ? 0 : 1) + inclY;
     vx += ((alvoX - rx) * RIGIDEZ - vx * ATRITO) * dt;
     vy += ((alvoY - ry) * RIGIDEZ - vy * ATRITO) * dt;
     rx += vx * dt;
@@ -94,7 +94,7 @@
   aparelho.addEventListener('pointerup', soltar);
   aparelho.addEventListener('pointercancel', soltar);
   aparelho.addEventListener('pointerleave', function () { if (!arraste) { usando = false; inclX = inclY = 0; animar(); } });
-  aparelho.addEventListener('pointerover', function (e) { usando = e.pointerType === 'mouse'; animar(); });
+  aparelho.addEventListener('pointerover', function (e) { if (arraste) return; usando = e.pointerType === 'mouse'; animar(); });
   aparelho.addEventListener('click', function () { usando = true; animar(); });
   // ao trocar o nome ou o ramo, volta para a frente e dá um leve balanço
   document.addEventListener('simulador:mudou', function (e) {
