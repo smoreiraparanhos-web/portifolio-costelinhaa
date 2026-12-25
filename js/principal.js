@@ -11,6 +11,22 @@
   var ano = $('#ano');
   if (ano) ano.textContent = String(new Date().getFullYear());
 
+  /* ---------- menu das telas pequenas ---------- */
+  var menu = $('#menu');
+  var botaoMenu = $('#abrir-menu');
+  if (menu && botaoMenu) {
+    var alternar = function (abrir) {
+      menu.classList.toggle('aberto', abrir);
+      botaoMenu.setAttribute('aria-expanded', String(abrir));
+    };
+    var aberto = function () { return menu.classList.contains('aberto'); };
+    botaoMenu.addEventListener('click', function () { alternar(!aberto()); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) alternar(false); });
+    document.addEventListener('click', function (e) { if (aberto() && !e.target.closest('.topo')) alternar(false); });
+    document.addEventListener('focusin', function (e) { if (aberto() && !e.target.closest('.topo')) alternar(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && aberto()) { alternar(false); botaoMenu.focus(); } });
+  }
+
   /* ---------- faixa de progresso ---------- */
   var barra = $('#progresso');
   var agendado = false;
