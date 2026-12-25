@@ -285,7 +285,6 @@ h3 { font-size: 1.1875rem; font-weight: 750; line-height: 1.25; letter-spacing: 
 .cartao:hover .cartao__tela svg { transform: scale(1.08); }
 .cartao h3, .cartao > p { padding-inline: .3rem; }
 .cartao > p { font-size: .9688rem; color: var(--tinta-2); }
-.cartao > .cartao__valor { font-size: 1.0625rem; font-weight: 750; color: var(--roxo); }
 
 .chamada { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .75rem 1.25rem; margin-top: clamp(2rem, 4vw, 3rem); }
 .chamada p { font-size: .9375rem; color: var(--tinta-2); }
