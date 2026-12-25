@@ -20,10 +20,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Space+Mono&display=swap">
-  <link rel="stylesheet" href="css/estilo.css?v=20261225-6">
+  <link rel="stylesheet" href="css/estilo.css?v=20261225-7">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="js/dados.js?v=20261225-6" defer></script>
-  <script src="js/principal.js?v=20261225-6" defer></script>
+  <script src="js/dados.js?v=20261225-7" defer></script>
+  <script src="js/principal.js?v=20261225-7" defer></script>
+  <script src="js/cartao.js?v=20261225-7" defer></script>
+  <script src="js/carrossel.js?v=20261225-7" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -82,14 +84,32 @@
       <div class="palco" aria-hidden="true">
         <span class="palco__feixe"></span>
         <div class="cartao-acesso" id="cartao-acesso">
-          <div class="cartao-acesso__dentro">
-            <div class="cartao-acesso__tela">
-              <span class="aneis"></span>
-              <svg class="cartao-acesso__chave"><use href="#chave"/></svg>
+          <div class="cartao-acesso__corpo">
+            <div class="cartao-acesso__face">
+              <div class="cartao-acesso__dentro">
+                <div class="cartao-acesso__tela">
+                  <div class="cartao-acesso__fundo"><span class="aneis"></span></div>
+                  <svg class="cartao-acesso__chave"><use href="#chave"/></svg>
+                </div>
+                <div class="cartao-acesso__rotulo">
+                  <span>Acesso · desenvolvedor web</span>
+                  <strong>Samuel Paranhos</strong>
+                </div>
+              </div>
             </div>
-            <div class="cartao-acesso__rotulo">
-              <span>Acesso · desenvolvedor web</span>
-              <strong>Samuel Paranhos</strong>
+            <div class="cartao-acesso__face cartao-acesso__face--verso">
+              <div class="cartao-acesso__dentro">
+                <span class="cartao-acesso__tarja"></span>
+                <dl class="cartao-acesso__dados">
+                  <div><dt>Função</dt><dd>Desenvolvedor web</dd></div>
+                  <div><dt>Local</dt><dd>Eldorado do Sul, RS</dd></div>
+                  <div><dt>Atuação</dt><dd>Sites, catálogos e sistemas</dd></div>
+                </dl>
+                <div class="cartao-acesso__codigo">
+                  <svg viewBox="-3 -3 39 39"><path d="M0 0h7v1h-7zM9 0h6v1h-6zM18 0h1v1h-1zM21 0h2v1h-2zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM12 1h1v1h-1zM18 1h1v1h-1zM21 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM14 2h2v1h-2zM20 2h2v1h-2zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h4v1h-4zM15 3h3v1h-3zM21 3h2v1h-2zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM16 4h1v1h-1zM18 4h3v1h-3zM23 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h2v1h-2zM17 5h1v1h-1zM21 5h2v1h-2zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM9 7h1v1h-1zM14 7h3v1h-3zM18 7h2v1h-2zM23 7h1v1h-1zM0 8h2v1h-2zM5 8h3v1h-3zM9 8h5v1h-5zM17 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM28 8h2v1h-2zM1 9h3v1h-3zM10 9h2v1h-2zM13 9h3v1h-3zM17 9h3v1h-3zM22 9h2v1h-2zM27 9h2v1h-2zM30 9h2v1h-2zM3 10h1v1h-1zM5 10h5v1h-5zM12 10h6v1h-6zM20 10h1v1h-1zM22 10h1v1h-1zM27 10h3v1h-3zM31 10h1v1h-1zM0 11h1v1h-1zM2 11h3v1h-3zM7 11h2v1h-2zM10 11h1v1h-1zM14 11h1v1h-1zM19 11h2v1h-2zM22 11h1v1h-1zM25 11h1v1h-1zM30 11h1v1h-1zM1 12h1v1h-1zM5 12h3v1h-3zM9 12h3v1h-3zM16 12h1v1h-1zM20 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM31 12h2v1h-2zM3 13h2v1h-2zM7 13h2v1h-2zM10 13h2v1h-2zM14 13h8v1h-8zM23 13h5v1h-5zM31 13h2v1h-2zM0 14h4v1h-4zM6 14h4v1h-4zM12 14h1v1h-1zM15 14h1v1h-1zM21 14h1v1h-1zM31 14h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM9 15h2v1h-2zM12 15h1v1h-1zM14 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM23 15h2v1h-2zM26 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM2 16h5v1h-5zM8 16h7v1h-7zM17 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM27 16h2v1h-2zM31 16h1v1h-1zM0 17h2v1h-2zM3 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM10 17h2v1h-2zM14 17h7v1h-7zM22 17h2v1h-2zM26 17h2v1h-2zM29 17h1v1h-1zM31 17h2v1h-2zM1 18h2v1h-2zM4 18h3v1h-3zM11 18h2v1h-2zM14 18h2v1h-2zM17 18h3v1h-3zM21 18h1v1h-1zM23 18h1v1h-1zM25 18h2v1h-2zM28 18h1v1h-1zM32 18h1v1h-1zM0 19h2v1h-2zM4 19h2v1h-2zM8 19h1v1h-1zM10 19h2v1h-2zM16 19h1v1h-1zM19 19h2v1h-2zM23 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM30 19h1v1h-1zM1 20h4v1h-4zM6 20h1v1h-1zM8 20h8v1h-8zM17 20h1v1h-1zM19 20h1v1h-1zM22 20h4v1h-4zM27 20h2v1h-2zM31 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM7 21h3v1h-3zM11 21h5v1h-5zM17 21h7v1h-7zM25 21h1v1h-1zM27 21h3v1h-3zM31 21h1v1h-1zM0 22h1v1h-1zM3 22h1v1h-1zM6 22h3v1h-3zM13 22h3v1h-3zM17 22h1v1h-1zM20 22h2v1h-2zM24 22h1v1h-1zM27 22h3v1h-3zM31 22h1v1h-1zM0 23h1v1h-1zM3 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM19 23h2v1h-2zM24 23h1v1h-1zM26 23h1v1h-1zM29 23h2v1h-2zM0 24h2v1h-2zM3 24h1v1h-1zM5 24h2v1h-2zM10 24h3v1h-3zM15 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM24 24h5v1h-5zM31 24h1v1h-1zM8 25h2v1h-2zM11 25h1v1h-1zM14 25h7v1h-7zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h7v1h-7zM8 26h1v1h-1zM12 26h1v1h-1zM15 26h2v1h-2zM20 26h5v1h-5zM26 26h1v1h-1zM28 26h2v1h-2zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h3v1h-3zM14 27h3v1h-3zM20 27h1v1h-1zM23 27h2v1h-2zM28 27h4v1h-4zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM10 28h1v1h-1zM13 28h5v1h-5zM19 28h1v1h-1zM22 28h1v1h-1zM24 28h5v1h-5zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM11 29h1v1h-1zM13 29h1v1h-1zM15 29h2v1h-2zM18 29h3v1h-3zM25 29h1v1h-1zM27 29h3v1h-3zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM11 30h1v1h-1zM15 30h1v1h-1zM18 30h3v1h-3zM22 30h1v1h-1zM25 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h2v1h-2zM11 31h2v1h-2zM14 31h3v1h-3zM19 31h2v1h-2zM27 31h4v1h-4zM0 32h7v1h-7zM8 32h1v1h-1zM13 32h2v1h-2zM17 32h1v1h-1zM19 32h1v1h-1zM23 32h3v1h-3zM28 32h1v1h-1zM31 32h1v1h-1z"/></svg>
+                  <span>Solicitar<br>proposta</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -280,6 +300,7 @@
           <div class="carrossel__pontos" id="pontos" role="group" aria-label="Escolher projeto"></div>
           <p class="carrossel__contador" id="contador" aria-hidden="true"></p>
           <button class="botao-seta" type="button" data-dir="1" aria-label="Próximo projeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="botao-seta" type="button" id="pausar" aria-label="Pausar a passagem automática" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="icone-pausa" d="M9 6v12M15 6v12"/><path class="icone-play" d="M9 6l9 6-9 6z"/></svg></button>
         </div>
       </div>
     </section>
