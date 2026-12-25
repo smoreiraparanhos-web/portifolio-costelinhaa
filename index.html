@@ -19,14 +19,16 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Space+Mono&display=swap">
-  <link rel="stylesheet" href="css/estilo.css?v=20261225-12">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&display=swap">
+  <link rel="stylesheet" href="css/estilo.css?v=20261225-14">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="js/dados.js?v=20261225-12" defer></script>
-  <script src="js/principal.js?v=20261225-12" defer></script>
-  <script src="js/cartao.js?v=20261225-12" defer></script>
-  <script src="js/carrossel.js?v=20261225-12" defer></script>
-  <script src="js/ramos.js?v=20261225-12" defer></script>
+  <script src="js/dados.js?v=20261225-14" defer></script>
+  <script src="js/principal.js?v=20261225-14" defer></script>
+  <script src="js/simulador.js?v=20261225-14" defer></script>
+  <script src="js/aparelho.js?v=20261225-14" defer></script>
+  <script src="js/conta.js?v=20261225-14" defer></script>
+  <script src="js/carrossel.js?v=20261225-14" defer></script>
+  <script src="js/ramos.js?v=20261225-14" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -44,7 +46,7 @@
   <a class="pular" href="#projetos">Pular para os exemplos</a>
   <div class="progresso" aria-hidden="true"><span id="progresso"></span></div>
 
-  <!-- Símbolo da chave, reaproveitado no topo, no cartão e no rodapé -->
+  <!-- Símbolo da chave, reaproveitado no topo, no verso do celular e no rodapé -->
   <svg class="oculto" aria-hidden="true" focusable="false">
     <symbol id="chave" viewBox="0 0 48 48">
       <circle cx="17" cy="17" r="10.5" fill="none" stroke="currentColor" stroke-width="3.4"/>
@@ -82,53 +84,41 @@
   <main>
     <!-- ================= INÍCIO ================= -->
     <section class="inicio" id="inicio" aria-labelledby="inicio-titulo">
-      <div class="palco" aria-hidden="true">
-        <span class="palco__feixe"></span>
-        <div class="cartao-acesso" id="cartao-acesso">
-          <div class="cartao-acesso__corpo">
-            <div class="cartao-acesso__face">
-              <div class="cartao-acesso__dentro">
-                <div class="cartao-acesso__tela">
-                  <div class="cartao-acesso__fundo"><span class="aneis"></span></div>
-                  <svg class="cartao-acesso__chave"><use href="#chave"/></svg>
-                </div>
-                <div class="cartao-acesso__rotulo">
-                  <span>Acesso · desenvolvedor web</span>
-                  <strong>Samuel Paranhos</strong>
-                </div>
+      <div class="inicio__texto">
+        <h1 id="inicio-titulo">Seu cliente vê, escolhe <span class="destaque">e chama no WhatsApp.</span></h1>
+        <p class="inicio__frase">Faço sites para comércios de Eldorado do Sul e região. Escreva o nome do seu negócio e veja como ele ficaria no celular do seu cliente.</p>
+        <form class="simulador" id="simulador" autocomplete="off">
+          <label><span>Nome do seu negócio</span><input id="sim-nome" name="nome" maxlength="26" placeholder="Escreva aqui"></label>
+          <label><span>Ramo</span><select id="sim-ramo" name="ramo"></select></label>
+        </form>
+        <div class="acoes">
+          <a class="botao botao--roxo botao--grande" id="sim-pedir" data-wpp href="#contato"><span id="sim-pedir-texto">Quero uma ideia para o meu negócio</span></a>
+          <a class="botao botao--contorno botao--grande" href="#projetos">Ver sites prontos</a>
+        </div>
+        <p class="inicio__nota"><b>Sem compromisso.</b> Você vê a ideia da página inicial antes de fechar.</p>
+      </div>
+
+      <div class="palco">
+        <span class="palco__feixe" aria-hidden="true"></span>
+        <div class="aparelho" id="aparelho">
+          <div class="aparelho__corpo">
+            <div class="aparelho__face">
+              <!-- A tela é refeita por js/simulador.js; esta é a versão sem JavaScript -->
+              <div class="tela" id="tela" role="group" aria-label="Exemplo de site no celular">
+                <div class="tela__topo"><strong>Seu negócio</strong></div>
+                <div class="tela__capa"><p class="tela__titulo">O cliente vê tudo em um só link.</p><p>Produtos, horário e endereço.</p></div>
               </div>
+              <span class="aparelho__ilha" aria-hidden="true"></span>
             </div>
-            <div class="cartao-acesso__face cartao-acesso__face--verso">
-              <div class="cartao-acesso__dentro">
-                <span class="cartao-acesso__tarja"></span>
-                <dl class="cartao-acesso__dados">
-                  <div><dt>Função</dt><dd>Desenvolvedor web</dd></div>
-                  <div><dt>Local</dt><dd>Eldorado do Sul, RS</dd></div>
-                  <div><dt>Atuação</dt><dd>Sites, catálogos e sistemas</dd></div>
-                </dl>
-                <div class="cartao-acesso__codigo">
-                  <svg viewBox="-3 -3 39 39"><path d="M0 0h7v1h-7zM9 0h6v1h-6zM18 0h1v1h-1zM21 0h2v1h-2zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM12 1h1v1h-1zM18 1h1v1h-1zM21 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM14 2h2v1h-2zM20 2h2v1h-2zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h4v1h-4zM15 3h3v1h-3zM21 3h2v1h-2zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM16 4h1v1h-1zM18 4h3v1h-3zM23 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h2v1h-2zM17 5h1v1h-1zM21 5h2v1h-2zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM9 7h1v1h-1zM14 7h3v1h-3zM18 7h2v1h-2zM23 7h1v1h-1zM0 8h2v1h-2zM5 8h3v1h-3zM9 8h5v1h-5zM17 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM28 8h2v1h-2zM1 9h3v1h-3zM10 9h2v1h-2zM13 9h3v1h-3zM17 9h3v1h-3zM22 9h2v1h-2zM27 9h2v1h-2zM30 9h2v1h-2zM3 10h1v1h-1zM5 10h5v1h-5zM12 10h6v1h-6zM20 10h1v1h-1zM22 10h1v1h-1zM27 10h3v1h-3zM31 10h1v1h-1zM0 11h1v1h-1zM2 11h3v1h-3zM7 11h2v1h-2zM10 11h1v1h-1zM14 11h1v1h-1zM19 11h2v1h-2zM22 11h1v1h-1zM25 11h1v1h-1zM30 11h1v1h-1zM1 12h1v1h-1zM5 12h3v1h-3zM9 12h3v1h-3zM16 12h1v1h-1zM20 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM31 12h2v1h-2zM3 13h2v1h-2zM7 13h2v1h-2zM10 13h2v1h-2zM14 13h8v1h-8zM23 13h5v1h-5zM31 13h2v1h-2zM0 14h4v1h-4zM6 14h4v1h-4zM12 14h1v1h-1zM15 14h1v1h-1zM21 14h1v1h-1zM31 14h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM9 15h2v1h-2zM12 15h1v1h-1zM14 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM23 15h2v1h-2zM26 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM2 16h5v1h-5zM8 16h7v1h-7zM17 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM27 16h2v1h-2zM31 16h1v1h-1zM0 17h2v1h-2zM3 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM10 17h2v1h-2zM14 17h7v1h-7zM22 17h2v1h-2zM26 17h2v1h-2zM29 17h1v1h-1zM31 17h2v1h-2zM1 18h2v1h-2zM4 18h3v1h-3zM11 18h2v1h-2zM14 18h2v1h-2zM17 18h3v1h-3zM21 18h1v1h-1zM23 18h1v1h-1zM25 18h2v1h-2zM28 18h1v1h-1zM32 18h1v1h-1zM0 19h2v1h-2zM4 19h2v1h-2zM8 19h1v1h-1zM10 19h2v1h-2zM16 19h1v1h-1zM19 19h2v1h-2zM23 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM30 19h1v1h-1zM1 20h4v1h-4zM6 20h1v1h-1zM8 20h8v1h-8zM17 20h1v1h-1zM19 20h1v1h-1zM22 20h4v1h-4zM27 20h2v1h-2zM31 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM7 21h3v1h-3zM11 21h5v1h-5zM17 21h7v1h-7zM25 21h1v1h-1zM27 21h3v1h-3zM31 21h1v1h-1zM0 22h1v1h-1zM3 22h1v1h-1zM6 22h3v1h-3zM13 22h3v1h-3zM17 22h1v1h-1zM20 22h2v1h-2zM24 22h1v1h-1zM27 22h3v1h-3zM31 22h1v1h-1zM0 23h1v1h-1zM3 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM19 23h2v1h-2zM24 23h1v1h-1zM26 23h1v1h-1zM29 23h2v1h-2zM0 24h2v1h-2zM3 24h1v1h-1zM5 24h2v1h-2zM10 24h3v1h-3zM15 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM24 24h5v1h-5zM31 24h1v1h-1zM8 25h2v1h-2zM11 25h1v1h-1zM14 25h7v1h-7zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h7v1h-7zM8 26h1v1h-1zM12 26h1v1h-1zM15 26h2v1h-2zM20 26h5v1h-5zM26 26h1v1h-1zM28 26h2v1h-2zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h3v1h-3zM14 27h3v1h-3zM20 27h1v1h-1zM23 27h2v1h-2zM28 27h4v1h-4zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM10 28h1v1h-1zM13 28h5v1h-5zM19 28h1v1h-1zM22 28h1v1h-1zM24 28h5v1h-5zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM11 29h1v1h-1zM13 29h1v1h-1zM15 29h2v1h-2zM18 29h3v1h-3zM25 29h1v1h-1zM27 29h3v1h-3zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM11 30h1v1h-1zM15 30h1v1h-1zM18 30h3v1h-3zM22 30h1v1h-1zM25 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h2v1h-2zM11 31h2v1h-2zM14 31h3v1h-3zM19 31h2v1h-2zM27 31h4v1h-4zM0 32h7v1h-7zM8 32h1v1h-1zM13 32h2v1h-2zM17 32h1v1h-1zM19 32h1v1h-1zM23 32h3v1h-3zM28 32h1v1h-1zM31 32h1v1h-1z"/></svg>
-                  <span>Solicitar<br>proposta</span>
-                </div>
-              </div>
+            <div class="aparelho__face aparelho__face--verso" aria-hidden="true">
+              <span class="aparelho__lente"></span>
+              <svg><use href="#chave"/></svg>
+              <strong>Samuel Paranhos</strong>
             </div>
           </div>
         </div>
-        <div class="leitor"><span class="leitor__marcas"></span><span class="leitor__luz"></span></div>
-      </div>
-
-      <div class="inicio__texto">
-        <p class="assinatura"><svg aria-hidden="true"><use href="#chave"/></svg><span><small>Desenvolvedor web</small>Samuel Paranhos</span></p>
-        <h1 id="inicio-titulo">Seu cliente vê, escolhe <span class="destaque">e chama no WhatsApp.</span></h1>
-        <p class="inicio__frase">Faço sites para comércios de Eldorado do Sul e região. Produtos, preços, horário e endereço ficam em um só link, sem o cliente precisar perguntar tudo.</p>
-        <ol class="trilha" aria-label="Etapas do trabalho">
-          <li>Conversa</li><li>Ideia</li><li>Site</li><li>No ar</li>
-        </ol>
-        <div class="acoes">
-          <a class="botao botao--roxo botao--grande" data-wpp href="#contato">Quero uma ideia para o meu negócio</a>
-          <a class="botao botao--contorno botao--grande" href="#projetos">Ver exemplos</a>
-        </div>
-        <p class="inicio__nota"><b>Sem compromisso.</b> Você vê a ideia da página inicial antes de fechar.</p>
+        <div class="leitor" aria-hidden="true"><span class="leitor__marcas"></span><span class="leitor__luz"></span></div>
+        <p class="palco__dica">Toque nas opções da tela e envie o pedido. Arraste para girar.</p>
       </div>
     </section>
 
@@ -308,6 +298,39 @@
       </ol>
     </section>
 
+    <!-- ================= ROTINA ================= -->
+    <section class="secao" id="rotina" aria-labelledby="rotina-titulo">
+      <header class="cabeca">
+        <h2 id="rotina-titulo">A mesma pergunta, <span>o dia inteiro.</span></h2>
+        <p>Preço, horário, endereço, foto. Enquanto você responde, outro cliente espera ou procura outro lugar.</p>
+      </header>
+      <div class="conversas">
+        <figure class="conversa" data-revela>
+          <figcaption>Sem site</figcaption>
+          <p class="fala">Oi, tá aberto?</p>
+          <p class="fala">Quanto custa?</p>
+          <p class="fala">Tem foto?</p>
+          <p class="fala">Onde fica?</p>
+          <p class="fala fala--minha">Oi! Já te respondo.</p>
+        </figure>
+        <figure class="conversa conversa--com" data-revela>
+          <figcaption>Com site</figcaption>
+          <p class="fala">Olá! Vi no site e quero encomendar um bolo de chocolate para sábado. Já li as regras da encomenda. Pode confirmar?</p>
+          <p class="fala fala--minha">Confirmado!</p>
+        </figure>
+        <form class="conta" id="conta" data-revela>
+          <h3>Faça a sua conta</h3>
+          <label for="conta-msgs"><span>Perguntas repetidas por dia</span><output id="conta-msgs-valor" for="conta-msgs">15</output></label>
+          <input type="range" id="conta-msgs" min="1" max="60" value="15">
+          <label for="conta-min"><span>Minutos em cada resposta</span><output id="conta-min-valor" for="conta-min">2</output></label>
+          <input type="range" id="conta-min" min="1" max="10" value="2">
+          <p class="conta__total" aria-live="polite"><strong id="conta-total">13 horas</strong> <span>por mês repetindo as mesmas respostas</span></p>
+          <p class="conta__base">Cálculo com 26 dias de trabalho. Mude os números para os do seu negócio.</p>
+          <a class="botao botao--roxo" id="conta-pedir" data-wpp href="#contato">Quero diminuir isso</a>
+        </form>
+      </div>
+    </section>
+
     <!-- ================= SOLUÇÕES ================= -->
     <section class="secao" id="solucoes" aria-labelledby="solucoes-titulo">
       <header class="cabeca">
@@ -317,19 +340,19 @@
       <ul class="cartoes">
         <li class="cartao" data-revela>
           <p class="cartao__topo"><span>Presença digital</span><i aria-hidden="true"></i></p>
-          <div class="cartao__tela"><span class="aneis"></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <div class="cartao__tela"><img src="assets/projetos/mailon/abertura-computador.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Site de Mailon Brito, com os serviços e o botão para descrever a obra."></div>
           <h3>Site de uma página</h3>
           <p>Serviços, fotos, horário e mapa em um só lugar, com o botão do WhatsApp sempre à mão.</p>
         </li>
         <li class="cartao" data-revela>
           <p class="cartao__topo"><span>Catálogo digital</span><i aria-hidden="true"></i></p>
-          <div class="cartao__tela"><span class="aneis"></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          <div class="cartao__tela"><img src="assets/projetos/tostado/abertura-computador.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Tostado Burger, demonstração de cardápio com lista de pedido."></div>
           <h3>Catálogo com lista de pedido</h3>
           <p>O cliente busca, vê o preço, monta a lista e envia tudo em uma mensagem.</p>
         </li>
         <li class="cartao" data-revela>
           <p class="cartao__topo"><span>Plataforma sob medida</span><i aria-hidden="true"></i></p>
-          <div class="cartao__tela"><span class="aneis"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></div>
+          <div class="cartao__tela"><img src="assets/projetos/rodrigues/abertura-computador.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Site da Rodrigues TheBarber, com o botão para reservar horário."></div>
           <h3>Agendamento e painel</h3>
           <p>Horários, pedidos e cadastros em um painel que você mesmo administra.</p>
         </li>
@@ -406,6 +429,18 @@
         <details>
           <summary>Como o cliente fala comigo?</summary>
           <p>Pelo seu WhatsApp, com a mensagem já escrita: o que ele quer, a quantidade ou o serviço.</p>
+        </details>
+        <details>
+          <summary>Já atendo pelo WhatsApp. O que muda?</summary>
+          <p>Você continua atendendo por lá. A diferença é que o cliente chega sabendo o que quer, porque já viu as opções no site.</p>
+        </details>
+        <details>
+          <summary>Preciso ter fotos e textos prontos?</summary>
+          <p>Não. Comece com o que você tem: fotos do celular, uma lista de produtos ou o cardápio. Eu organizo na página.</p>
+        </details>
+        <details>
+          <summary>Meu cliente precisa baixar alguma coisa?</summary>
+          <p>Não. Ele toca no link e o site abre no navegador do celular.</p>
         </details>
         <p class="perguntas__mais">Outras dúvidas podem ser enviadas pelo WhatsApp.</p>
         <div id="botao-duvida"></div>
