@@ -10,7 +10,7 @@ proposta.html                   página "Monte a proposta": cinco blocos que vir
 css/estilo.css                  apresentação (cores, fonte e medidas no topo, em :root)
 css/proposta.css                só o que é da página da proposta (cores e botões vêm de estilo.css)
 js/dados.js                     ← EDITE AQUI: WhatsApp, e-mail e GitHub
-js/principal.js                 comportamento: faixa de progresso, entrada das seções, cartão que inclina, carrossel, barra do celular, contato e formulário
+js/principal.js                 comportamento: menu das telas pequenas, faixa de progresso, entrada das seções, cartão que inclina, carrossel, barra do celular, contato e formulário
 js/proposta.js                  resumo ao vivo, envio, cópia, abas e respostas guardadas no navegador
 assets/projetos/<projeto>/      capturas reais (WebP) geradas pelo script
 assets/img/                     ícone da aba e imagem de compartilhamento
