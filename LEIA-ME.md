@@ -47,6 +47,7 @@ Depois abra `http://localhost:8000`.
 - **Convites:** todo link com `data-wpp` abre o WhatsApp. Vazio, usa a mensagem de `js/dados.js`.
 - **Quem entra na vitrine:** clientes reais e demonstrações. Site feito para oferecer a uma loja fica fora daqui até a loja virar cliente. As capturas da Locomotiva, JM Açaí, Acimar e LS Stores continuam em `assets/projetos/`.
 - **Nova proposta:** copie `para/locomotiva/` para `para/<loja>/`, troque textos e telas, e mande o link só para o dono. A página não aparece no Google, mas quem tiver o link consegue abrir, e o repositório é público: não coloque nada sigiloso.
+- **Festa na Mesa:** `para/festa-na-mesa/` é um site completo e independente, com estilo, fontes e mesa 3D próprios. Kits, preços e cores ficam em `js/dados.js` (os preços da comparação também estão no `index.html`). Em `modo: 'previa'`, o pedido aparece na tela e nada é enviado à loja; com `modo: 'site'`, abre o WhatsApp dela. Antes de publicar como site da loja: trocar o modo, retirar a faixa do topo e o `noindex`, e usar as fotos originais (as atuais são recortes de prints).
 - **Assuntos da conversa:** preço, pagamento, prazo, ajustes, domínio e hospedagem ficam fora da vitrine e das propostas. São tratados com o comerciante, por escrito, antes de fechar.
 - **Formulário completo:** `proposta.html`, com link na seção de soluções e na de contato.
 - **Simulador:** cada ramo é um item de `RAMOS`, no `js/simulador.js`. Não coloque preços: a tela é um exemplo.
