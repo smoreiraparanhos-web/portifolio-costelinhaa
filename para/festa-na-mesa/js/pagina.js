@@ -1,64 +1,48 @@
-// Liga as escolhas do formulário à mesa 3D, ao total e à mensagem do pedido.
 (function () {
   'use strict';
-  var F = window.FESTA, $ = function (id) { return document.getElementById(id); };
-  var form = $('pedido'), palco = document.querySelector('.palco'), tela = $('mesa'), data = $('data'), painel = $('painel');
-  var versao = (document.currentScript.src.split('?')[1] || '');
-  var parada = palco.querySelector('img'), cena = null, visivel = false, espera = 0;
-  var reais = function (v) { return 'R$ ' + (v % 1 ? v.toFixed(2).replace('.', ',') : v); };
-  var kit = function () { return F.kits[form.elements.kit.value]; };
-  var texto = function () { return painel.value.replace(/\s+/g, ' ').trim(); };
+  var F = window.FESTA, $ = function (s) { return document.querySelector(s); }, todos = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function resumo() {
-    var k = kit(), n = k.itens.length;
-    if (!cena) parada.src = 'img/kit-' + form.elements.kit.value + '.webp';
-    $('total').textContent = reais(k.preco);
-    $('sinal').textContent = 'Reserva: ' + reais(k.preco * F.reserva);
-    $('vem').textContent = 'Vem com ' + k.itens.slice(0, n - 1).join(', ').toLowerCase().replace(/mdf/g, 'MDF') + ' e ' + k.itens[n - 1].toLowerCase().replace('mdf', 'MDF') + '.';
-    $('barra-texto').textContent = k.nome + ', ' + reais(k.preco);
+  if (!calmo) {
+    document.documentElement.classList.add('vivo'); // liga os trechos que dependem da rolagem
+    window.criarFilme($('#filme'), F.quadros);
+
+    // temas: cada imagem cobre a anterior conforme a página desce
+    var temas = $('#temas'), fotos = todos('.temas__fotos img'), nomes = todos('.temas__nomes li');
+    var linha = $('.passos ol'), pecas = $('.carro > img');
+    var rolar = function () {
+      var r = temas.getBoundingClientRect(), h = innerHeight;
+      if (r.top < h && r.bottom > 0) {
+        var x = Math.max(0, Math.min(1, -r.top / (r.height - h))) * (fotos.length - 1), n = Math.round(x);
+        fotos.forEach(function (f, i) { if (i) { var k = Math.max(0, Math.min(1, (x - i + .7) / .55)); f.style.clipPath = 'circle(' + (k * 78).toFixed(1) + '% at 38% 40%)'; f.style.visibility = k ? 'visible' : 'hidden'; } });
+        nomes.forEach(function (l, i) { l.classList.toggle('agora', i === n); });
+        temas.style.setProperty('--fundo', nomes[n].dataset.fundo);
+      }
+      // no celular, a foto das peças desliza para o lado e mostra tudo
+      var g = pecas.getBoundingClientRect();
+      pecas.style.setProperty('--x', (Math.max(0, Math.min(1, (h * .75 - g.top) / (h * .85))) * 100).toFixed(1) + '%');
+      var q = linha.getBoundingClientRect();
+      linha.style.setProperty('--anda', Math.max(0, Math.min(1, (h * .7 - q.top) / q.height)).toFixed(3));
+    };
+    addEventListener('scroll', rolar, { passive: true }); addEventListener('resize', rolar); rolar();
+
+    var ver = new IntersectionObserver(function (l) { l.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); ver.unobserve(e.target); } }); }, { rootMargin: '0px 0px -12% 0px' });
+    todos('.surge').forEach(function (e) { ver.observe(e); });
   }
-  function mensagem() {
-    var k = kit(), d = data.value.split('-').reverse().join('/');
-    return ['Olá! Quero reservar uma festa.', '', k.nome, 'Balões: ' + form.elements.baloes.value, 'Painel: ' + (texto() || 'quero combinar'), 'Data da festa: ' + d, '', 'Total: ' + reais(k.preco), 'Reserva (30%): ' + reais(k.preco * F.reserva), '', 'Essa data está disponível?'].join('\n');
-  }
-  function hoje() { var d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
-  function conferirData() {
-    var e = !data.value ? 'Escolha a data da festa.' : data.value < hoje() ? 'Essa data já passou. Escolha outra.' : '';
-    $('erro-data').textContent = e; data.setAttribute('aria-invalid', String(!!e)); return !e;
-  }
 
-  data.min = hoje();
-  form.querySelector('.fechar .botao').hidden = false;
-  form.addEventListener('change', function (e) {
-    if (e.target.name === 'kit') { resumo(); if (cena) cena.kit(e.target.value); }
-    if (e.target.name === 'baloes' && cena) cena.cores(F.baloes[e.target.value]);
-    if (e.target === data && data.value) conferirData();
+  // reserva pelo WhatsApp
+  var caixa = $('#chegada');
+  todos('[data-kit]').forEach(function (a) {
+    var t = a.dataset.kit ? 'Olá! Quero reservar o ' + a.dataset.kit + '. Quais datas estão disponíveis?' : 'Olá! Quero fazer uma festa e gostaria de saber quais datas estão disponíveis.';
+    if (F.modo === 'site') { a.href = 'https://api.whatsapp.com/send?phone=' + F.whatsapp + '&text=' + encodeURIComponent(t); a.target = '_blank'; a.rel = 'noopener'; return; }
+    a.addEventListener('click', function (e) { e.preventDefault(); $('#mensagem').textContent = t; caixa.showModal(); });
   });
-  painel.addEventListener('input', function () { clearTimeout(espera); espera = setTimeout(function () { if (cena) cena.painel(texto()); }, 90); });
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!conferirData()) { data.focus(); return; }
-    if (cena) cena.festejar(F.baloes[form.elements.baloes.value].map(function (c) { return c.cor; }).concat('#ffffff'));
-    if (F.modo === 'site') { window.open('https://api.whatsapp.com/send?phone=' + F.whatsapp + '&text=' + encodeURIComponent(mensagem()), '_blank', 'noopener'); return; }
-    $('mensagem').textContent = mensagem();
-    setTimeout(function () { $('chegada').showModal(); }, cena ? 900 : 0); // deixa o confete aparecer
-  });
-  $('falar').href = 'https://api.whatsapp.com/send?phone=' + F.samuel + '&text=' + encodeURIComponent('Oi, Samuel! Vi a ideia do site da Festa na Mesa.');
-  $('voltar').addEventListener('click', function () { $('chegada').close(); });
-  document.querySelectorAll('[data-kit]').forEach(function (a) {
-    a.addEventListener('click', function () { form.elements.kit.value = a.dataset.kit; resumo(); if (cena) cena.kit(a.dataset.kit); });
-  });
-  resumo();
+  $('#falar').href = 'https://api.whatsapp.com/send?phone=' + F.samuel + '&text=' + encodeURIComponent('Oi, Samuel! Vi a ideia do site da Festa na Mesa.');
+  $('#voltar').addEventListener('click', function () { caixa.close(); });
 
-  // barra do celular: só depois que a montagem sai da tela
-  new IntersectionObserver(function (e) { $('barra').hidden = e[0].isIntersecting; }).observe(document.querySelector('.montar'));
-  new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; if (cena) cena.ativa(visivel); }).observe(palco);
-  tela.addEventListener('pointerdown', function () { palco.classList.add('girou'); });
-
-  // a cena é um extra: sem WebGL, fica a imagem parada
-  Promise.all([import('./mesa.js?' + versao), document.fonts.load('60px "Titulo Festa"')]).then(function (r) {
-    var c = r[0].criar(tela, { calmo: matchMedia('(prefers-reduced-motion: reduce)').matches });
-    c.painel(texto()); c.cores(F.baloes[form.elements.baloes.value]); c.kit(form.elements.kit.value);
-    cena = c; palco.classList.add('viva'); cena.ativa(visivel);
-  }).catch(function () { palco.classList.add('sem-3d'); });
+  // barra do celular: some na abertura e no fim, onde já existe um botão
+  var barra = $('#barra'), perto = new Set();
+  new IntersectionObserver(function (l) { l.forEach(function (e) { perto[e.isIntersecting ? 'add' : 'delete'](e.target); }); barra.classList.toggle('mostra', !perto.size); }).observe($('.abertura'));
+  var ob = new IntersectionObserver(function (l) { l.forEach(function (e) { perto[e.isIntersecting ? 'add' : 'delete'](e.target); }); barra.classList.toggle('mostra', !perto.size); });
+  ob.observe($('.fim')); ob.observe($('#filme')); ob.observe($('#kits'));
 })();

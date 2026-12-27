@@ -3,152 +3,163 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
-  <title>Festa na Mesa Eldorado | Monte sua festa</title>
-  <meta name="description" content="Escolha o kit, as cores dos balões e o nome do painel. O pedido sai pronto para o WhatsApp.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>Festa na Mesa Eldorado | Kits para festa em Eldorado do Sul</title>
+  <meta name="description" content="Kits pegue e monte com painel personalizado, balões montados e mesa decorada. Retirada em Eldorado do Sul.">
   <!-- proposta particular: fora do Google e sem link em nenhuma página do site -->
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f6dcd9">
-  <meta property="og:title" content="Monte a sua festa na mesa">
-  <meta property="og:description" content="Escolha o kit, as cores e o nome do painel e veja a mesa pronta.">
-  <meta property="og:image" content="https://smoreiraparanhos-web.github.io/portifolio-costelinhaa/para/festa-na-mesa/compartilhar.jpg">
+  <meta name="theme-color" content="#2b1310">
+  <meta property="og:title" content="Festa na Mesa Eldorado">
+  <meta property="og:description" content="A sala vazia vira festa. Veja os kits, os temas e como reservar.">
+  <meta property="og:image" content="https://smoreiraparanhos-web.github.io/portifolio-costelinhaa/para/festa-na-mesa/compartilhar.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/icone.svg" type="image/svg+xml">
   <link rel="preload" href="fontes/titulo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/festa.css?v=1">
-  <script src="js/dados.js?v=1" defer></script>
-  <script src="js/pagina.js?v=1" defer></script>
+  <link rel="stylesheet" href="css/festa.css?v=2">
+  <script src="js/dados.js?v=2" defer></script>
+  <script src="js/filme.js?v=2" defer></script>
+  <script src="js/pagina.js?v=2" defer></script>
 </head>
 <body>
-  <a class="pular" href="#montar">Ir para a montagem</a>
+  <a class="pular" href="#kits">Ir para os kits</a>
   <p class="previa">Ideia de site criada por Samuel Paranhos para a Festa na Mesa</p>
-  <header class="topo">
-    <a href="#montar" class="topo__logo"><img src="img/logo.webp" width="725" height="137" alt="Festa na Mesa Eldorado"></a>
-    <nav aria-label="Seções"><a href="#kits">Kits</a><a href="#festas">Festas</a><a href="#reservar">Como reservar</a><a href="#duvidas">Dúvidas</a></nav>
-  </header>
   <main>
-    <section class="montar" id="montar" aria-labelledby="titulo">
-      <div class="montar__titulo">
-        <h1 id="titulo">Monte a sua festa e veja a mesa pronta</h1>
-        <p>Pegue e monte em Eldorado do Sul. Retire na loja ou receba por carro de aplicativo.</p>
+    <section class="abertura" aria-labelledby="titulo">
+      <picture><source media="(orientation: landscape)" srcset="img/abertura-l.webp" width="1600" height="900"><img src="img/abertura-p.webp" width="864" height="1536" alt="Mesa de festa dourada com arco de balões rosa e dourados, painel iluminado e varal de luzes" fetchpriority="high"></picture>
+      <div class="abertura__texto">
+        <span class="logo" role="img" aria-label="Festa na Mesa Eldorado"></span>
+        <h1 id="titulo">Sua festa pronta para montar</h1>
+        <p>Kits pegue e monte em Eldorado do Sul, com painel personalizado e balões já montados.</p>
+        <p class="acoes"><a class="botao" href="#reservar" data-kit="">Consultar data</a><a class="botao botao--claro" href="#kits">Ver os kits</a></p>
       </div>
-      <div class="palco">
-        <img class="palco__parada" src="img/kit-premium.webp" width="640" height="640" alt="">
-        <canvas id="mesa" role="img" aria-label="Mesa de festa em 3D com o kit, as cores e o painel escolhidos"></canvas>
-        <p class="palco__dica">Arraste para girar</p>
-      </div>
-      <form class="escolhas" id="pedido" novalidate>
-        <fieldset><legend>Kit</legend><div class="opcoes">
-              <label class="opcao"><input type="radio" name="kit" value="basico"><span><b>Básico</b><i>R$ 60</i></span></label>
-              <label class="opcao"><input type="radio" name="kit" value="intermediario"><span><b>Intermediário</b><i>R$ 70</i></span></label>
-              <label class="opcao"><input type="radio" name="kit" value="completo"><span><b>Completo</b><i>R$ 80</i></span></label>
-              <label class="opcao"><input type="radio" name="kit" value="premium" checked><span><b>Premium completo</b><i>R$ 100</i></span></label>
-            </div>
-          <p class="vem" id="vem" aria-live="polite"></p></fieldset>
-        <fieldset><legend>Cores dos balões</legend><div class="cores">
-              <label class="cor"><input type="radio" name="baloes" value="Vermelho e dourado"><span><svg viewBox="0 0 44 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#d3121f"/><circle cx="29" cy="15" r="13" fill="#c98f2c"/></svg>Vermelho e dourado</span></label>
-              <label class="cor"><input type="radio" name="baloes" value="Preto e prata"><span><svg viewBox="0 0 44 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#17161a"/><circle cx="29" cy="15" r="13" fill="#b9bcc6"/></svg>Preto e prata</span></label>
-              <label class="cor"><input type="radio" name="baloes" value="Verde e dourado"><span><svg viewBox="0 0 44 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#4c7a35"/><circle cx="29" cy="15" r="13" fill="#d09a20"/></svg>Verde e dourado</span></label>
-              <label class="cor"><input type="radio" name="baloes" value="Rosa e marrom" checked><span><svg viewBox="0 0 44 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#f58ab4"/><circle cx="29" cy="15" r="13" fill="#8a4d12"/></svg>Rosa e marrom</span></label>
-              <label class="cor"><input type="radio" name="baloes" value="Roxo e pink"><span><svg viewBox="0 0 44 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#8257d6"/><circle cx="29" cy="15" r="13" fill="#ec2f8c"/></svg>Roxo e pink</span></label>
-              <label class="cor"><input type="radio" name="baloes" value="Laranja e pink"><span><svg viewBox="0 0 44 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#fb5a1e"/><circle cx="29" cy="15" r="13" fill="#e8207c"/></svg>Laranja e pink</span></label>
-            </div></fieldset>
-        <div class="campos">
-          <div><label for="painel">Texto do painel</label><input id="painel" name="painel" type="text" maxlength="28" autocomplete="off" placeholder="Ex.: Ana faz 30"></div>
-          <div><label for="data">Data da festa</label><input id="data" name="data" type="date" aria-describedby="erro-data"></div>
-        </div>
-        <p class="erro" id="erro-data" role="alert"></p>
-        <div class="fechar">
-          <p><span id="total">R$ 100</span><small id="sinal">Reserva: R$ 30</small></p>
-          <button class="botao" type="submit" hidden>Pedir no WhatsApp</button>
-        </div>
-        <noscript><p class="vem">Ative o JavaScript para montar a mesa. Os kits e preços estão logo abaixo.</p></noscript>
-      </form>
     </section>
 
-    <section class="faixa" id="kits" aria-labelledby="t-kits">
-      <h2 id="t-kits">Compare os kits</h2>
-      <p class="apoio">Em destaque, o que muda em relação ao kit anterior.</p>
-      <ul class="kits">
-          <li class="kit">
-            <img src="img/kit-basico.webp" width="640" height="640" loading="lazy" alt="Ilustração da mesa montada com o kit básico">
-            <div>
-              <h3>Kit básico</h3>
-              <p class="kit__preco">R$ 60</p>
-              <ul><li>Painel personalizado</li><li>Mini arco de balões</li><li>Boleira</li><li>Vaso com arranjo</li></ul>
-              <a class="botao botao--linha" href="#montar" data-kit="basico">Montar este kit</a>
-            </div>
-          </li>
-          <li class="kit">
-            <img src="img/kit-intermediario.webp" width="640" height="640" loading="lazy" alt="Ilustração da mesa montada com o kit intermediário">
-            <div>
-              <h3>Kit intermediário</h3>
-              <p class="kit__preco">R$ 70</p>
-              <ul><li>Painel personalizado</li><li>Mini arco de balões</li><li>Boleira</li><li>Vaso com arranjo</li><li class="muda">Bandejas</li><li class="muda">Displays de mesa</li></ul>
-              <a class="botao botao--linha" href="#montar" data-kit="intermediario">Montar este kit</a>
-            </div>
-          </li>
-          <li class="kit">
-            <img src="img/kit-completo.webp" width="640" height="640" loading="lazy" alt="Ilustração da mesa montada com o kit completo">
-            <div>
-              <h3>Kit completo</h3>
-              <p class="kit__preco">R$ 80</p>
-              <ul><li>Painel personalizado</li><li>Mini arco de balões</li><li>Boleira</li><li>Vaso com arranjo</li><li>Bandejas</li><li>Display de mesa</li><li class="muda">Mesa branca portátil</li></ul>
-              <a class="botao botao--linha" href="#montar" data-kit="completo">Montar este kit</a>
-            </div>
-          </li>
-          <li class="kit">
-            <img src="img/kit-premium.webp" width="640" height="640" loading="lazy" alt="Ilustração da mesa montada com o kit premium completo">
-            <div>
-              <h3>Kit premium completo</h3>
-              <p class="kit__preco">R$ 100</p>
-              <ul><li>Painel personalizado</li><li>Mini arco de balões</li><li>Vaso com arranjo</li><li>Display de mesa</li><li class="muda">Boleira e bandejas em MDF</li><li class="muda">Mesa dourada em MDF</li></ul>
-              <a class="botao botao--linha" href="#montar" data-kit="premium">Montar este kit</a>
-            </div>
-          </li>
-      </ul>
+    <section class="filme" id="filme" aria-label="Da mesa vazia à festa pronta">
+      <div class="filme__palco">
+        <picture class="filme__parada"><source media="(orientation: landscape)" srcset="filme/l043.webp"><img src="filme/p055.webp" width="648" height="1152" loading="lazy" alt="A mesma mesa, com a festa pronta"></picture>
+        <canvas aria-hidden="true"></canvas>
+        <ol class="filme__falas">
+          <li data-em="0" class="agora">Começa com uma mesa vazia.</li>
+          <li data-em=".1">O painel vai com o seu tema, pronto para usar.</li>
+          <li data-em=".28">O arco de balões já sai montado da loja.</li>
+          <li data-em=".57">Boleiras, bandejas e arranjo completam a mesa.</li>
+          <li data-em=".79">O bolo e os doces ficam por sua conta.</li>
+          <li data-em=".92">Hoje tem festa.</li>
+        </ol>
+      </div>
     </section>
 
-    <section class="festas" id="festas" aria-labelledby="t-festas">
-      <h2 id="t-festas">Festas que já saíram daqui</h2>
+    <section class="kits" id="kits" aria-labelledby="t-kits">
+      <h2 id="t-kits" class="surge">Quatro kits, de R$ 60 a R$ 100</h2>
+      <ol>
+        <li class="kit">
+          <img src="img/kit-basico.webp" width="880" height="1000" loading="lazy" alt="Mesa montada com o kit básico">
+          <div>
+            <h3>Kit básico</h3>
+            <p class="kit__frase">O essencial para decorar a mesa que você já tem.</p>
+            <ul><li>Painel personalizado</li><li>Mini arco de balões</li><li>Boleira</li><li>Vaso com arranjo</li></ul>
+            <p class="kit__fim"><b>R$ 60</b><a class="botao" href="#reservar" data-kit="Kit básico">Reservar este kit</a></p>
+          </div>
+        </li>
+        <li class="kit">
+          <img src="img/kit-intermediario.webp" width="880" height="1000" loading="lazy" alt="Mesa montada com o kit intermediário">
+          <div>
+            <h3>Kit intermediário</h3>
+            <p class="kit__frase">Bandejas e displays para deixar a sua mesa mais cheia.</p>
+            <ul><li>Painel personalizado</li><li>Mini arco de balões</li><li>Boleira</li><li>Vaso com arranjo</li><li>Bandejas</li><li>Displays de mesa</li></ul>
+            <p class="kit__fim"><b>R$ 70</b><a class="botao" href="#reservar" data-kit="Kit intermediário">Reservar este kit</a></p>
+          </div>
+        </li>
+        <li class="kit">
+          <img src="img/kit-completo.webp" width="880" height="1000" loading="lazy" alt="Mesa montada com o kit completo">
+          <div>
+            <h3>Kit completo</h3>
+            <p class="kit__frase">Inclui a mesa branca portátil.</p>
+            <ul><li>Painel personalizado</li><li>Mini arco de balões</li><li>Boleira</li><li>Vaso com arranjo</li><li>Bandejas</li><li>Display de mesa</li><li>Mesa branca portátil</li></ul>
+            <p class="kit__fim"><b>R$ 80</b><a class="botao" href="#reservar" data-kit="Kit completo">Reservar este kit</a></p>
+          </div>
+        </li>
+        <li class="kit">
+          <img src="img/kit-premium.webp" width="880" height="1000" loading="lazy" alt="Mesa montada com o kit premium completo">
+          <div>
+            <h3>Kit premium completo</h3>
+            <p class="kit__frase">Mesa dourada, boleira e bandejas em MDF.</p>
+            <ul><li>Painel personalizado</li><li>Mini arco de balões</li><li>Vaso com arranjo</li><li>Display de mesa</li><li>Boleira em MDF</li><li>Bandejas em MDF</li><li>Mesa dourada em MDF</li></ul>
+            <p class="kit__fim"><b>R$ 100</b><a class="botao" href="#reservar" data-kit="Kit premium completo">Reservar este kit</a></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="tabela" aria-labelledby="t-tab">
+      <h2 id="t-tab" class="surge">O que muda de um kit para o outro</h2>
+      <div class="tabela__rola" tabindex="0" role="region" aria-labelledby="t-tab"><table>
+        <thead><tr><td></td><th scope="col">Básico</th><th scope="col">Inter<span class="curto">m.</span><span class="longo">mediário</span></th><th scope="col">Completo</th><th scope="col">Premium</th></tr></thead>
+        <tbody><tr><th scope="row">Painel personalizado</th><td><span class="tem">Sim</span></td><td><span class="tem">Sim</span></td><td><span class="tem">Sim</span></td><td><span class="tem">Sim</span></td></tr><tr><th scope="row">Mini arco de balões</th><td><span class="tem">Sim</span></td><td><span class="tem">Sim</span></td><td><span class="tem">Sim</span></td><td><span class="tem">Sim</span></td></tr><tr><th scope="row">Vaso com arranjo</th><td><span class="tem">Sim</span></td><td><span class="tem">Sim</span></td><td><span class="tem">Sim</span></td><td><span class="tem">Sim</span></td></tr><tr><th scope="row">Boleira</th><td><span class="tem">Sim</span></td><td><span class="tem">Sim</span></td><td><span class="tem">Sim</span></td><td>Em MDF</td></tr><tr><th scope="row">Bandejas</th><td><span class="nao">Não</span></td><td><span class="tem">Sim</span></td><td><span class="tem">Sim</span></td><td>Em MDF</td></tr><tr><th scope="row">Display de mesa</th><td><span class="nao">Não</span></td><td><span class="tem">Sim</span></td><td><span class="tem">Sim</span></td><td><span class="tem">Sim</span></td></tr><tr><th scope="row">Mesa</th><td><span class="nao">Não</span></td><td><span class="nao">Não</span></td><td>Branca portátil</td><td>Dourada em MDF</td></tr><tr class=valor><th scope="row">Valor</th><td>R$ 60</td><td>R$ 70</td><td>R$ 80</td><td>R$ 100</td></tr><tr><th scope="row">Reserva (30%)</th><td>R$ 18</td><td>R$ 21</td><td>R$ 24</td><td>R$ 30</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="temas" id="temas" aria-labelledby="t-temas">
+      <div class="temas__palco">
+        <div class="temas__texto">
+          <h2 id="t-temas">A mesma mesa, com a cara da sua festa</h2>
+          <ul class="temas__nomes"><li data-fundo="#f3d9d0" class=agora>Vermelho e dourado</li><li data-fundo="#dcdbe0">Preto e prata</li><li data-fundo="#dfe3cf">Verde e dourado</li><li data-fundo="#f1dad3">Rosa e marrom</li><li data-fundo="#e6daf0">Roxo e pink</li><li data-fundo="#f8dccb">Laranja e pink</li></ul>
+        </div>
+        <div class="temas__fotos"><img src="img/tema-vermelho.webp" width="800" height="1000" loading="lazy" alt="Mesa decorada em vermelho e dourado"><img src="img/tema-preto.webp" width="800" height="1000" loading="lazy" alt="Mesa decorada em preto e prata"><img src="img/tema-verde.webp" width="800" height="1000" loading="lazy" alt="Mesa decorada em verde e dourado"><img src="img/tema-marrom.webp" width="800" height="1000" loading="lazy" alt="Mesa decorada em rosa e marrom"><img src="img/tema-roxo.webp" width="800" height="1000" loading="lazy" alt="Mesa decorada em roxo e pink"><img src="img/tema-laranja.webp" width="800" height="1000" loading="lazy" alt="Mesa decorada em laranja e pink"></div>
+      </div>
+    </section>
+
+    <section class="detalhes" aria-labelledby="t-det">
+      <h2 id="t-det" class="surge">De perto</h2>
+      <article class="surge"><img src="img/det-baloes.webp" width="1000" height="1000" loading="lazy" alt="Balões rosa e dourados vistos de perto"><div><h3>Balões que seguram o brilho</h3><p>São de alta qualidade e recebem um spray que ajuda a dar brilho e durabilidade.</p></div></article>
+      <article class="surge"><img src="img/det-painel.webp" width="1000" height="1000" loading="lazy" alt="Painel redondo iluminado com o texto Hoje tem festa"><div><h3>Painel personalizado</h3><p>Você escolhe o painel e ele já vai pronto para usar.</p></div></article>
+      <article class="surge"><img src="img/det-mesa.webp" width="1000" height="1000" loading="lazy" alt="Bolo sobre a boleira, bandejas com doces e display sobre a mesa de madeira"><div><h3>Boleiras e bandejas em MDF</h3><p>No kit premium completo, elas acompanham a mesa dourada.</p></div></article>
+    </section>
+
+    <section class="carro" aria-labelledby="t-carro">
+      <div class="carro__texto surge"><h2 id="t-carro">Vai desmontado e cabe no carro</h2><p>Todos os itens são fáceis de transportar, e a montagem é simples e rápida. Retire na loja ou chame um carro de aplicativo.</p></div>
+      <img class="surge" src="img/plana.webp" width="1400" height="920" loading="lazy" alt="Peças do kit premium desmontadas: painel, aro, balões, tampo e pés da mesa, boleiras, bandejas, vaso e display">
+    </section>
+
+    <section class="festas" aria-labelledby="t-festas">
+      <h2 id="t-festas" class="surge">Festas reais da loja</h2>
       <div class="festas__fotos">
-        <figure><img src="img/festa-aniversario.webp" width="900" height="1125" loading="lazy" alt="Arco de balões vermelhos e dourados com letreiro Happy Birthday"><figcaption>Aniversário</figcaption></figure>
-        <figure><img src="img/festa-formatura.webp" width="900" height="1125" loading="lazy" alt="Painel iluminado Formei 9º ano com balões pretos e prateados"><figcaption>Formatura</figcaption></figure>
-        <figure><img src="img/festa-empresa.webp" width="900" height="1125" loading="lazy" alt="Mesa com balões verdes e dourados, boleiras e bandeja dourada"><figcaption>Confraternização</figcaption></figure>
+        <figure class="surge"><img src="img/festa-aniversario.webp" width="900" height="1125" loading="lazy" alt="Arco de balões vermelhos e dourados com letreiro Happy Birthday"><figcaption>Aniversário</figcaption></figure>
+        <figure class="surge"><img src="img/festa-formatura.webp" width="900" height="1125" loading="lazy" alt="Painel iluminado Formei 9º ano com balões pretos e prateados"><figcaption>Formatura</figcaption></figure>
+        <figure class="surge"><img src="img/festa-empresa.webp" width="900" height="1125" loading="lazy" alt="Mesa com balões verdes e dourados, boleiras e bandeja dourada"><figcaption>Confraternização</figcaption></figure>
       </div>
     </section>
 
-    <section class="reservar" id="reservar" aria-labelledby="t-res">
-      <h2 id="t-res">Como reservar</h2>
-      <ol><li>Escolha seu kit</li><li>Verifique se a data está disponível</li><li>Pague 30% para reservar</li><li>Retire na data e no horário combinados</li><li>Monte, aproveite e marque a loja nas fotos</li><li>Devolva os itens no prazo combinado</li></ol>
+    <section class="passos" id="reservar" aria-labelledby="t-res">
+      <h2 id="t-res" class="surge">Como reservar</h2>
+      <ol><li class="surge"><h3>Escolha seu kit</h3><p>Do básico ao premium completo.</p></li><li class="surge"><h3>Veja se a data está livre</h3><p>A loja responde pelo WhatsApp.</p></li><li class="surge"><h3>Reserve com 30%</h3><p>A reserva garante a sua data.</p></li><li class="surge"><h3>Retire no dia combinado</h3><p>Na loja ou por carro de aplicativo.</p></li><li class="surge"><h3>Monte e aproveite</h3><p>Tire fotos e marque a loja.</p></li><li class="surge"><h3>Devolva os itens</h3><p>No dia seguinte ou no primeiro dia útil.</p></li></ol>
     </section>
 
-    <section class="duvidas" id="duvidas" aria-labelledby="t-duv">
-      <h2 id="t-duv">Dúvidas</h2>
-      <div>
-        <details open><summary>Os balões já vêm prontos?</summary><p>Sim. Todos vão montados e prontos para a sua festa.</p></details>
-        <details><summary>Cabe no carro?</summary><p>Sim. Os itens são desmontáveis e fáceis de transportar.</p></details>
-        <details><summary>Posso retirar um dia antes?</summary><p>Sim. Os balões são de alta qualidade e recebem um spray que dá brilho e durabilidade.</p></details>
-        <details><summary>Quando devolvo?</summary><p>No dia seguinte ou no primeiro dia útil. Combine o melhor horário pelo WhatsApp.</p></details>
-      </div>
+    <section class="duvidas" aria-labelledby="t-duv">
+      <h2 id="t-duv" class="surge">Antes de reservar</h2>
+      <dl><div class="surge"><dt>Os balões já vêm prontos?</dt><dd>Sim. Todos vão montados e prontos para a sua festa.</dd></div><div class="surge"><dt>Cabe no carro?</dt><dd>Sim. Os itens são desmontáveis e fáceis de transportar.</dd></div><div class="surge"><dt>Posso retirar um dia antes?</dt><dd>Sim. Os balões são de alta qualidade e recebem um spray que dá brilho e durabilidade.</dd></div><div class="surge"><dt>Quando devolvo?</dt><dd>No dia seguinte ou no primeiro dia útil. Combine o melhor horário pelo WhatsApp.</dd></div></dl>
+    </section>
+
+    <section class="fim" aria-labelledby="t-fim">
+      <picture><source media="(orientation: landscape)" srcset="img/abertura-l.webp"><img src="img/abertura-p.webp" width="864" height="1536" loading="lazy" alt=""></picture>
+      <div class="fim__texto surge"><h2 id="t-fim">Pequenas festas, grandes sorrisos</h2><p class="acoes"><a class="botao" href="#reservar" data-kit="">Consultar data</a></p></div>
     </section>
   </main>
   <footer class="rodape">
-    <img src="img/logo.webp" width="725" height="137" loading="lazy" alt="Festa na Mesa Eldorado">
-    <p>Pequenas festas, grandes sorrisos.</p>
-    <a class="botao rodape__botao" href="#montar">Montar minha festa</a>
+    <span class="logo" role="img" aria-label="Festa na Mesa Eldorado"></span>
+    <p>Eldorado do Sul. Retirada na loja ou por carro de aplicativo.</p>
+    <p>As cenas em 3D são ilustrativas. As fotos em “Festas reais da loja” são de montagens da loja.</p>
   </footer>
-
-  <a class="barra" id="barra" href="#montar" hidden><span id="barra-texto"></span><b>Continuar</b></a>
+  <a class="barra" id="barra" href="#reservar" data-kit="">Consultar data no WhatsApp</a>
 
   <dialog id="chegada" aria-labelledby="t-chegada">
-    <h2 id="t-chegada">É assim que o pedido chega no WhatsApp da loja</h2>
-    <pre class="balao" id="mensagem"></pre>
+    <h2 id="t-chegada">É assim que o cliente chega no WhatsApp da loja</h2>
+    <p class="balao" id="mensagem"></p>
     <p>Esta é uma prévia: nada foi enviado. No site pronto, o botão abre a conversa com a loja.</p>
-    <div class="acoes"><a class="botao" id="falar" target="_blank" rel="noopener">Falar com o Samuel</a><button class="botao botao--linha" type="button" id="voltar">Voltar para a mesa</button></div>
+    <p class="acoes"><a class="botao" id="falar" target="_blank" rel="noopener">Falar com o Samuel</a><button class="botao botao--linha" type="button" id="voltar">Voltar ao site</button></p>
   </dialog>
 </body>
 </html>
