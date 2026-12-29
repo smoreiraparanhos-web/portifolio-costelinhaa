@@ -20,17 +20,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&display=swap">
-  <link rel="stylesheet" href="css/estilo.css?v=20261225-17">
+  <link rel="stylesheet" href="css/estilo.css?v=20261229-1">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="js/dados.js?v=20261225-17" defer></script>
-  <script src="js/principal.js?v=20261225-17" defer></script>
-  <script src="js/simulador.js?v=20261225-17" defer></script>
-  <script src="js/aparelho.js?v=20261225-17" defer></script>
-  <script src="js/loja.js?v=20261225-17" defer></script>
-  <script src="js/liquidos.js?v=20261225-17" defer></script>
-  <script src="js/conta.js?v=20261225-17" defer></script>
-  <script src="js/carrossel.js?v=20261225-17" defer></script>
-  <script src="js/ramos.js?v=20261225-17" defer></script>
+  <script src="js/dados.js?v=20261229-1" defer></script>
+  <script src="js/principal.js?v=20261229-1" defer></script>
+  <script src="js/simulador.js?v=20261229-1" defer></script>
+  <script src="js/aparelho.js?v=20261229-1" defer></script>
+  <script src="js/loja.js?v=20261229-1" defer></script>
+  <script src="js/liquidos.js?v=20261229-1" defer></script>
+  <script src="js/carrossel.js?v=20261229-1" defer></script>
+  <script src="js/ramos.js?v=20261229-1" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -65,18 +64,14 @@
         <span>Samuel Paranhos</span>
       </a>
       <nav class="topo__nav" id="menu" aria-label="Seções">
+        <a href="#clientes">Cliente</a>
         <a href="#projetos">Exemplos</a>
-        <a href="#clientes">Clientes</a>
         <a href="#solucoes">O que eu faço</a>
         <a href="#processo">Como funciona</a>
         <a href="#contato">Contato</a>
         <a class="topo__so-menu" data-wpp href="#contato">Quero uma ideia</a>
       </nav>
       <div class="topo__acoes">
-        <a class="botao botao--contorno botao--pequeno topo__github" href="https://github.com/smoreiraparanhos-web" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 22v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 3.8 5.4 4.1 5.4 4.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 10.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"/></svg>
-          GitHub<span class="sr"> (abre em nova aba)</span>
-        </a>
         <a class="botao botao--roxo botao--pequeno topo__chamada" data-wpp href="#contato">Quero uma ideia</a>
         <button class="topo__menu" id="abrir-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="topo__tracos" aria-hidden="true"></span>Menu</button>
       </div>
@@ -124,16 +119,30 @@
       </div>
     </section>
 
-    <!-- ================= LOJA DE LUZ ================= -->
-    <section class="loja" id="loja" aria-labelledby="loja-titulo">
-      <div class="loja__palco">
-        <canvas aria-hidden="true"></canvas>
-        <h2 id="loja-titulo"><span>Seu cliente procura.</span> <span>Acha a sua loja.</span> <span>E o pedido chega.</span></h2>
-        <div class="loja__acao">
-          <button class="botao botao--claro" id="loja-pedido" type="button" hidden>Enviar um pedido</button>
-          <p id="loja-recebidos" role="status"></p>
+    <!-- ================= CLIENTE ================= -->
+    <section class="secao" id="clientes" aria-labelledby="clientes-titulo">
+      <header class="cabeca">
+        <h2 id="clientes-titulo">Este já está no ar. <span>Entre e veja.</span></h2>
+        <p>Sou Samuel Paranhos, de Eldorado do Sul. Você fala direto comigo, da primeira conversa ao site no ar.</p>
+      </header>
+      <article class="caso" data-revela>
+        <a class="caso__tela" href="https://rodriguesthebarber.com.br/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <span class="caso__barra">rodriguesthebarber.com.br</span>
+          <img src="assets/projetos/rodrigues/caso.webp" width="1600" height="675" loading="lazy" decoding="async" alt="">
+        </a>
+        <div class="caso__texto">
+          <p class="caso__ramo">Barbearia em Eldorado do Sul</p>
+          <h3>Rodrigues TheBarber</h3>
+          <p>O cliente do Tiago resolve no site o que antes precisava perguntar:</p>
+          <ul>
+            <li>quanto custa cada serviço</li>
+            <li>como ficam os cortes, em fotos reais</li>
+            <li>como pedir um horário</li>
+            <li>onde fica a barbearia</li>
+          </ul>
+          <a class="botao botao--roxo" href="https://rodriguesthebarber.com.br/" target="_blank" rel="noopener">Abrir o site<span class="sr"> Rodrigues TheBarber (abre em nova aba)</span></a>
         </div>
-      </div>
+      </article>
     </section>
 
     <!-- ================= EXEMPLOS POR RAMO ================= -->
@@ -233,7 +242,7 @@
           <li class="projeto" data-projeto="mailon">
             <div class="projeto__tela"><img src="assets/projetos/mailon/cartaz.webp" width="800" height="1200" loading="lazy" decoding="async" alt="Desenho técnico de uma casa."></div>
             <div class="projeto__texto">
-              <p class="projeto__topo"><span class="condicao condicao--real"><i></i>Cliente</span><span>Construção</span></p>
+              <p class="projeto__topo"><span class="condicao"><i></i>Demonstração</span><span>Construção</span></p>
               <h3>Mailon Brito</h3>
               <a class="ver" href="https://smoreiraparanhos-web.github.io/apresenta-o-Mailon-Brito2/" target="_blank" rel="noopener">Abrir o site<span class="sr"> Mailon Brito (abre em nova aba)</span></a>
             </div>
@@ -295,35 +304,19 @@
           <button class="botao-seta" type="button" id="pausar" aria-label="Pausar a passagem automática" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="icone-pausa" d="M9 6v12M15 6v12"/><path class="icone-play" d="M9 6l9 6-9 6z"/></svg></button>
         </div>
       </div>
-      <p class="nota-escopo">Os projetos marcados como Cliente são de negócios atendidos. Os demais são demonstrações.</p>
+      <p class="nota-escopo">O projeto marcado como Cliente é de um negócio atendido. Os demais são demonstrações.</p>
     </section>
 
-    <!-- ================= CLIENTES ================= -->
-    <section class="secao" id="clientes" aria-labelledby="clientes-titulo">
-      <header class="cabeca">
-        <h2 id="clientes-titulo">Quem já tem o seu <span>e onde você entra.</span></h2>
-        <p>Sou Samuel Paranhos, de Eldorado do Sul. Você fala direto comigo, da primeira conversa ao site no ar.</p>
-      </header>
-      <ol class="linha" data-revela>
-        <li>
-          <span class="linha__ponto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/></svg></span>
-          <h3>Rodrigues TheBarber</h3>
-          <p>Barbearia em Eldorado do Sul. Serviços, preços e horário em um endereço próprio.</p>
-          <a class="ver" href="https://rodriguesthebarber.com.br/" target="_blank" rel="noopener">Abrir o site<span class="sr"> Rodrigues TheBarber (abre em nova aba)</span></a>
-        </li>
-        <li>
-          <span class="linha__ponto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg></span>
-          <h3>Mailon Brito</h3>
-          <p>Construção civil em Guaíba. Os tipos de obra e o pedido de orçamento em uma página.</p>
-          <a class="ver" href="https://smoreiraparanhos-web.github.io/apresenta-o-Mailon-Brito2/" target="_blank" rel="noopener">Abrir o site<span class="sr"> Mailon Brito (abre em nova aba)</span></a>
-        </li>
-        <li>
-          <span class="linha__ponto linha__ponto--cheio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7M14 8h6v6"/></svg></span>
-          <h3>O próximo pode ser o seu</h3>
-          <p>Começa com uma conversa e uma ideia da página inicial, sem compromisso.</p>
-          <a class="ver ver--seguir" data-wpp href="#contato">Quero uma ideia</a>
-        </li>
-      </ol>
+    <!-- ================= LOJA DE LUZ ================= -->
+    <section class="loja" id="loja" aria-labelledby="loja-titulo">
+      <div class="loja__palco">
+        <canvas aria-hidden="true"></canvas>
+        <h2 id="loja-titulo"><span>Seu cliente procura.</span> <span>Acha a sua loja.</span> <span>E o pedido chega.</span></h2>
+        <div class="loja__acao">
+          <button class="botao botao--claro" id="loja-pedido" type="button" hidden>Enviar um pedido</button>
+          <p id="loja-recebidos" role="status"></p>
+        </div>
+      </div>
     </section>
 
     <!-- ================= BOTÕES LÍQUIDOS ================= -->
@@ -352,39 +345,6 @@
           <p class="toque__mensagem" id="toque-mensagem" aria-live="polite">Olá! Já vi o cardápio e quero fazer um pedido.</p>
           <a class="botao botao--roxo" data-wpp="Olá, Samuel! Quero um site com botões assim para o meu negócio." href="#contato">Quero botões assim</a>
         </div>
-      </div>
-    </section>
-
-    <!-- ================= ROTINA ================= -->
-    <section class="secao" id="rotina" aria-labelledby="rotina-titulo">
-      <header class="cabeca">
-        <h2 id="rotina-titulo">A mesma pergunta, <span>o dia inteiro.</span></h2>
-        <p>Preço, horário, endereço, foto. Enquanto você responde, outro cliente espera ou procura outro lugar.</p>
-      </header>
-      <div class="conversas">
-        <figure class="conversa" data-revela>
-          <figcaption>Sem site</figcaption>
-          <p class="fala">Oi, tá aberto?</p>
-          <p class="fala">Quanto custa?</p>
-          <p class="fala">Tem foto?</p>
-          <p class="fala">Onde fica?</p>
-          <p class="fala fala--minha">Oi! Já te respondo.</p>
-        </figure>
-        <figure class="conversa conversa--com" data-revela>
-          <figcaption>Com site</figcaption>
-          <p class="fala">Olá! Vi no site e quero encomendar um bolo de chocolate para sábado. Já li as regras da encomenda. Pode confirmar?</p>
-          <p class="fala fala--minha">Confirmado!</p>
-        </figure>
-        <form class="conta" id="conta" data-revela>
-          <h3>Faça a sua conta</h3>
-          <label for="conta-msgs"><span>Perguntas repetidas por dia</span><output id="conta-msgs-valor" for="conta-msgs">15</output></label>
-          <input type="range" id="conta-msgs" min="1" max="60" value="15">
-          <label for="conta-min"><span>Minutos em cada resposta</span><output id="conta-min-valor" for="conta-min">2</output></label>
-          <input type="range" id="conta-min" min="1" max="10" value="2">
-          <p class="conta__total" aria-live="polite"><strong id="conta-total">13 horas</strong> <span>por mês repetindo as mesmas respostas</span></p>
-          <p class="conta__base">Cálculo com 26 dias de trabalho. Mude os números para os do seu negócio.</p>
-          <a class="botao botao--roxo" id="conta-pedir" data-wpp href="#contato">Quero diminuir isso</a>
-        </form>
       </div>
     </section>
 

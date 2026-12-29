@@ -67,7 +67,6 @@
       e.setProperty('--some', Math.max(0, Math.min(1, (1.75 - longe) / .6)).toFixed(3)); // só três à vista
       e.visibility = longe > 1.75 ? 'hidden' : '';
       fundos[i].style.opacity = Math.max(0, 1 - longe).toFixed(3);
-      if (naTela && Math.abs(d) < 4) c.querySelector('img').loading = 'eager'; // pronto antes de entrar
     });
     var novo = circular(Math.round(pos));
     if (novo === atual) return;
@@ -217,6 +216,13 @@
   });
 
   if ('IntersectionObserver' in window) {
+    // baixa as imagens bem antes de a seção aparecer, para nenhuma tela chegar escura
+    var antes = new IntersectionObserver(function (e) {
+      if (!e[e.length - 1].isIntersecting) return;
+      antes.disconnect();
+      cartoes.forEach(function (c) { c.querySelector('img').loading = 'eager'; });
+    }, { rootMargin: '1800px 0px' });
+    antes.observe(trilho);
     new IntersectionObserver(function (e) { naTela = e[e.length - 1].isIntersecting; desenhar(); agendar(); }, { threshold: .25 }).observe(trilho);
   } else { naTela = true; }
   medir();
