@@ -1,7 +1,7 @@
 # acabamento: brilho das luzes (feito em um quarto do tamanho), contraste leve, WebP
 import cv2,numpy as np,glob,os,sys
 from PIL import Image
-P='/home/claude/portifolio-costelinhaa/para/festa-na-mesa/'
+P='/home/claude/portifolio-costelinhaa/para/loja-de-festas/'
 os.makedirs(P+'filme',exist_ok=True)
 lut=np.array([np.clip(255*((x/255)*1.055+.02*np.sin((x/255-.5)*np.pi*2)*.9+.004),0,255) for x in range(256)],'uint8')
 def trata(a,s,q,b):
