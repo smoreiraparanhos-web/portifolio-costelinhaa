@@ -58,7 +58,7 @@
     $('#mensagem').textContent = mensagem(); form.hidden = true; chegada.hidden = false; chegada.querySelector('h2').focus();
   });
   todos('[data-fecha]').forEach(function (b) { b.addEventListener('click', function () { caixa.close(); }); });
-  todos('[data-falar]').forEach(function (a) { a.href = 'https://api.whatsapp.com/send?phone=' + F.samuel + '&text=' + encodeURIComponent('Oi, Samuel! Vi a ideia do site da Festa na Mesa e quero conversar.'); });
+  todos('[data-falar]').forEach(function (a) { a.href = 'https://api.whatsapp.com/send?phone=' + F.samuel + '&text=' + encodeURIComponent('Oi, Samuel! Vi a demonstração do site para loja de festas e quero conversar.'); });
 
   // barra do celular: some na abertura e no fim, onde já existe um botão
   var barra = $('#barra'), perto = new Set();
