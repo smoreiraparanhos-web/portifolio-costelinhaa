@@ -9,6 +9,7 @@ window.FESTA = {
   modo: 'previa',
   whatsapp: '5551981862247',
   samuel: '5551996263127',
+  reserva: 30, // por cento pago para reservar
   // sequência de quadros do filme: quantidade por formato de tela
   quadros: { p: 56, l: 44 }
 };
