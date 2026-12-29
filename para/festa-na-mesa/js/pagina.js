@@ -30,19 +30,39 @@
     todos('.surge').forEach(function (e) { ver.observe(e); });
   }
 
-  // reserva pelo WhatsApp
-  var caixa = $('#chegada');
+  // reserva: kit, data e tema viram uma mensagem só
+  var caixa = $('#reserva'), form = $('#pedido'), chegada = $('#chegada'), data = form.elements.data;
+  var escolhido = function () { return form.querySelector('[name=kit]:checked'); };
+  var hoje = function () { var d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+  function sinal() { var p = +escolhido().dataset.preco; $('#sinal').textContent = 'Reserva de 30%: R$ ' + p * F.reserva / 100 + '. A loja confirma a data antes do pagamento.'; }
+  function conferir() {
+    var e = !data.value ? 'Escolha a data da festa.' : data.value < hoje() ? 'Essa data já passou. Escolha outra.' : '';
+    $('#erro-data').textContent = e; data.setAttribute('aria-invalid', String(!!e)); return !e;
+  }
+  function mensagem() {
+    var k = escolhido(), p = +k.dataset.preco, tema = form.elements.tema.value.trim();
+    return ['Olá! Quero reservar uma festa.', '', k.value + ': R$ ' + p, 'Data da festa: ' + data.value.split('-').reverse().join('/'), 'Tema: ' + (tema || 'quero combinar'), 'Reserva (30%): R$ ' + p * F.reserva / 100, '', 'Essa data está disponível?'].join('\n');
+  }
   todos('[data-kit]').forEach(function (a) {
-    var t = a.dataset.kit ? 'Olá! Quero reservar o ' + a.dataset.kit + '. Quais datas estão disponíveis?' : 'Olá! Quero fazer uma festa e gostaria de saber quais datas estão disponíveis.';
-    if (F.modo === 'site') { a.href = 'https://api.whatsapp.com/send?phone=' + F.whatsapp + '&text=' + encodeURIComponent(t); a.target = '_blank'; a.rel = 'noopener'; return; }
-    a.addEventListener('click', function (e) { e.preventDefault(); $('#mensagem').textContent = t; caixa.showModal(); });
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      todos('#pedido [name=kit]').forEach(function (r) { if (r.value === a.dataset.kit) r.checked = true; });
+      form.hidden = false; chegada.hidden = true; data.min = hoje(); sinal(); caixa.showModal();
+    });
   });
-  $('#falar').href = 'https://api.whatsapp.com/send?phone=' + F.samuel + '&text=' + encodeURIComponent('Oi, Samuel! Vi a ideia do site da Festa na Mesa.');
-  $('#voltar').addEventListener('click', function () { caixa.close(); });
+  form.addEventListener('change', function (e) { sinal(); if (e.target === data && data.value) conferir(); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!conferir()) { data.focus(); return; }
+    if (F.modo === 'site') { window.open('https://api.whatsapp.com/send?phone=' + F.whatsapp + '&text=' + encodeURIComponent(mensagem()), '_blank', 'noopener'); caixa.close(); return; }
+    $('#mensagem').textContent = mensagem(); form.hidden = true; chegada.hidden = false; chegada.querySelector('h2').focus();
+  });
+  todos('[data-fecha]').forEach(function (b) { b.addEventListener('click', function () { caixa.close(); }); });
+  todos('[data-falar]').forEach(function (a) { a.href = 'https://api.whatsapp.com/send?phone=' + F.samuel + '&text=' + encodeURIComponent('Oi, Samuel! Vi a ideia do site da Festa na Mesa e quero conversar.'); });
 
   // barra do celular: some na abertura e no fim, onde já existe um botão
   var barra = $('#barra'), perto = new Set();
   new IntersectionObserver(function (l) { l.forEach(function (e) { perto[e.isIntersecting ? 'add' : 'delete'](e.target); }); barra.classList.toggle('mostra', !perto.size); }).observe($('.abertura'));
   var ob = new IntersectionObserver(function (l) { l.forEach(function (e) { perto[e.isIntersecting ? 'add' : 'delete'](e.target); }); barra.classList.toggle('mostra', !perto.size); });
-  ob.observe($('.fim')); ob.observe($('#filme')); ob.observe($('#kits'));
+  ob.observe($('.fim')); ob.observe($('#loja')); ob.observe($('#filme')); ob.observe($('#kits'));
 })();
