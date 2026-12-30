@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Fuzarca, brinquedos para cachorro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Brinquedos, coleiras e camas para cachorro em azul e amarelo, as cores que ele enxerga melhor.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#617c26">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Fuzarca, brinquedos para cachorro">
+<meta property="og:description" content="Brinquedos em azul e amarelo, as cores que o cachorro enxerga melhor.">
+<meta property="og:image" content="https://smoreiraparanhos-web.github.io/portifolio-costelinhaa/demonstracoes/loja-pet/img/compartilhar.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bagel-fat-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/loja.css">
+</head>
+<body>
+<a class="pular" href="#loja">Pular para os produtos</a>
+<p class="aviso-demo">Demonstração: marca fictícia, com preços e fretes ilustrativos</p>
+
+<header class="topo">
+  <a class="marca" href="#inicio">Fuzarca</a>
+  <nav aria-label="Principal">
+    <a href="#loja">Loja</a>
+    <a href="#tamanho">Tamanho certo</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+  <button class="topo-sacola" id="abrir-sacola" type="button" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14l1 12H4z"/><path d="M8.5 10.500V7a3.500 3.500 0 0 1 7 0v3.500"/></svg>
+    Sacola <span id="contador" aria-live="polite">0</span>
+  </button>
+</header>
+
+<noscript><p class="sem-js">Ligue o JavaScript do navegador para ver os produtos e comprar.</p></noscript>
+
+<main>
+  <!-- ================= INÍCIO ================= -->
+  <div class="tela" id="tela-inicio">
+    <section class="quintal" aria-labelledby="titulo-quintal">
+      <canvas id="quintal" aria-hidden="true"></canvas>
+      <div class="quintal-texto">
+        <h1 id="titulo-quintal">Brinquedo que ele acha na grama</h1>
+        <p>Cachorro confunde vermelho com verde, mas distingue bem azul e amarelo. A Fuzarca só faz brinquedo nessas duas cores.</p>
+        <div class="quintal-botoes">
+          <a class="botao" href="#loja">Ver a loja</a>
+          <button class="botao botao-vazado" id="visao" type="button" aria-pressed="false">Ver como o cachorro vê</button>
+        </div>
+        <p class="quintal-nota" id="visao-nota" aria-live="polite">Pegue um brinquedo e jogue.</p>
+      </div>
+    </section>
+
+    <section class="loja" id="loja" aria-labelledby="titulo-loja">
+      <div class="loja-topo">
+        <h2 id="titulo-loja">A loja toda</h2>
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo de brincadeira"></div>
+        <label class="ordem" for="ordem">Ordenar
+          <select id="ordem">
+            <option value="">Seleção da casa</option>
+            <option value="menor">Menor preço</option>
+            <option value="maior">Maior preço</option>
+          </select>
+        </label>
+        <p class="so-leitor" id="achados" aria-live="polite"></p>
+      </div>
+      <ul class="vitrine" id="vitrine"></ul>
+    </section>
+
+    <section class="tamanho" id="tamanho" aria-labelledby="titulo-tamanho">
+      <div class="tamanho-texto">
+        <h2 id="titulo-tamanho">Quanto pesa o seu cachorro?</h2>
+        <p>Brinquedo pequeno demais pode ser engolido. A bola certa não cabe inteira na boca.</p>
+        <label class="so-leitor" for="peso">Peso do cachorro em quilos</label>
+        <input id="peso" type="range" min="2" max="50" value="14">
+        <p class="tamanho-peso"><output id="peso-valor" for="peso">14 kg</output></p>
+        <p class="tamanho-dica" id="peso-dica" aria-live="polite"></p>
+      </div>
+      <ol class="tamanho-bolas" id="bolas">
+        <li data-t="P"><img src="img/produtos/bola-azul.webp" alt="" width="720" height="720" loading="lazy"><b>P</b><span>5 cm</span></li>
+        <li data-t="M"><img src="img/produtos/bola-azul.webp" alt="" width="720" height="720" loading="lazy"><b>M</b><span>6,5 cm</span></li>
+        <li data-t="G"><img src="img/produtos/bola-azul.webp" alt="" width="720" height="720" loading="lazy"><b>G</b><span>8 cm</span></li>
+      </ol>
+    </section>
+
+    <section class="duvidas" id="duvidas" aria-labelledby="titulo-duvidas">
+      <h2 id="titulo-duvidas">Antes de comprar</h2>
+      <div>
+        <details open><summary>O cachorro enxerga mesmo azul e amarelo?</summary><p>Sim. O olho dele tem dois tipos de cone, as células que percebem cor: um para azul e violeta, outro para amarelo e verde. Falta o que separa vermelho de verde. O botão da abertura mostra uma aproximação disso.</p></details>
+        <details><summary>E se eu errar o tamanho?</summary><p>Você tem 7 dias depois de receber para desistir da compra, como garante o Código de Defesa do Consumidor. Para trocar o tamanho, o produto precisa estar sem uso.</p></details>
+        <details><summary>Como funciona o frete?</summary><p>O valor aparece na página do produto e na sacola, pelo seu CEP. A partir de R$ 199,00 em produtos, o envio econômico é grátis.</p></details>
+        <details><summary>Quais são as formas de pagamento?</summary><p>Pix com 5% de desconto, cartão em até 6 vezes sem juros ou boleto à vista.</p></details>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= PRODUTO ================= -->
+  <div class="tela" id="tela-produto" hidden>
+    <article class="produto" id="produto" aria-labelledby="p-nome">
+      <div class="produto-palco">
+        <img id="p-foto" alt="" width="720" height="720">
+        <canvas id="p-canvas" tabindex="0" role="img" aria-label="Produto em 3D. Use as setas para girar."></canvas>
+        <p>Arraste para girar</p>
+      </div>
+      <form class="produto-compra" id="p-form">
+        <a class="voltar" href="#loja">Voltar para a loja</a>
+        <h1 id="p-nome"></h1>
+        <p class="produto-resumo" id="p-resumo"></p>
+        <p class="produto-preco"><strong id="p-preco"></strong><span id="p-parcela"></span></p>
+        <fieldset class="cores"><legend>Cor</legend>
+          <label><input type="radio" name="cor" value="azul"><i class="cor-azul"></i>Azul</label>
+          <label><input type="radio" name="cor" value="amarelo"><i class="cor-amarelo"></i>Amarelo</label>
+        </fieldset>
+        <fieldset class="tamanhos"><legend>Tamanho</legend><div id="p-tamanhos"></div><p id="p-indicado"></p></fieldset>
+        <div class="produto-acao">
+          <div class="quantidade">
+            <button type="button" data-passo="-1" aria-label="Diminuir quantidade">−</button>
+            <output id="p-qtd" aria-label="Quantidade">1</output>
+            <button type="button" data-passo="1" aria-label="Aumentar quantidade">+</button>
+          </div>
+          <button class="botao" type="submit">Pôr na sacola</button>
+        </div>
+        <div class="frete">
+          <label for="p-cep">Frete para o seu CEP</label>
+          <input id="p-cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9">
+          <div id="p-frete" aria-live="polite"></div>
+        </div>
+      </form>
+      <div class="produto-detalhe">
+        <p id="p-texto"></p>
+        <dl id="p-ficha"></dl>
+      </div>
+    </article>
+    <section class="combina" aria-labelledby="titulo-combina">
+      <h2 id="titulo-combina">Vai bem junto</h2>
+      <ul class="vitrine" id="combina"></ul>
+    </section>
+  </div>
+
+  <!-- ================= CHECKOUT ================= -->
+  <div class="tela" id="tela-finalizar" hidden>
+    <form class="checkout" id="checkout" novalidate>
+      <div class="checkout-campos">
+        <h1>Finalizar compra</h1>
+        <fieldset><legend>Seus dados</legend>
+          <div class="campo"><label for="c-nome">Nome completo</label><input id="c-nome" name="nome" autocomplete="name" required></div>
+          <div class="campo"><label for="c-email">E-mail</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="campo"><label for="c-fone">Celular com DDD</label><input id="c-fone" name="fone" type="tel" inputmode="tel" autocomplete="tel-national" required></div>
+        </fieldset>
+        <fieldset><legend>Entrega</legend>
+          <div class="campo curto"><label for="c-cep">CEP</label><input id="c-cep" name="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" required></div>
+          <div class="campo"><label for="c-rua">Rua</label><input id="c-rua" name="rua" autocomplete="address-line1" required></div>
+          <div class="campo curto"><label for="c-num">Número</label><input id="c-num" name="numero" required></div>
+          <div class="campo"><label for="c-comp">Complemento (opcional)</label><input id="c-comp" name="complemento" autocomplete="address-line2"></div>
+          <div class="campo"><label for="c-cidade">Cidade e estado</label><input id="c-cidade" name="cidade" required></div>
+          <div class="escolhas" id="c-frete" aria-live="polite"><p>Digite o CEP para ver os prazos.</p></div>
+        </fieldset>
+        <fieldset><legend>Pagamento</legend>
+          <div class="escolhas">
+            <label><input type="radio" name="pagamento" value="pix" checked><span>Pix</span><b>5% de desconto</b></label>
+            <label><input type="radio" name="pagamento" value="cartao"><span>Cartão de crédito</span><b id="c-parcela"></b></label>
+            <label><input type="radio" name="pagamento" value="boleto"><span>Boleto</span><b>À vista</b></label>
+          </div>
+        </fieldset>
+      </div>
+      <aside class="resumo" aria-labelledby="titulo-resumo">
+        <h2 id="titulo-resumo">Seu pedido</h2>
+        <ul id="c-itens"></ul>
+        <dl id="c-contas"></dl>
+        <p class="erro" id="c-erro" role="alert"></p>
+        <button class="botao" type="submit">Fechar pedido</button>
+        <p class="resumo-nota">Nesta demonstração, nenhum pagamento é cobrado e seus dados não saem deste navegador.</p>
+      </aside>
+    </form>
+  </div>
+
+  <!-- ================= PEDIDO FECHADO ================= -->
+  <div class="tela" id="tela-pedido" hidden>
+    <section class="pedido">
+      <img src="img/produtos/osso-amarelo.webp" alt="" width="720" height="720">
+      <div>
+        <h1>Pedido fechado</h1>
+        <p id="pedido-texto"></p>
+        <p>Na loja real, aqui aparece o código Pix, a confirmação do cartão ou o boleto.</p>
+        <a class="botao" href="#loja">Voltar para a loja</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="rodape">
+  <p class="marca">Fuzarca</p>
+  <nav aria-label="Rodapé"><a href="#loja">Loja</a><a href="#tamanho">Tamanho certo</a><a href="#duvidas">Dúvidas</a></nav>
+  <p>A sacola fica guardada só neste navegador. Site por Samuel Paranhos.</p>
+</footer>
+
+<!-- ================= SACOLA ================= -->
+<dialog class="sacola" id="sacola" aria-labelledby="titulo-sacola">
+  <div class="sacola-topo"><h2 id="titulo-sacola">Sacola</h2><button type="button" id="fechar-sacola" aria-label="Fechar sacola">Fechar</button></div>
+  <p class="sacola-meta" id="s-meta"></p>
+  <ul id="s-itens"></ul>
+  <div class="sacola-fim" id="s-fim">
+    <p><span>Subtotal</span><strong id="s-total"></strong></p>
+    <a class="botao" href="#finalizar">Finalizar compra</a>
+  </div>
+</dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
