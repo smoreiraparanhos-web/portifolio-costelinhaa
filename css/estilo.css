@@ -119,7 +119,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* no celular a chamada fica na abertura e na barra fixa; no topo entra o menu */
 @media (max-width: 47.99em) { .js .topo__chamada { display: none; } }
 @media (prefers-reduced-motion: reduce) { .topo__tracos::before, .topo__tracos::after { transition: none; } }
-@media (max-width: 30em) { .topo__github { display: none; } .topo__dentro { gap: .75rem; } .topo .botao--pequeno { padding-inline: .95rem; font-size: .875rem; } }
+@media (max-width: 30em) { .topo__dentro { gap: .75rem; } .topo .botao--pequeno { padding-inline: .95rem; font-size: .875rem; } }
 @media (max-width: 23.5em) { .marca { font-size: .9375rem; gap: .5rem; } .topo .botao--pequeno::after, .barra-celular .botao::after { display: none; } }
 @media (max-width: 21em) { html:not(.js) .topo .marca > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 
@@ -321,39 +321,21 @@ h3 { font-size: 1.1875rem; font-weight: 750; line-height: 1.25; letter-spacing: 
 @media (prefers-reduced-motion: no-preference) { .toque__mensagem.nova { animation: entra-mensagem 480ms var(--curva); } }
 @keyframes entra-mensagem { from { opacity: 0; transform: translateY(1rem) scale(.95); } }
 
-/* ---------- rotina: conversas e conta ---------- */
-.conversas { display: grid; gap: clamp(1rem, 2.5vw, 1.75rem); }
-@media (min-width: 40em) { .conversas { grid-template-columns: 1fr 1fr; } .conta { grid-column: 1 / -1; } }
-@media (min-width: 62em) { .conversas { grid-template-columns: 1fr 1fr 1.25fr; } .conta { grid-column: auto; } }
-.conversa { display: flex; flex-direction: column; gap: .6rem; padding: 1.4rem; border-radius: var(--raio); background: #efedf4; }
-.conversa--com { background: var(--lilas-2); }
-.conversa figcaption { margin-bottom: .4rem; font-size: 1.1875rem; font-weight: 750; }
-.fala { align-self: flex-start; max-width: 88%; padding: .65rem .95rem; border-radius: .25rem 1.1rem 1.1rem; background: #fff; line-height: 1.4; }
-.fala--minha { align-self: flex-end; border-radius: 1.1rem .25rem 1.1rem 1.1rem; background: var(--tinta-2); color: #fff; }
-.conversa--com .fala--minha { background: var(--roxo); }
-.conta { display: grid; align-content: start; gap: .55rem; padding: 1.4rem; border-radius: var(--raio); background: #fff; border: 1px solid var(--borda-forte); }
-.conta label { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: .5rem; color: var(--tinta-2); }
-.conta output { font-size: 1.25rem; font-weight: 800; color: var(--tinta); font-variant-numeric: tabular-nums; }
-.conta input { width: 100%; height: 2.75rem; margin: 0; accent-color: var(--roxo); cursor: pointer; }
-.conta__total { line-height: 1.3; color: var(--tinta-2); }
-.conta__total strong { display: block; font-size: clamp(2.4rem, 4.5vw, 3.1rem); font-weight: 800; line-height: 1.05; letter-spacing: -.035em; color: var(--roxo); font-variant-numeric: tabular-nums; }
-.conta__base { font-size: .875rem; line-height: 1.45; color: var(--tinta-3); }
-.conta .botao { margin-top: .6rem; justify-self: start; }
-
-/* ---------- linha do tempo ---------- */
-.linha { display: grid; gap: 2rem; position: relative; }
-.linha li { position: relative; display: grid; align-content: start; gap: .5rem; justify-items: center; text-align: center; }
-.linha__ponto { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; margin-bottom: .6rem; border-radius: 50%; background: #fff; border: 1px solid var(--borda-forte); box-shadow: 0 .6rem 1.4rem -.8rem rgb(70 45 170 / .5); position: relative; z-index: 1; }
-.linha__ponto svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: var(--tinta); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.linha__ponto--cheio { border: 0; background: linear-gradient(135deg, var(--roxo), var(--roxo-2)); box-shadow: 0 0 0 6px rgb(124 92 255 / .16), 0 .8rem 1.6rem -.8rem rgb(91 63 224 / .8); }
-.linha__ponto--cheio svg { stroke: #fff; }
-.linha h3 { font-size: 1.5rem; }
-.linha .ver { justify-self: center; }
-.linha p { max-width: 17rem; color: var(--tinta-2); font-size: .9688rem; }
-@media (min-width: 48em) {
-  .linha { grid-template-columns: repeat(3, 1fr); }
-  .linha::before { content: ""; position: absolute; top: 1.7rem; left: 16.66%; right: 16.66%; height: 1px; background: linear-gradient(90deg, var(--borda-forte), var(--roxo-2)); }
-}
+/* ---------- cliente: o site no ar, logo depois do início ---------- */
+.caso { display: grid; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+.caso__tela { display: block; overflow: hidden; border-radius: var(--raio); background: #0f0d0b; text-decoration: none; box-shadow: 0 2.2rem 4rem -2rem rgb(40 25 100 / .55); transition: transform 400ms var(--curva); }
+.caso__barra { display: block; padding: .7rem 1.1rem; background: var(--tinta); color: #d9d4e6; font-size: .875rem; }
+.caso__tela img { width: 100%; }
+.caso__texto { display: grid; gap: .8rem; justify-items: start; }
+.caso__ramo { color: var(--roxo); font-weight: 700; }
+.caso h3 { font-size: clamp(1.75rem, 3vw, 2.35rem); line-height: 1.1; letter-spacing: -.03em; }
+.caso__texto > p:not(.caso__ramo), .caso li { color: var(--tinta-2); }
+.caso ul { display: grid; gap: .35rem; }
+.caso li { position: relative; padding-left: 1.35rem; }
+.caso li::before { content: ""; position: absolute; left: 0; top: .6em; width: .5rem; height: .5rem; border-radius: 50%; background: var(--roxo-2); }
+.caso .botao { margin-top: .6rem; }
+@media (min-width: 56em) { .caso { grid-template-columns: 1.65fr 1fr; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .caso__tela:hover { transform: translateY(-4px); } }
 
 /* ---------- escolha de ramo ---------- */
 .ramos { width: min(100% - 2 * var(--margem), var(--largura)); margin-inline: auto; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }

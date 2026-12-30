@@ -5,7 +5,7 @@ Site estático em HTML, CSS e JavaScript; só a loja de luz usa uma biblioteca (
 ## Estrutura
 
 ```
-index.html                      conteúdo: início com simulador, exemplos por ramo (carrossel), clientes, rotina, soluções, como funciona, contato e perguntas
+index.html                      conteúdo: início com simulador, cliente, exemplos por ramo, viagem pelos sites, loja de luz, botões líquidos, soluções, como funciona, contato e perguntas
 proposta.html                   página "Solicitar proposta": cinco blocos que viram uma solicitação no WhatsApp
 css/estilo.css                  apresentação (cores, fonte e medidas no topo, em :root)
 css/proposta.css                só o que é da página da proposta (cores e botões vêm de estilo.css)
@@ -19,7 +19,6 @@ js/aparelho.js                  celular 3D da abertura: agarrar, girar, virar e 
 js/loja.js                      liga a rolagem à loja de luz e só baixa a cena quando ela se aproxima
 js/cena-loja.js                 cena 3D da loja: fios, pétalas, vitrine e letreiro (WebGL com shaders próprios)
 js/vendor/three-0.170.min.js    Three.js 0.170 reduzido ao que a cena usa
-js/conta.js                     conta do tempo gasto com perguntas repetidas
 js/carrossel.js                 viagem pelos sites: ciclo contínuo em profundidade, arraste, setas e pontos
 js/liquidos.js                  botões líquidos: um shader desenha o derrame, as bolhas e os respingos
 js/ramos.js                     escolha de ramo: mostra um ramo por vez e leva o carrossel ao exemplo
@@ -57,7 +56,7 @@ Depois abra `http://localhost:8000`.
 - **Novo projeto na viagem:** além do `<li>`, a pasta em `assets/projetos/` precisa de `cartaz.webp` (800x1200: foto ou arte do projeto, sem texto) e `fundo.webp` (60x90, a mesma imagem borrada).
 - **Botões líquidos:** texto, cor (`--cor`, em hexadecimal) e mensagem ficam no `index.html`. São sempre quatro; para mudar a quantidade, ajuste `N` no shader.
 - **Loja de luz:** o letreiro usa o nome do simulador, e a cor do toldo vem de `TOLDOS`, no `js/cena-loja.js`. Sem WebGL aparece `assets/img/loja-de-luz.webp`.
-- **Conta da rotina:** usa só os números que a pessoa escolhe. Não prometa economia de tempo.
+- **Cliente em destaque:** a seção `#clientes` mostra só negócio atendido de verdade. A tela é `assets/projetos/rodrigues/caso.webp`. Mailon Brito é demonstração.
 - **Cores e fonte:** no topo de `css/estilo.css`.
 - **Depois de mudar CSS ou JS:** troque o número `?v=` nos links do `index.html` e do `proposta.html`, para o navegador não usar a versão antiga.
 
