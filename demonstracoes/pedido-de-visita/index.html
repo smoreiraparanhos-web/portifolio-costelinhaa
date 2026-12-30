@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-modo="demonstracao">
+<head>
+<meta charset="utf-8">
+<title>Oficina Prumo · Pedido de visita técnica (demonstração)</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Peça uma visita técnica: preencha a ficha e o pedido chega organizado em PDF.">
+<meta name="theme-color" content="#1b2bc4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="css/ficha.css">
+</head>
+<body class="abertura">
+<div id="palco" aria-hidden="true"><canvas id="cena"></canvas></div>
+<main>
+  <header>
+    <p class="marca"><svg viewBox="0 0 16 40" width="16" height="40" aria-hidden="true"><path d="M7 0h2v18H7zM0 18h16v9L8 40 0 27z"/></svg><span><strong data-empresa="nome">Oficina Prumo</strong><br><span data-empresa="ramo">Reparos residenciais</span></span></p>
+    <button type="button" class="leve" id="exemplo" hidden>Ver com exemplo</button>
+  </header>
+  <div class="conteudo">
+    <section id="abertura">
+      <h1>Conte o problema. A&nbsp;gente leva a ferramenta.</h1>
+      <p>Responda em quatro etapas, junte fotos e assine na tela. Seu pedido vira um documento pronto, com protocolo.</p>
+      <div class="acoes"><button type="button" id="comecar">Fazer meu pedido</button></div>
+    </section>
+    <ol id="passos" hidden></ol>
+    <form id="ficha" novalidate hidden>
+      <div id="etapas"></div>
+      <p class="isca" aria-hidden="true"><label>Não preencha <input name="site" tabindex="-1" autocomplete="off"></label></p>
+      <div class="acoes"><button id="avancar">Continuar</button><button type="button" class="leve" id="voltar" hidden>Voltar</button></div>
+      <p id="aviso" role="status"></p>
+    </form>
+    <noscript><p>Ative o JavaScript do navegador para preencher a ficha.</p></noscript>
+    <div id="pronto" hidden>
+      <h2 id="pronto-titulo" tabindex="-1">Documento pronto</h2>
+      <p id="resumo"></p>
+      <p class="numero">Protocolo <b id="p2"></b></p>
+      <div class="acoes"><button type="button" id="baixar" hidden>Baixar o PDF</button><button type="button" class="leve" id="novo">Fazer outro pedido</button></div>
+      <p id="baixar-msg" role="status"></p>
+    </div>
+  </div>
+  <footer>Usamos seus dados só para responder a este pedido. Demonstração com empresa fictícia.</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script>
+<script type="module" src="js/pagina.js"></script>
+</body>
+</html>
