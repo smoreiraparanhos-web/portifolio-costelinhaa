@@ -11,6 +11,7 @@ css/estilo.css                  apresentação (cores, fonte e medidas no topo, 
 css/proposta.css                só o que é da página da proposta (cores e botões vêm de estilo.css)
 para/<loja>/                    proposta particular de uma loja (fora do Google, sem link no site)
 para/para.css                   só o que é das propostas
+demonstracoes/<nome>/           demonstrações completas com link na vitrine (negócios fictícios, fora do Google)
 js/dados.js                     ← EDITE AQUI: WhatsApp, e-mail e GitHub
 js/principal.js                 comportamento: menu das telas pequenas, faixa de progresso, entrada das seções, barra do celular, contato e formulário
 js/simulador.js                 nome + ramo montam a tela do celular; a escolha vira a mensagem que o dono receberia
@@ -48,6 +49,7 @@ Depois abra `http://localhost:8000`.
 - **Quem entra na vitrine:** clientes reais e demonstrações. Site feito para oferecer a uma loja fica fora daqui até a loja virar cliente. As capturas da Locomotiva, JM Açaí, Acimar e LS Stores continuam em `assets/projetos/`.
 - **Nova proposta:** copie `para/locomotiva/` para `para/<loja>/`, troque textos e telas, e mande o link só para o dono. A página não aparece no Google, mas quem tiver o link consegue abrir, e o repositório é público: não coloque nada sigiloso.
 - **Demonstração para lojas de festas (NEGÓCIO FICTÍCIO):** `para/loja-de-festas/` é um site completo da loja inventada "Festa Jabuticaba". Não tem link no portfólio nem aparece no Google: o endereço vai só para quem aceitar ver. O filme é uma sequência de imagens (`filme/`) que a rolagem percorre (`js/filme.js`), criada pelos roteiros em `ferramentas/festa-3d/` (Blender, módulo `bpy` do Python). Para usar com uma cliente: copiar a pasta, trocar nome, logotipo, kits, preços, condições e número (`js/dados.js`), mudar para `modo: 'site'`, retirar a faixa do topo, a seção `#loja` e o `noindex`, e incluir fotos reais da loja.
+- **Pedido de visita técnica (NEGÓCIO FICTÍCIO):** `demonstracoes/pedido-de-visita/` é a Oficina Prumo: formulário em etapas com fotos e assinatura, folha em 3D e PDF gerado no navegador. O envio por e-mail precisa de servidor e fica desligado aqui; a página avisa. Perguntas, regras e nome da empresa ficam em `js/ficha.js`.
 - **Assuntos da conversa:** preço, pagamento, prazo, ajustes, domínio e hospedagem ficam fora da vitrine e das propostas. São tratados com o comerciante, por escrito, antes de fechar.
 - **Formulário completo:** `proposta.html`, com link na seção de soluções e na de contato.
 - **Simulador:** cada ramo é um item de `RAMOS`, no `js/simulador.js`. Não coloque preços: a tela é um exemplo.

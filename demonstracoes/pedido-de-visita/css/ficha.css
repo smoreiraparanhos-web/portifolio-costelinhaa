@@ -1,0 +1,66 @@
+/* Azul de carbono, papel branco, canário só na ação e no destaque. Uma paleta nos dois temas. */
+:root{--azul:#1b2bc4;--fundo:#121d92;--branco:#fff;--claro:#d5daff;--canario:#ffe14d;--tinta:#12143a;--erro:#ffc2cc}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{color-scheme:dark;margin:0;background:var(--azul);color:var(--branco);font:17px/1.5 'Familjen Grotesk',system-ui,sans-serif;overflow-x:clip}
+p{margin:0}
+#palco{position:fixed;inset:0;z-index:-1}
+#cena{display:block;width:100%;height:100%}
+.plana{display:grid;place-items:center;padding-left:50vw}.plana canvas{max-width:86%;max-height:88vh}
+main{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;width:min(48vw,680px);padding:clamp(20px,3.2vw,48px) 0 clamp(18px,2.4vw,32px) clamp(24px,5vw,88px)}
+main>header{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.marca{display:flex;gap:12px;align-items:center;line-height:1.25;font-size:15px;color:var(--claro)}.marca strong{color:#fff;font-size:18px}.marca svg{fill:var(--canario);flex:none}
+.conteudo{align-self:center;padding:32px 0}
+h1{font-size:clamp(42px,5.9vw,92px);line-height:.94;letter-spacing:-.035em;font-weight:600;margin:0 0 24px;text-wrap:balance}
+#abertura p{font-size:clamp(18px,1.5vw,21px);color:var(--claro);max-width:36ch}
+h2{font-size:clamp(34px,4.1vw,60px);line-height:1;letter-spacing:-.025em;font-weight:600;margin:0 0 clamp(24px,3vw,40px);text-wrap:balance}
+h2:focus{outline:0}
+#passos{display:flex;gap:8px;list-style:none;margin:0 0 clamp(22px,3vw,38px);padding:0;max-width:260px}#passos li{flex:1}
+#passos button{all:unset;box-sizing:border-box;display:block;width:100%;height:28px;cursor:pointer;background:linear-gradient(var(--branco),var(--branco)) center/100% 3px no-repeat;opacity:.35;transition:opacity .2s}
+#passos .feita{opacity:1}#passos [aria-current]{opacity:1;background-image:linear-gradient(var(--canario),var(--canario));background-size:100% 5px}
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 28px}
+.campo{grid-column:1/-1;border:0;margin:0;padding:0}.meia{grid-column:auto}
+.campo>label,.rotulo,legend{display:block;padding:0;font-size:15px;color:var(--claro)}
+input:not([type=radio]),textarea{width:100%;min-height:48px;padding:6px 0 8px;font:500 22px/1.3 'Familjen Grotesk',system-ui,sans-serif;color:#fff;background:none;border:0;border-bottom:2px solid #ffffff80;border-radius:0;transition:border-color .2s}
+input:not([type=radio]):hover,textarea:hover{border-color:#fff}
+:is(input,textarea):not([type=radio]):focus{outline:0;border-color:var(--canario);box-shadow:0 2px 0 var(--canario)}
+:is(input,textarea)[aria-invalid]:not(:focus){border-color:var(--erro)}
+input:-webkit-autofill{-webkit-text-fill-color:#fff;transition:background-color 99999s}
+textarea{display:block;resize:none;height:96px}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.opcoes label{position:relative}
+.opcoes input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opcoes span{display:grid;place-items:center;min-height:46px;padding:0 18px;border:2px solid #ffffff80;border-radius:99px;font-weight:500;transition:background .18s,border-color .18s,color .18s}
+.opcoes input:hover+span{border-color:#fff}.opcoes :checked+span{background:#fff;border-color:#fff;color:var(--azul);font-weight:700}
+.opcoes [aria-invalid]+span{border-color:var(--erro)}
+:is(button,#passos button):focus-visible,.opcoes :focus-visible+span{outline:3px solid var(--canario);outline-offset:3px}
+.erro{color:var(--erro);font-size:15px;line-height:1.35}.erro:not(:empty){margin-top:7px}
+.fotos,#miniaturas{display:flex;flex-wrap:wrap;gap:10px}.fotos{margin-top:10px}#miniaturas:empty{display:none}
+#miniaturas button{position:relative;width:96px;height:72px;min-height:0;padding:0;border-radius:6px;overflow:hidden;background:#fff}
+#miniaturas img{display:block;width:100%;height:100%;object-fit:cover}
+#miniaturas button::after{content:"";position:absolute;top:5px;right:5px;width:24px;height:24px;border-radius:50%;background:linear-gradient(#fff,#fff) center/12px 2px no-repeat,linear-gradient(#fff,#fff) center/2px 12px no-repeat,var(--tinta);transform:rotate(45deg)}
+.mais{position:relative;display:grid;place-items:center;min-width:150px;height:72px;border:2px dashed #ffffff99;border-radius:6px;font-weight:500;transition:background .15s}.mais:hover{background:#ffffff1a}
+.mais input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer}.mais:focus-within{outline:3px solid var(--canario);outline-offset:3px}
+.quadro{position:relative;margin-top:10px}
+.quadro canvas{display:block;width:100%;aspect-ratio:10/3;border-radius:6px;cursor:crosshair;touch-action:none;background:linear-gradient(#c9cdea,#c9cdea) 50% 80%/88% 2px no-repeat #fff}
+#apagar{position:absolute;top:8px;right:8px;min-height:44px;padding:0 16px;font-size:15px;background:var(--tinta);color:#fff}
+.isca{position:absolute;left:-9999px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(26px,3vw,40px)}
+button{white-space:nowrap;min-height:56px;padding:0 30px;border:0;border-radius:99px;background:var(--canario);color:var(--tinta);font:700 18px/1 'Familjen Grotesk',system-ui,sans-serif;cursor:pointer;transition:transform .15s,background .15s}
+button:hover{background:#fff}button:active{transform:scale(.97)}button:disabled{opacity:.6;cursor:wait}
+.leve{background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffff80;font-weight:500}.leve:hover{background:#ffffff1f}
+#exemplo{min-height:44px;padding:0 18px;font-size:16px}
+#aviso,#baixar-msg{min-height:26px;margin-top:12px}.ruim{color:var(--erro);font-weight:600}
+#abertura,.etapa:not([hidden]),#pronto:not([hidden]){animation:chega .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes chega{from{opacity:0;transform:translateY(16px)}}
+#resumo{max-width:44ch;color:var(--claro)}#pronto h2{margin-bottom:16px}
+.numero{margin-top:22px}.numero b{display:block;font-size:30px;line-height:1.2;color:var(--canario)}
+footer{font-size:14px;line-height:1.45;color:var(--claro);max-width:52ch}
+
+@media(max-width:860px){
+  #palco{position:sticky;top:0;height:36svh;min-height:230px;z-index:1;-webkit-mask:linear-gradient(#000 86%,#0000);mask:linear-gradient(#000 86%,#0000)}
+  .abertura #palco{height:44svh}.plana{padding:0}
+  main{width:auto;max-width:640px;margin:auto;min-height:64svh;padding:14px 20px 24px}
+  main>header{margin-bottom:22px}.conteudo{padding:0 0 28px;align-self:start}
+  #passos{margin-bottom:18px}h2{margin-bottom:22px}
+}
+@media(max-width:430px){.meia{grid-column:1/-1}.marca>span>span{display:none}.marca br{display:none}.acoes button{flex:1 1 auto}#exemplo{padding:0 14px;font-size:15px}.marca strong{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
